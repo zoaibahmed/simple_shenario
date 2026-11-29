@@ -1,0 +1,17 @@
+.store-feedback{display:flex;align-items:flex-start;gap:13px;padding:19px 20px;border:1px solid #ded3c6;border-radius:14px;background:#fffaf4;color:#3d342d;font:400 14px/1.65 Jost,Arial,sans-serif;margin:20px 0;overflow-wrap:anywhere}
+.store-feedback-icon{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#eee7dd;color:#65594c}
+.store-feedback-copy{flex:1;min-width:0}.store-feedback-copy>strong{display:block;font-size:14px;font-weight:500;color:#3d342d}.store-feedback-copy>div{margin-top:3px;color:#716457;font-size:13px;line-height:1.65}
+.store-feedback--success{border-color:#cbd2c4;background:#f7f8f2}.store-feedback--success .store-feedback-icon{color:#465b43;background:#e7ecdf}
+.store-feedback--error{border-color:#ddc3b7;background:#fcf4ef}.store-feedback--error .store-feedback-icon{color:#8c4b3a;background:#f1e0d7}
+.store-feedback-dismiss{display:grid;place-items:center;min-width:32px;min-height:32px;flex:0 0 32px;border-radius:7px;color:#65594c}.store-feedback-dismiss:hover{background:#eae1d5}
+.store-feedback-action button,.store-feedback-action a{text-decoration:underline;text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center;font-size:13px}
+[data-sonner-toaster] [data-sonner-toast].store-toast{font-family:Jost,Arial,sans-serif;background:#fffaf4;border:1px solid #ded3c6;border-radius:15px;padding:20px;box-shadow:0 8px 35px #3d342d12;color:#3d342d;gap:14px}
+[data-sonner-toast].store-toast [data-title]{font-size:14px;font-weight:500;line-height:1.5}[data-sonner-toast].store-toast [data-description]{font-size:13px;line-height:1.65;color:#716457}
+[data-sonner-toast].store-toast [data-close-button]{background:#fffaf4;border:1px solid #ded3c6;color:#62564a;width:26px;height:26px}
+.store-feedback :is(button,a):focus-visible,[data-sonner-toast].store-toast button:focus-visible{outline:2px solid #79604d;outline-offset:3px}
+@media(max-width:600px){.store-feedback{padding:16px;gap:11px}.store-feedback-copy>strong{font-size:13px}[data-sonner-toaster]{max-width:calc(100vw - 32px)}}
+@media(prefers-reduced-motion:reduce){[data-sonner-toast]{transition:none!important;animation:none!important}}
+
+.shopping-feedback { position: fixed; bottom: 22px; left: 22px; width: min(380px,calc(100vw - 44px)); z-index: 110; }
+.shopping-feedback .store-feedback { margin: 0; box-shadow: 0 8px 35px #3d342d12; }
+.store-feedback-copy p { margin: 0; }

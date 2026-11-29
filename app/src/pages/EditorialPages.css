@@ -1,0 +1,15 @@
+.editorial-page{--ep-paper:#fbf8f2;--ep-cream:#f3ece5;--ep-rule:#d8ccc4;background:var(--ep-paper);color:hsl(var(--ink));padding-top:var(--storefront-offset,116px);overflow:clip}
+.editorial-shell{width:min(1400px,100%);margin-inline:auto;padding-inline:clamp(24px,4.8vw,72px)}
+.editorial-page h1,.editorial-page h2,.editorial-page h3{font-family:'Cormorant Garamond','SHENERIO Editorial Fallback',Georgia,serif;font-weight:300;letter-spacing:-.015em}
+.editorial-page p{font-size:16px;line-height:1.75}
+.editorial-page .editorial-kicker{font-size:11px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:hsl(var(--ink-soft))}
+.editorial-page img{display:block}
+.editorial-button{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;min-height:48px;padding:12px 21px;border:1px solid hsl(var(--ink));border-radius:11px;background:hsl(var(--ink));color:white;font-size:13px;line-height:1.5}
+.editorial-button:hover{background:#35302f}
+.editorial-link{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:44px;border-bottom:1px solid currentColor;font-size:13px;line-height:1.6}
+.editorial-page .editorial-review{font-size:11px;line-height:1.6;color:hsl(var(--ink-soft))}
+.editorial-page :is(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid hsl(var(--ink));outline-offset:5px}
+.editorial-page [id]{scroll-margin-top:calc(var(--storefront-offset,116px) + 22px)}
+@media(max-width:767px){.editorial-shell{padding-inline:22px}.editorial-page p{font-size:16px}.editorial-page .editorial-kicker{font-size:10px}}
+@media(max-width:359px){.editorial-shell{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){.editorial-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

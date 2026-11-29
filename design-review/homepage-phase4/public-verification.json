@@ -1,0 +1,141 @@
+{
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "announcements": 4,
+      "overflow": false,
+      "mp4Requests": [],
+      "bands": [
+        {
+          "title": "Skincare you can feel",
+          "state": "still",
+          "height": 440,
+          "expectedHeight": 440,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/sensory-poster-desktop.webp"
+        },
+        {
+          "title": "Luxury in every detail",
+          "state": "still",
+          "height": 440,
+          "expectedHeight": 440,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/detail-poster-desktop.webp"
+        }
+      ],
+      "newsletterUnavailable": true,
+      "unapprovedOfferHidden": true,
+      "customerContentHidden": true,
+      "passed": true
+    },
+    {
+      "name": "tablet",
+      "width": 1024,
+      "height": 900,
+      "announcements": 4,
+      "overflow": false,
+      "mp4Requests": [],
+      "bands": [
+        {
+          "title": "Skincare you can feel",
+          "state": "still",
+          "height": 380,
+          "expectedHeight": 380,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/sensory-poster-desktop.webp"
+        },
+        {
+          "title": "Luxury in every detail",
+          "state": "still",
+          "height": 380,
+          "expectedHeight": 380,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/detail-poster-desktop.webp"
+        }
+      ],
+      "newsletterUnavailable": true,
+      "unapprovedOfferHidden": true,
+      "customerContentHidden": true,
+      "passed": true
+    },
+    {
+      "name": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "announcements": 4,
+      "overflow": false,
+      "mp4Requests": [],
+      "bands": [
+        {
+          "title": "Skincare you can feel",
+          "state": "still",
+          "height": 340,
+          "expectedHeight": 340,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/sensory-poster-mobile.webp"
+        },
+        {
+          "title": "Luxury in every detail",
+          "state": "still",
+          "height": 340,
+          "expectedHeight": 340,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/detail-poster-mobile.webp"
+        }
+      ],
+      "newsletterUnavailable": true,
+      "unapprovedOfferHidden": true,
+      "customerContentHidden": true,
+      "passed": true
+    },
+    {
+      "name": "mobile-375",
+      "width": 375,
+      "height": 812,
+      "announcements": 4,
+      "overflow": false,
+      "mp4Requests": [],
+      "bands": [
+        {
+          "title": "Skincare you can feel",
+          "state": "still",
+          "height": 340,
+          "expectedHeight": 340,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/sensory-poster-mobile.webp"
+        },
+        {
+          "title": "Luxury in every detail",
+          "state": "still",
+          "height": 340,
+          "expectedHeight": 340,
+          "videos": 0,
+          "controls": 0,
+          "posterLoaded": true,
+          "poster": "http://127.0.0.1:4173/assets/detail-poster-mobile.webp"
+        }
+      ],
+      "newsletterUnavailable": true,
+      "unapprovedOfferHidden": true,
+      "customerContentHidden": true,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

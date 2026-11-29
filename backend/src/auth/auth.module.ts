@@ -1,0 +1,19 @@
+import { OtpService } from "./otp.service";
+import { VerificationMailService } from "./verification-mail.service";
+import { Global, Module } from "@nestjs/common";
+import { UsersModule } from "../users/users.module";
+import { AuthService } from "./auth.service";
+import { SessionsService } from "./sessions.service";
+import { JwtAuthGuard } from "./jwt-auth.guard";
+import { AuthController } from "./auth.controller";
+import { RecoveryController } from "./recovery.controller";
+import { PasswordRecoveryService } from "./password-recovery.service";
+import { StaffController } from "./staff.controller";
+@Global()
+@Module({
+  imports: [UsersModule],
+  providers: [AuthService, SessionsService, JwtAuthGuard, OtpService, VerificationMailService, PasswordRecoveryService],
+  controllers: [AuthController, RecoveryController, StaffController],
+  exports: [AuthService, SessionsService, JwtAuthGuard, UsersModule, OtpService],
+})
+export class AuthModule {}

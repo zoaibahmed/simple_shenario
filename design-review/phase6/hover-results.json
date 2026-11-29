@@ -1,0 +1,805 @@
+{
+  "hover": [
+    {
+      "width": 1440,
+      "route": "/",
+      "product": "lumiclear-target-serum",
+      "before": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 60,
+          "y": 158.19090270996094,
+          "documentY": 1610.190902709961,
+          "width": 632,
+          "height": 421.328125
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "during": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0.133302,
+        "alternateOpacity": 0.866698,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 60,
+          "y": 158.15625,
+          "documentY": 1610.15625,
+          "width": 632,
+          "height": 421.328125
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "after": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 60,
+          "y": 158.15625,
+          "documentY": 1610.15625,
+          "width": 632,
+          "height": 421.328125
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "product": "lumiclear-radiance-cream",
+      "before": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 748,
+          "y": 158.15625,
+          "documentY": 1610.15625,
+          "width": 632,
+          "height": 421.328125
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "during": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0.134283,
+        "alternateOpacity": 0.865717,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 748,
+          "y": 158.15625,
+          "documentY": 1610.15625,
+          "width": 632,
+          "height": 421.328125
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "after": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 748,
+          "y": 158.15625,
+          "documentY": 1610.15625,
+          "width": 632,
+          "height": 421.328125
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    },
+    {
+      "width": 1440,
+      "route": "/shop",
+      "product": "lumiclear-target-serum",
+      "before": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 160,
+          "y": 470.890625,
+          "documentY": 470.890625,
+          "width": 528,
+          "height": 352
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "during": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0.133157,
+        "alternateOpacity": 0.866843,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 160,
+          "y": 242.890625,
+          "documentY": 470.890625,
+          "width": 528,
+          "height": 352
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "after": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 160,
+          "y": 242.890625,
+          "documentY": 470.890625,
+          "width": 528,
+          "height": 352
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    },
+    {
+      "width": 1440,
+      "route": "/shop",
+      "product": "lumiclear-radiance-cream",
+      "before": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 752,
+          "y": 242.890625,
+          "documentY": 470.890625,
+          "width": 528,
+          "height": 352
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "during": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0.103444,
+        "alternateOpacity": 0.896556,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 752,
+          "y": 242.890625,
+          "documentY": 470.890625,
+          "width": 528,
+          "height": 352
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "after": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 752,
+          "y": 242.890625,
+          "documentY": 470.890625,
+          "width": 528,
+          "height": 352
+        },
+        "documentWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "product": "lumiclear-target-serum",
+      "before": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 40,
+          "y": 220.95248413085938,
+          "documentY": 1658.9524841308594,
+          "width": 444,
+          "height": 296.0000305175781
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "during": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0.102679,
+        "alternateOpacity": 0.897321,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 40,
+          "y": -0.09375,
+          "documentY": 1658.90625,
+          "width": 444,
+          "height": 296
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "after": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 40,
+          "y": -0.09375,
+          "documentY": 1658.90625,
+          "width": 444,
+          "height": 296
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "product": "lumiclear-radiance-cream",
+      "before": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 540,
+          "y": -0.09375,
+          "documentY": 1658.90625,
+          "width": 444,
+          "height": 296
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "during": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0.133809,
+        "alternateOpacity": 0.866191,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 540,
+          "y": -0.09375,
+          "documentY": 1658.90625,
+          "width": 444,
+          "height": 296
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "after": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 540,
+          "y": -0.09375,
+          "documentY": 1658.90625,
+          "width": 444,
+          "height": 296
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    },
+    {
+      "width": 1024,
+      "route": "/shop",
+      "product": "lumiclear-target-serum",
+      "before": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 40,
+          "y": 470.890625,
+          "documentY": 470.890625,
+          "width": 440,
+          "height": 293.328125
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "during": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0.357834,
+        "alternateOpacity": 0.642166,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 40,
+          "y": 470.890625,
+          "documentY": 470.890625,
+          "width": 440,
+          "height": 293.328125
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "after": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 40,
+          "y": 470.890625,
+          "documentY": 470.890625,
+          "width": 440,
+          "height": 293.328125
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    },
+    {
+      "width": 1024,
+      "route": "/shop",
+      "product": "lumiclear-radiance-cream",
+      "before": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 544,
+          "y": -0.109375,
+          "documentY": 470.890625,
+          "width": 440,
+          "height": 293.328125
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "during": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0.282011,
+        "alternateOpacity": 0.717988,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 544,
+          "y": -0.109375,
+          "documentY": 470.890625,
+          "width": 440,
+          "height": 293.328125
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "after": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 0,
+        "alternateOpacity": 1,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 544,
+          "y": -0.109375,
+          "documentY": 470.890625,
+          "width": 440,
+          "height": 293.328125
+        },
+        "documentWidth": 1024,
+        "viewportWidth": 1024
+      },
+      "keyboard": "focus crossfades; Tab restores primary"
+    }
+  ],
+  "mobile": [
+    {
+      "width": 390,
+      "route": "/",
+      "product": "lumiclear-target-serum",
+      "state": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 226.2388458251953,
+          "documentY": 1713.2388458251953,
+          "width": 342,
+          "height": 227.99998474121094
+        },
+        "documentWidth": 390,
+        "viewportWidth": 390
+      },
+      "navigation": "one tap"
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "product": "lumiclear-radiance-cream",
+      "state": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 496.96875,
+          "documentY": 2099.96875,
+          "width": 342,
+          "height": 228
+        },
+        "documentWidth": 390,
+        "viewportWidth": 390
+      },
+      "navigation": "one tap"
+    },
+    {
+      "width": 390,
+      "route": "/shop",
+      "product": "lumiclear-target-serum",
+      "state": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 531.265625,
+          "documentY": 531.265625,
+          "width": 342,
+          "height": 228
+        },
+        "documentWidth": 390,
+        "viewportWidth": 390
+      },
+      "navigation": "one tap"
+    },
+    {
+      "width": 390,
+      "route": "/shop",
+      "product": "lumiclear-radiance-cream",
+      "state": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 285.835693359375,
+          "documentY": 1156.835693359375,
+          "width": 342,
+          "height": 228
+        },
+        "documentWidth": 390,
+        "viewportWidth": 390
+      },
+      "navigation": "one tap"
+    },
+    {
+      "width": 375,
+      "route": "/",
+      "product": "lumiclear-target-serum",
+      "state": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 216.01492309570312,
+          "documentY": 1685.0149230957031,
+          "width": 327,
+          "height": 218
+        },
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "navigation": "one tap"
+    },
+    {
+      "width": 375,
+      "route": "/",
+      "product": "lumiclear-radiance-cream",
+      "state": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 474.796875,
+          "documentY": 2061.796875,
+          "width": 327,
+          "height": 218
+        },
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "navigation": "one tap"
+    },
+    {
+      "width": 375,
+      "route": "/shop",
+      "product": "lumiclear-target-serum",
+      "state": {
+        "href": "#/product/lumiclear-target-serum",
+        "primarySrc": "/assets/serum-main.jpeg",
+        "alternateSrc": "/assets/serum-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 531.265625,
+          "documentY": 531.265625,
+          "width": 327,
+          "height": 218
+        },
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "navigation": "one tap"
+    },
+    {
+      "width": 375,
+      "route": "/shop",
+      "product": "lumiclear-radiance-cream",
+      "state": {
+        "href": "#/product/lumiclear-radiance-cream",
+        "primarySrc": "/assets/cream-main.jpeg",
+        "alternateSrc": "/assets/cream-lifestyle.jpg",
+        "primaryOpacity": 1,
+        "alternateOpacity": 0,
+        "primaryTransition": "0.45s",
+        "alternateTransition": "0.45s",
+        "primaryLoaded": true,
+        "alternateLoaded": true,
+        "box": {
+          "x": 24,
+          "y": 274.89801025390625,
+          "documentY": 1146.8980102539062,
+          "width": 327,
+          "height": 218
+        },
+        "documentWidth": 375,
+        "viewportWidth": 375
+      },
+      "navigation": "one tap"
+    }
+  ],
+  "reducedMotion": [
+    {
+      "href": "#/product/lumiclear-target-serum",
+      "primarySrc": "/assets/serum-main.jpeg",
+      "alternateSrc": "/assets/serum-lifestyle.jpg",
+      "primaryOpacity": 0,
+      "alternateOpacity": 1,
+      "primaryTransition": "0s",
+      "alternateTransition": "0s",
+      "primaryLoaded": true,
+      "alternateLoaded": true,
+      "box": {
+        "x": 160,
+        "y": 470.890625,
+        "documentY": 470.890625,
+        "width": 528,
+        "height": 352
+      },
+      "documentWidth": 1440,
+      "viewportWidth": 1440
+    }
+  ],
+  "announcements": [
+    {
+      "width": 1440,
+      "categories": 4,
+      "manual": "four category controls",
+      "pauseResume": true
+    },
+    {
+      "width": 390,
+      "categories": 4,
+      "manual": "Next",
+      "pauseResume": true
+    }
+  ],
+  "films": [
+    {
+      "index": 0,
+      "currentTime": 0.718,
+      "duration": 3.6,
+      "paused": false,
+      "persistentControl": false
+    },
+    {
+      "index": 1,
+      "currentTime": 0.7372,
+      "duration": 3.6,
+      "paused": false,
+      "persistentControl": false
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "D:/new-client/design-review/phase6/home-desktop-default.png",
+    "D:/new-client/design-review/phase6/home-desktop-hover.png",
+    "D:/new-client/design-review/phase6/shop-desktop-default.png",
+    "D:/new-client/design-review/phase6/shop-desktop-hover.png",
+    "D:/new-client/design-review/phase6/home-mobile-390.png",
+    "D:/new-client/design-review/phase6/shop-mobile-390.png",
+    "D:/new-client/design-review/phase6/home-mobile-375.png",
+    "D:/new-client/design-review/phase6/shop-mobile-375.png"
+  ]
+}

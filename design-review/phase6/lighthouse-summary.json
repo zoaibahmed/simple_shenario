@@ -1,0 +1,136 @@
+{
+  "url": "http://127.0.0.1:4175/",
+  "lighthouseVersion": "13.6.0",
+  "runs": [
+    {
+      "device": "desktop",
+      "fetchTime": "2026-11-24T20:13:21.606Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 583.2047,
+          "displayValue": "0.6 s"
+        },
+        "largest-contentful-paint": {
+          "value": 1018.0597,
+          "displayValue": "1.0 s"
+        },
+        "speed-index": {
+          "value": 1115.3323219869574,
+          "displayValue": "1.1 s"
+        },
+        "total-blocking-time": {
+          "value": 51,
+          "displayValue": "50 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.004270056207543326,
+          "displayValue": "0.004"
+        },
+        "interactive": {
+          "value": 1030.0597,
+          "displayValue": "1.0 s"
+        }
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "score": 0.99,
+            "title": "First Contentful Paint",
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "score": 0.94,
+            "title": "Largest Contentful Paint",
+            "displayValue": "1.0 s"
+          },
+          {
+            "id": "speed-index",
+            "score": 0.95,
+            "title": "Speed Index",
+            "displayValue": "1.1 s"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": []
+      },
+      "runtimeError": null
+    },
+    {
+      "device": "mobile",
+      "fetchTime": "2026-11-24T20:13:37.797Z",
+      "scores": {
+        "performance": 77,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1520.5938999999998,
+          "displayValue": "1.5 s"
+        },
+        "largest-contentful-paint": {
+          "value": 4210.2931,
+          "displayValue": "4.2 s"
+        },
+        "speed-index": {
+          "value": 2648.413018553517,
+          "displayValue": "2.6 s"
+        },
+        "total-blocking-time": {
+          "value": 339.5,
+          "displayValue": "340 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "displayValue": "0"
+        },
+        "interactive": {
+          "value": 4396.784265,
+          "displayValue": "4.4 s"
+        }
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "score": 0.95,
+            "title": "First Contentful Paint",
+            "displayValue": "1.5 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "score": 0.44,
+            "title": "Largest Contentful Paint",
+            "displayValue": "4.2 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "score": 0.74,
+            "title": "Total Blocking Time",
+            "displayValue": "340 ms"
+          },
+          {
+            "id": "speed-index",
+            "score": 0.97,
+            "title": "Speed Index",
+            "displayValue": "2.6 s"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": []
+      },
+      "runtimeError": null
+    }
+  ]
+}

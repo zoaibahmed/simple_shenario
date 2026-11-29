@@ -1,0 +1,107 @@
+.formulation-opening{padding-block:54px 50px}
+.formulation-opening h1{font-size:clamp(43px,4.9vw,73px);line-height:1.04;max-width:24ch;margin-block:24px 35px;text-wrap:balance}
+.formulation-opening-media{position:relative;overflow:hidden;border-radius:24px;aspect-ratio:2.8;margin:0;background:var(--ep-cream)}
+.formulation-opening-media img{width:100%;height:100%;object-fit:cover;object-position:50% 67%}
+.formulation-opening-media figcaption{position:absolute;bottom:17px;left:19px;padding:8px 12px;background:#fbf8f2ed;border-radius:8px;font-size:11px}
+.formulation-introduction{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10%;margin-top:33px}
+.formulation-introduction>p{font:400 clamp(25px,2.6vw,36px)/1.3 'Cormorant Garamond',serif;letter-spacing:-.02em;max-width:27ch}
+.formulation-introduction>div{max-width:55ch}
+.formulation-introduction>div p+p{margin-top:15px}
+.formulation-source-note{max-width:100ch;margin-top:23px}
+.formulation-atlas-section{padding-block:30px 53px}
+.formulation-atlas-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:34px}
+.formulation-atlas-heading h2{font-size:clamp(42px,4.8vw,70px);line-height:1.03;margin-top:16px}
+.formulation-atlas-heading>p{font-size:15px;color:hsl(var(--ink-soft))}
+.formulation-atlas{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:0 6%}
+.formulation-atlas-media{grid-column:1;grid-row:1;position:relative;isolation:isolate;overflow:hidden;border-radius:23px;aspect-ratio:1.62;background:var(--ep-cream)}
+.formulation-atlas-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(0 0 0 100%);transform:scale(1.035)}
+.formulation-atlas-media>img[data-active=true]{opacity:1;clip-path:inset(0);transform:scale(1);z-index:1}
+.formulation-media-caption{position:absolute;left:13px;bottom:13px;z-index:2;border-radius:7px;padding:6px 10px;background:#fbf8f2ed;font-size:10px}
+.formulation-media-caption a{text-decoration:underline;text-underline-offset:3px}
+.formulation-atlas-navigation{grid-column:2;grid-row:1/3;align-self:start}
+.formulation-atlas-tabs{border-top:1px solid var(--ep-rule)}
+.formulation-atlas-tabs button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:13px;min-height:67px;border-bottom:1px solid var(--ep-rule);padding:12px 13px;color:hsl(var(--ink-soft))}
+.formulation-atlas-tabs button>span:first-child{font:400 clamp(23px,2vw,30px)/1.05 'Cormorant Garamond',serif;letter-spacing:-.02em}
+.formulation-atlas-tabs small{display:block;margin-top:6px;font:400 10px/1.4 Jost,sans-serif;letter-spacing:.02em}
+.formulation-atlas-tabs button>span:last-child{opacity:0}
+.formulation-atlas-tabs [aria-selected=true]{background:var(--ep-cream);border-color:transparent;border-radius:12px;color:hsl(var(--ink))}
+.formulation-atlas-tabs [aria-selected=true]>span:last-child{opacity:1}
+.formulation-atlas-mobile{display:none}
+.formulation-atlas-status{font-size:11px!important;color:hsl(var(--ink-soft));line-height:1.6!important;min-height:22px;margin-top:13px}
+.formulation-atlas-panels{grid-column:1;grid-row:2;display:grid;padding-top:23px}
+.formulation-atlas-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.67fr);gap:7%;opacity:0;visibility:hidden;transform:translateY(8px)}
+.formulation-atlas-panel[data-active=true]{opacity:1;visibility:visible;transform:translateY(0)}
+.formulation-atlas-panel h3{font-size:clamp(32px,3vw,45px);line-height:1.05;margin-block:9px 14px}
+.formulation-atlas-panel>div>p:last-child{font-size:15px;line-height:1.7;max-width:46ch}
+.formulation-product-association{padding-top:5px}
+.formulation-product-association>span{display:block;font-size:10px;color:hsl(var(--ink-soft));margin-bottom:7px}
+.formulation-product-association a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;font-size:12px;text-decoration:underline;text-underline-offset:4px;line-height:1.6}
+.formulation-atlas-footnote{font-size:12px!important;line-height:1.7!important;max-width:91ch;border-top:1px solid var(--ep-rule);padding-top:19px;margin-top:22px;color:hsl(var(--ink-soft))}
+.formulation-atlas-section>.editorial-review{margin-top:9px;max-width:100ch}
+.formulation-chapter-heading{display:flex;align-items:baseline;justify-content:space-between;gap:30px;margin-bottom:27px}
+.formulation-chapter-heading h2{font-size:clamp(43px,5vw,73px);line-height:1.05}
+.formulation-hydration{padding-block:48px 51px;background:var(--ep-cream);view-timeline-name:--formulation-hydration;view-timeline-axis:block}
+.formulation-hydration-composition{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:7%;align-items:center}
+.formulation-hydration-visual{position:relative;aspect-ratio:1.25;overflow:hidden;border-radius:23px;margin:0;background:var(--ep-paper)}
+.formulation-hydration-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.formulation-hydration-skin{object-position:28% 45%}
+.formulation-hydration-texture{object-position:50% 58%}
+.formulation-hydration-visual figcaption{position:absolute;bottom:14px;left:13px;right:13px;z-index:2;background:#fbf8f2ed;padding:7px 10px;border-radius:8px;font-size:10px}
+.formulation-hydration-copy>span{display:block;font-size:11px;color:hsl(var(--ink-soft));margin-bottom:22px}
+.formulation-hydration-copy p+p{margin-top:14px}
+.formulation-hydration-copy .editorial-link{margin-top:17px}
+.formulation-conditioning{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12%;align-items:center;padding-block:58px}
+.formulation-editorial-image{margin:0;overflow:hidden;border-radius:23px;position:relative;background:var(--ep-cream)}
+.formulation-editorial-image img{width:100%;height:100%;object-fit:cover}
+.formulation-conditioning figure{aspect-ratio:1.15}
+.formulation-conditioning img{object-position:50% 35%}
+.formulation-conditioning h2{font-size:clamp(40px,4.3vw,63px);line-height:1.07;margin-block:17px 25px}
+.formulation-conditioning>div>p:not(.editorial-kicker){max-width:48ch}
+.formulation-conditioning>div>p+p{margin-top:14px}
+.formulation-nourishment{padding-block:4px 52px}
+.formulation-nourishment figure{aspect-ratio:2.5}
+.formulation-nourishment figure img{object-position:50% 56%}
+.formulation-nourishment figcaption{position:absolute;top:17px;right:18px;padding:7px 11px;border-radius:8px;background:#fbf8f2ed;font-size:11px}
+.formulation-nourishment-copy{position:relative;z-index:1;max-width:690px;margin-top:-72px;margin-left:38px;padding:32px 38px 22px;border-radius:22px;background:var(--ep-paper)}
+.formulation-nourishment h2{font-size:clamp(39px,4.2vw,62px);line-height:1.05;margin-block:15px 23px}
+.formulation-nourishment-copy p+p{margin-top:13px}
+.formulation-niacinamide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10%;padding-block:20px 60px}
+.formulation-niacinamide h2{font-size:clamp(43px,4.5vw,66px);line-height:1.05;margin-block:16px 23px}
+.formulation-niacinamide p+p{margin-top:14px}
+.formulation-niacinamide small{display:block;font-size:11px;line-height:1.7;margin-top:18px;color:hsl(var(--ink-soft));max-width:55ch}
+.formulation-niacinamide figure{aspect-ratio:1.25}
+.formulation-botanicals{padding-block:47px 43px;background:var(--ep-cream)}
+.formulation-botanical-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8%;align-items:end;margin-bottom:31px}
+.formulation-botanical-heading h2{font-size:clamp(40px,4.8vw,70px);line-height:1.05;margin-top:17px}
+.formulation-botanical-image{aspect-ratio:2.1}
+.formulation-botanical-image img{object-position:50% 45%}
+.formulation-botanical-caption{display:flex;justify-content:space-between;align-items:baseline;gap:25px;margin-top:17px;font-size:10px;line-height:1.6;color:hsl(var(--ink-soft))}
+.formulation-botanical-caption>span{max-width:55ch}
+.formulation-botanical-caption a{text-decoration:underline;text-underline-offset:3px}
+.formulation-commitment{padding-block:61px 65px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:23px 9%;align-items:end}
+.formulation-commitment h2{grid-column:1/-1;font:400 12px/1.5 Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--ink-soft))}
+.formulation-commitment .formulation-commitment-statement{font:400 clamp(36px,4vw,59px)/1.08 'Cormorant Garamond',serif;letter-spacing:-.035em}
+.formulation-commitment .editorial-button{margin-top:24px}
+@media(prefers-reduced-motion:no-preference){
+ .formulation-opening h1{animation:formulation-opening-copy .85s cubic-bezier(.22,.7,.2,1) both}
+ .formulation-opening-media img{animation:formulation-opening-image 1.05s cubic-bezier(.22,.7,.2,1) .08s both}
+ .formulation-atlas-media>img{transition:clip-path .8s cubic-bezier(.22,.7,.2,1),opacity .5s,transform 1s cubic-bezier(.22,.7,.2,1)}
+ .formulation-atlas-panel{transition:opacity .45s ease,transform .65s ease,visibility .45s}
+ .formulation-editorial-image{clip-path:inset(0 round 23px);transition:clip-path .9s cubic-bezier(.22,.7,.2,1),transform .9s cubic-bezier(.22,.7,.2,1)}
+ [data-reveal=pending]>.formulation-editorial-image,.formulation-editorial-image[data-reveal=pending]{clip-path:inset(0 0 12% 0 round 23px);transform:translateY(13px)}
+ @supports(animation-timeline:view()){
+  .formulation-hydration-texture{animation-name:formulation-hydration-wipe;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--formulation-hydration;animation-range:entry 15% cover 75%}
+ }
+}
+@keyframes formulation-opening-copy{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes formulation-opening-image{from{clip-path:inset(0 0 13% 0);transform:scale(1.025)}to{clip-path:inset(0);transform:scale(1)}}
+@keyframes formulation-hydration-wipe{from{clip-path:inset(0);transform:scale(1.04)}to{clip-path:inset(0 100% 0 0);transform:scale(1)}}
+@media(max-width:1023px){.formulation-atlas{gap:0 5%;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.formulation-atlas-panel{display:block}.formulation-product-association{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:17px}.formulation-product-association>span{flex-basis:100%;margin-bottom:0}.formulation-product-association a{max-width:100%}.formulation-conditioning{gap:7%}.formulation-nourishment-copy{max-width:600px;margin-left:22px;padding-inline:28px}.formulation-hydration-composition{gap:5%}.formulation-hydration-visual{aspect-ratio:.95}.formulation-botanical-heading{gap:5%}.formulation-atlas-tabs button{min-height:70px;padding-inline:11px}}
+@media(max-width:767px){
+ .formulation-opening{padding-block:36px 30px}.formulation-opening h1{font-size:clamp(33px,8.9vw,47px);max-width:100%;line-height:1.05;margin-block:19px 26px}.formulation-opening-media{aspect-ratio:1.4;border-radius:20px}.formulation-opening-media img{object-position:50% 65%}.formulation-opening-media figcaption{font-size:10px;left:12px;bottom:12px}.formulation-introduction{display:block;margin-top:25px}.formulation-introduction>p{font-size:28px;max-width:100%}.formulation-introduction>div{margin-top:23px}.formulation-source-note{margin-top:20px}
+ .formulation-atlas-section{padding-block:28px 36px}.formulation-atlas-heading{display:block;margin-bottom:25px}.formulation-atlas-heading h2{font-size:43px;margin-top:14px}.formulation-atlas-heading>p{font-size:15px;margin-top:20px}.formulation-atlas{display:flex;flex-direction:column;gap:0}.formulation-atlas-media{width:100%;aspect-ratio:1.32;border-radius:20px}.formulation-media-caption{font-size:9px;left:11px;bottom:11px;padding:5px 8px}.formulation-atlas-navigation{order:1;width:100%;margin-top:22px}.formulation-atlas-tabs{display:none}.formulation-atlas-mobile{display:block}.formulation-atlas-mobile label{display:block;font-size:12px;margin-bottom:8px}.formulation-atlas-mobile>div{display:flex;gap:8px}.formulation-atlas-mobile select{appearance:auto;min-width:0;width:100%;height:48px;flex:1;font-size:16px;background:var(--ep-paper);border:1px solid var(--ep-rule);border-radius:10px;padding:8px}.formulation-atlas-mobile button{width:44px;height:48px;border:1px solid var(--ep-rule);border-radius:10px;flex-shrink:0}.formulation-atlas-status{font-size:10px!important;min-height:16px;margin-top:8px}.formulation-atlas-panels{order:2;padding-top:18px}.formulation-atlas-panel{display:block}.formulation-atlas-panel h3{font-size:36px;max-width:100%;margin-block:8px 14px}.formulation-atlas-panel>div>p:last-child{font-size:15px;max-width:none}.formulation-product-association{padding-right:50px;margin-top:16px}.formulation-atlas-footnote{margin-top:19px;font-size:11px!important}.formulation-atlas-section>.editorial-review{font-size:10px}
+ .formulation-hydration{padding-block:35px}.formulation-chapter-heading{display:block;margin-bottom:22px}.formulation-chapter-heading h2{font-size:46px;margin-top:14px}.formulation-hydration-composition{display:block}.formulation-hydration-visual{aspect-ratio:1.2;border-radius:20px}.formulation-hydration-visual figcaption{font-size:9px;left:10px;right:10px;bottom:10px}.formulation-hydration-copy{margin-top:25px}.formulation-hydration-copy>span{margin-bottom:16px}
+ .formulation-conditioning{display:block;padding-block:37px}.formulation-conditioning figure{aspect-ratio:1.35;border-radius:20px}.formulation-conditioning>div{margin-top:24px}.formulation-conditioning h2{font-size:42px;margin-block:14px 20px}.formulation-conditioning>div>p:not(.editorial-kicker){max-width:none}.formulation-nourishment{padding-block:3px 35px}.formulation-nourishment figure{aspect-ratio:1.4;border-radius:20px}.formulation-nourishment figcaption{font-size:10px;right:12px;top:12px}.formulation-nourishment-copy{margin:0;padding:24px 0 0;max-width:none;border-radius:0}.formulation-nourishment h2{font-size:38px;margin-block:14px 20px}
+ .formulation-niacinamide{display:flex;flex-direction:column-reverse;gap:24px;padding-block:0 36px}.formulation-niacinamide figure{width:100%;aspect-ratio:1.4;border-radius:20px}.formulation-niacinamide h2{font-size:43px;margin-block:14px 20px}.formulation-niacinamide small{font-size:10px}.formulation-botanicals{padding-block:34px}.formulation-botanical-heading{display:block;margin-bottom:24px}.formulation-botanical-heading h2{font-size:42px;margin-top:14px}.formulation-botanical-heading>div+div{margin-top:23px}.formulation-botanical-image{aspect-ratio:1.25;border-radius:20px}.formulation-botanical-caption{display:block;font-size:10px;margin-top:14px}.formulation-botanical-caption>span{display:block}.formulation-botanical-caption>span+span{margin-top:10px}.formulation-commitment{display:block;padding-block:36px 41px}.formulation-commitment .formulation-commitment-statement{font-size:38px;margin-block:21px 23px}.formulation-commitment .editorial-button{margin-top:22px}
+}
+@media(max-width:359px){.formulation-opening h1{font-size:32px}.formulation-atlas-heading h2{font-size:40px}.formulation-atlas-panel h3{font-size:33px}.formulation-conditioning h2,.formulation-botanical-heading h2{font-size:38px}.formulation-nourishment h2{font-size:34px}.formulation-commitment .formulation-commitment-statement{font-size:35px}}

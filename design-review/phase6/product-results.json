@@ -1,0 +1,95 @@
+{
+  "products": [
+    {
+      "slug": "lumiclear-target-serum",
+      "width": 1440,
+      "accordions": 4,
+      "gallery": "pointer, ArrowRight and Home",
+      "quantity": true,
+      "previewBag": true,
+      "ingredientOptions": 7
+    },
+    {
+      "slug": "lumiclear-radiance-cream",
+      "width": 1440,
+      "accordions": 4,
+      "gallery": "pointer, ArrowRight and Home",
+      "quantity": true,
+      "previewBag": false,
+      "ingredientOptions": 11
+    },
+    {
+      "slug": "lumiclear-target-serum",
+      "width": 390,
+      "accordions": 4,
+      "gallery": "pointer, ArrowRight and Home",
+      "quantity": true,
+      "previewBag": true,
+      "ingredientOptions": 7
+    },
+    {
+      "slug": "lumiclear-radiance-cream",
+      "width": 390,
+      "accordions": 4,
+      "gallery": "pointer, ArrowRight and Home",
+      "quantity": true,
+      "previewBag": false,
+      "ingredientOptions": 11
+    }
+  ],
+  "layouts": [
+    {
+      "slug": "lumiclear-target-serum",
+      "viewport": 1440,
+      "document": 1440,
+      "broken": []
+    },
+    {
+      "slug": "lumiclear-radiance-cream",
+      "viewport": 1440,
+      "document": 1440,
+      "broken": []
+    },
+    {
+      "slug": "lumiclear-target-serum",
+      "viewport": 390,
+      "document": 390,
+      "broken": []
+    },
+    {
+      "slug": "lumiclear-radiance-cream",
+      "viewport": 390,
+      "document": 390,
+      "broken": []
+    }
+  ],
+  "axe": [
+    {
+      "slug": "lumiclear-target-serum",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "slug": "lumiclear-radiance-cream",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "slug": "lumiclear-target-serum",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "slug": "lumiclear-radiance-cream",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "D:/new-client/design-review/phase6/product-serum-1440-ingredients.png",
+    "D:/new-client/design-review/phase6/product-cream-1440-ingredients.png",
+    "D:/new-client/design-review/phase6/product-serum-390-ingredients.png",
+    "D:/new-client/design-review/phase6/product-cream-390-ingredients.png"
+  ]
+}

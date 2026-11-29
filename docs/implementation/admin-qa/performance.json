@@ -1,0 +1,17 @@
+{
+  "environment": "Atlas development; sequential warm local browser/API checks, not a load benchmark",
+  "performance": [
+    {
+      "endpoint": "admin/analytics?days=30",
+      "samples": 7,
+      "medianMs": 614,
+      "maximumMs": 1121
+    },
+    {
+      "endpoint": "admin/telemetry",
+      "samples": 7,
+      "medianMs": 348,
+      "maximumMs": 685
+    }
+  ]
+}

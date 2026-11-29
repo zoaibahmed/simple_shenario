@@ -1,0 +1,303 @@
+{
+  "checks": [
+    {
+      "name": "Computed image transition is 1600ms with refined easing",
+      "passed": true
+    },
+    {
+      "name": "Computed heading reveal is 700ms with 120ms delay",
+      "passed": true,
+      "actual": {
+        "tag": "H1",
+        "opacity": 1,
+        "duration": "0.7s",
+        "delay": "0.12s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      }
+    },
+    {
+      "name": "Description and CTA reveal later",
+      "passed": true,
+      "descriptionDelay": "0.26s",
+      "ctaDelay": "0.4s"
+    },
+    {
+      "name": "Initial active copy is visible",
+      "passed": true
+    },
+    {
+      "name": "Autoplay advances after approximately 6500ms",
+      "passed": true,
+      "elapsedMs": 6605
+    },
+    {
+      "name": "Next-arrow crossfade has a visible intermediate state",
+      "passed": true,
+      "sample400ms": {
+        "targetMs": 400,
+        "actualMs": 426,
+        "outgoing": 0.330606,
+        "incoming": 0.669394,
+        "opacitySum": 1
+      }
+    },
+    {
+      "name": "Crossfade retains a photographic layer without opacity gap",
+      "passed": true
+    },
+    {
+      "name": "Crossfade settles at approximately 1600ms",
+      "passed": true,
+      "sample1700ms": {
+        "targetMs": 1700,
+        "actualMs": 1732,
+        "outgoing": 0,
+        "incoming": 1,
+        "opacitySum": 1
+      }
+    },
+    {
+      "name": "Animation remains smooth in browser frame sampling",
+      "passed": true,
+      "approximateFps": 58.9
+    },
+    {
+      "name": "Previous-arrow navigation completes smoothly",
+      "passed": true
+    },
+    {
+      "name": "Slide-indicator navigation completes smoothly",
+      "passed": true
+    },
+    {
+      "name": "Rapid interrupted interactions settle without broken slides",
+      "passed": true
+    },
+    {
+      "name": "Keyboard activation produces the same transition",
+      "passed": true
+    },
+    {
+      "name": "Desktop has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Mobile retains 1600ms transition and no overflow",
+      "passed": true
+    },
+    {
+      "name": "Mobile copy and CTA remain inside hero",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion disables autoplay",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion makes image and copy transitions effectively instant",
+      "passed": true,
+      "slideDuration": "1e-05s",
+      "copyDuration": "1e-05s"
+    },
+    {
+      "name": "Reduced motion disables decorative image animation",
+      "passed": true
+    },
+    {
+      "name": "Reduced-motion manual navigation remains functional",
+      "passed": true,
+      "selected": "Slide 2",
+      "incomingOpacity": 1
+    },
+    {
+      "name": "Cold production build serves the repaired transition",
+      "passed": true,
+      "selected": "Slide 2",
+      "durations": [
+        "1.6s",
+        "1.6s",
+        "1.6s"
+      ]
+    },
+    {
+      "name": "No browser console, page or HTTP errors",
+      "passed": true,
+      "issueCount": 0
+    }
+  ],
+  "issues": [],
+  "samples": {
+    "initialSlides": [
+      {
+        "className": "hero-slide-crossfade absolute inset-0 scale-100 opacity-100",
+        "ariaHidden": "false",
+        "opacity": 1,
+        "duration": "1.6s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "property": "opacity, transform",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "className": "hero-slide-crossfade absolute inset-0 scale-[1.04] opacity-0",
+        "ariaHidden": "true",
+        "opacity": 0,
+        "duration": "1.6s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "property": "opacity, transform",
+        "transform": "matrix(1.04, 0, 0, 1.04, 0, 0)"
+      },
+      {
+        "className": "hero-slide-crossfade absolute inset-0 scale-[1.04] opacity-0",
+        "ariaHidden": "true",
+        "opacity": 0,
+        "duration": "1.6s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "property": "opacity, transform",
+        "transform": "matrix(1.04, 0, 0, 1.04, 0, 0)"
+      }
+    ],
+    "initialCopy": [
+      {
+        "tag": "P",
+        "opacity": 1,
+        "duration": "0.7s",
+        "delay": "0.06s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "tag": "H1",
+        "opacity": 1,
+        "duration": "0.7s",
+        "delay": "0.12s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "tag": "P",
+        "opacity": 1,
+        "duration": "0.7s",
+        "delay": "0.26s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "opacity": 1,
+        "duration": "0.7s",
+        "delay": "0.4s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      }
+    ],
+    "manualTransition": [
+      {
+        "targetMs": 0,
+        "actualMs": 102,
+        "outgoing": 1,
+        "incoming": 0,
+        "opacitySum": 1
+      },
+      {
+        "targetMs": 400,
+        "actualMs": 426,
+        "outgoing": 0.330606,
+        "incoming": 0.669394,
+        "opacitySum": 1
+      },
+      {
+        "targetMs": 800,
+        "actualMs": 819,
+        "outgoing": 0.0580654,
+        "incoming": 0.941935,
+        "opacitySum": 1.0000004
+      },
+      {
+        "targetMs": 1200,
+        "actualMs": 1229,
+        "outgoing": 0.00596743,
+        "incoming": 0.994033,
+        "opacitySum": 1.00000043
+      },
+      {
+        "targetMs": 1700,
+        "actualMs": 1732,
+        "outgoing": 0,
+        "incoming": 1,
+        "opacitySum": 1
+      }
+    ],
+    "approximateFps": 58.85437911543622,
+    "mobileLayout": {
+      "viewport": 390,
+      "scrollWidth": 390,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 742.71875,
+        "top": 0,
+        "right": 390,
+        "bottom": 742.71875,
+        "left": 0
+      },
+      "copy": {
+        "x": 0,
+        "y": 172.1875,
+        "width": 390,
+        "height": 398.328125,
+        "top": 172.1875,
+        "right": 390,
+        "bottom": 570.515625,
+        "left": 0
+      },
+      "cta": {
+        "x": 24,
+        "y": 452.234375,
+        "width": 342,
+        "height": 118.28125,
+        "top": 452.234375,
+        "right": 366,
+        "bottom": 570.515625,
+        "left": 24
+      },
+      "duration": "1.6s"
+    }
+  },
+  "production": {
+    "requestCount": 10,
+    "encodedBodyBytes": 1545159,
+    "transferBytes": 1548159,
+    "selectedAfterNext": "Slide 2",
+    "slides": [
+      {
+        "className": "hero-slide-crossfade absolute inset-0 scale-100 opacity-100",
+        "ariaHidden": "false",
+        "opacity": 1,
+        "duration": "1.6s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "property": "opacity, transform",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "className": "hero-slide-crossfade absolute inset-0 scale-[1.04] opacity-0",
+        "ariaHidden": "true",
+        "opacity": 0,
+        "duration": "1.6s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "property": "opacity, transform",
+        "transform": "matrix(1.04, 0, 0, 1.04, 0, 0)"
+      },
+      {
+        "className": "hero-slide-crossfade absolute inset-0 scale-[1.04] opacity-0",
+        "ariaHidden": "true",
+        "opacity": 0,
+        "duration": "1.6s",
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "property": "opacity, transform",
+        "transform": "matrix(1.04, 0, 0, 1.04, 0, 0)"
+      }
+    ]
+  }
+}

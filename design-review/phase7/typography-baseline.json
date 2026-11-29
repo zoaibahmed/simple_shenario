@@ -1,0 +1,123 @@
+{
+  "hero": [
+    {
+      "label": "current-desktop",
+      "viewport": 1440,
+      "weight": "300",
+      "size": "72px",
+      "lineHeight": "72px",
+      "letterSpacing": "1.8px",
+      "width": 1392
+    },
+    {
+      "label": "weight-400-desktop",
+      "viewport": 1440,
+      "weight": "400",
+      "size": "72px",
+      "lineHeight": "72px",
+      "letterSpacing": "1.8px",
+      "width": 1392
+    },
+    {
+      "label": "refined-desktop",
+      "viewport": 1440,
+      "weight": "300",
+      "size": "64px",
+      "lineHeight": "69.12px",
+      "letterSpacing": "1.28px",
+      "width": 840
+    },
+    {
+      "label": "current-mobile",
+      "viewport": 390,
+      "weight": "300",
+      "size": "48px",
+      "lineHeight": "50.4px",
+      "letterSpacing": "1.2px",
+      "width": 342
+    },
+    {
+      "label": "refined-mobile",
+      "viewport": 390,
+      "weight": "300",
+      "size": "43px",
+      "lineHeight": "46.44px",
+      "letterSpacing": "0.645px",
+      "width": 342
+    }
+  ],
+  "pages": [
+    {
+      "route": "/shop",
+      "text": "The Art of Elevated Skincare",
+      "size": "72px",
+      "weight": "300",
+      "lineHeight": "72px",
+      "headerPadding": null
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "text": "Lumiclear Target Serum",
+      "size": "59.04px",
+      "weight": "400",
+      "lineHeight": "61.4016px",
+      "headerPadding": null
+    },
+    {
+      "route": "/formulation",
+      "text": "Lumiclear Target Serum",
+      "size": "59.04px",
+      "weight": "400",
+      "lineHeight": "61.4016px",
+      "headerPadding": null
+    },
+    {
+      "route": "/our-philosophy",
+      "text": "A contemporary vision of luxury skincare",
+      "size": "60px",
+      "weight": "300",
+      "lineHeight": "60px",
+      "headerPadding": "0px"
+    },
+    {
+      "route": "/the-ritual",
+      "text": "A contemporary vision of luxury skincare",
+      "size": "60px",
+      "weight": "300",
+      "lineHeight": "60px",
+      "headerPadding": "0px"
+    },
+    {
+      "route": "/journal",
+      "text": "A considered perspective on skincare",
+      "size": "60px",
+      "weight": "300",
+      "lineHeight": "60px",
+      "headerPadding": "112px 24px"
+    },
+    {
+      "route": "/faq",
+      "text": "A considered perspective on skincare",
+      "size": "60px",
+      "weight": "300",
+      "lineHeight": "60px",
+      "headerPadding": "112px 24px"
+    },
+    {
+      "route": "/contact",
+      "text": "We are here to help",
+      "size": "60px",
+      "weight": "300",
+      "lineHeight": "60px",
+      "headerPadding": "112px 24px"
+    },
+    {
+      "route": "/shipping-delivery",
+      "text": "We are here to help",
+      "size": "60px",
+      "weight": "300",
+      "lineHeight": "60px",
+      "headerPadding": "112px 24px"
+    }
+  ]
+}

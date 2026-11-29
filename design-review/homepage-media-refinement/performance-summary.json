@@ -1,0 +1,36 @@
+{
+  "desktop": {
+    "scores": {
+      "performance": 64,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "firstContentfulPaint": "0.9 s",
+      "largestContentfulPaint": "4.5 s",
+      "totalBlockingTime": "850 ms",
+      "cumulativeLayoutShift": "0.019",
+      "speedIndex": "3.0 s"
+    },
+    "totalByteWeight": "Total size was 1,066 KiB",
+    "requests": 16
+  },
+  "mobile": {
+    "scores": {
+      "performance": 71,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "firstContentfulPaint": "0.9 s",
+      "largestContentfulPaint": "4.4 s",
+      "totalBlockingTime": "550 ms",
+      "cumulativeLayoutShift": "0",
+      "speedIndex": "2.2 s"
+    },
+    "totalByteWeight": "Total size was 1,065 KiB",
+    "requests": 16
+  }
+}

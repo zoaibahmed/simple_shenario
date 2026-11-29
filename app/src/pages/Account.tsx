@@ -1,0 +1,345 @@
+import AccountAccessForm from "@/components/AccountAccessForm";
+import {Feedback} from "@/components/Feedback";
+import EmailVerification from "@/components/EmailVerification";
+import {
+  useAuth,
+  isStaff,
+  SessionStatus,
+  type AccountProfile,
+} from "@/context/AuthContext";
+import { Link, Navigate, useSearchParams } from "react-router";
+import { useEffect, useState } from "react";
+import {
+  ArrowUpRight,
+  Package,
+  MapPin,
+  UserRound,
+  Camera,
+  LogOut,
+} from "lucide-react";
+import { api } from "@/lib/api";
+import "./CustomerAccount.css";
+type Profile = AccountProfile;
+type Order = {
+  _id: string;
+  reference: string;
+  totalPence: number;
+  status: string;
+  sandbox: boolean;
+  trackingReference?: string;
+  trackingUrl?: string;
+};
+export default function Account() {
+  const auth = useAuth(),
+    user = auth.user,
+    setUser = auth.updateProfile;
+  const [params] = useSearchParams();
+  const [orders, setOrders] = useState<Order[]>([]),
+    [ordersOwner, setOrdersOwner] = useState(""),
+    [section, setSection] = useState("Overview"),
+    [error, setError] = useState(""),
+    [notice, setNotice] = useState("");
+  useEffect(() => {
+    if (!user?._id || user?.role !== "CUSTOMER") return;
+    let active = true;
+    void api<Order[]>("/orders")
+      .then((history) => {
+        if (active) {
+          setOrders(history);
+          setOrdersOwner(user._id);
+        }
+      })
+      .catch((e) => {
+        if (active && e.name !== "AbortError") setError(e.message);
+      });
+    return () => {
+      active = false;
+    };
+  }, [user?._id, user?.role]);
+  async function signOut() {
+    try {
+      await auth.signOut();
+      setError("");
+      setOrders([]);
+      setSection("Overview");
+      setNotice("");
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+  if (auth.status === "checking" || auth.status === "error")
+    return <SessionStatus />;
+  if (user && isStaff(user.role)) return <Navigate to="/admin" replace />;
+  if (user && params.get("next") === "checkout")
+    return <Navigate to="/checkout" replace />;
+  if (user && params.get("next") === "share")
+    return <Navigate to="/account/share" replace />;
+  const visibleOrders = ordersOwner === user?._id ? orders : [];
+  const orderList = (
+    <div className="account-order-list">
+      {visibleOrders.length ? (
+        visibleOrders.map((order) => (
+          <article key={order._id} className="account-order">
+            <div className="account-order-icon">
+              <Package size={23} strokeWidth={1.2} />
+            </div>
+            <div>
+              <h3>{order.reference}</h3>
+              <p>
+                {order.status.replaceAll("_", " ")}
+                {order.sandbox ? " · Sandbox order" : ""}
+              </p>
+              {order.trackingReference && (
+                <p>Tracking: {order.trackingReference}</p>
+              )}
+              {order.trackingUrl?.startsWith("https://") && (
+                <a
+                  href={order.trackingUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  View carrier tracking
+                </a>
+              )}
+            </div>
+            <strong>£{(order.totalPence / 100).toFixed(2)}</strong>
+          </article>
+        ))
+      ) : (
+        <div className="account-empty">
+          <Package size={30} strokeWidth={1} />
+          <h3>Your ritual starts here.</h3>
+          <p>Your orders will be kept here once you place them.</p>
+          <Link to="/shop">
+            Explore LUMICLEAR <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+  return (
+    <div className="account-experience">
+      <div className="account-shell">
+        {auth.message && <Feedback title="Your account">{auth.message}</Feedback>}
+        {error && <Feedback tone="error" title="We couldn’t complete that change">{error}</Feedback>}
+        {notice && <Feedback tone="success" title="Your account is up to date" onDismiss={()=>setNotice("")}>{notice}</Feedback>}
+        {!user ? (
+          <div className="account-auth">
+            <div className="account-auth-photo">
+              <img
+                src="/assets/newsletter-care-detail.webp"
+                alt="Cream being applied to skin"
+              />
+              <div>
+                <span>Your everyday, elevated</span>
+                <h2>
+                  A considered ritual.
+                  <br />A place of your own.
+                </h2>
+              </div>
+            </div>
+            <div className="account-auth-form">
+              {auth.challenge ? <EmailVerification /> : <AccountAccessForm />}
+            </div>
+          </div>
+        ) : (
+          <>
+            <header className="account-welcome">
+              <div>
+                <p className="account-kicker">Your SHENERIO account</p>
+                <h1>
+                  A little space for you
+                  {user.name ? ", " + user.name.split(" ")[0] : ""}.
+                </h1>
+                <p>
+                  Your orders, details and daily care, thoughtfully kept
+                  together.
+                </p>
+              </div>
+              <button className="account-signout" onClick={signOut}>
+                <LogOut size={15} />
+                Sign out
+              </button>
+            </header>
+            <div className="account-workspace">
+              <nav aria-label="Your account sections">
+                {[
+                  ["Overview", UserRound],
+                  ["Your orders", Package],
+                  ["Profile & addresses", MapPin],
+                ].map(([label, Icon]) => {
+                  const Symbol = Icon as typeof UserRound;
+                  return (
+                    <button
+                      key={String(label)}
+                      aria-pressed={section === label}
+                      onClick={() => {
+                        setSection(String(label));
+                        setError("");
+                        setNotice("");
+                      }}
+                    >
+                      <Symbol size={18} strokeWidth={1.3} />
+                      {String(label)}
+                    </button>
+                  );
+                })}
+                <Link to="/account/share">
+                  <Camera size={18} strokeWidth={1.3} />
+                  Share your ritual
+                  <ArrowUpRight size={14} />
+                </Link>
+                <div className="account-nav-note">
+                  <p>A question for the House?</p>
+                  <Link to="/contact">
+                    Customer Care <ArrowUpRight size={13} />
+                  </Link>
+                </div>
+              </nav>
+              <section className="account-content">
+                {section === "Overview" ? (
+                  <>
+                    <div className="account-overview-top">
+                      <div>
+                        <p className="account-kicker">Your details</p>
+                        <h2>Everyday care, made personal.</h2>
+                        <p>{user.email}</p>
+                        <button
+                          className="account-text-button"
+                          onClick={() => setSection("Profile & addresses")}
+                        >
+                          Manage your details <ArrowUpRight size={14} />
+                        </button>
+                      </div>
+                      <img
+                        src="/assets/detail-poster-mobile.webp"
+                        alt="Skincare application on the hand"
+                      />
+                    </div>
+                    <div className="account-section-heading">
+                      <h2>Your orders</h2>
+                      <button onClick={() => setSection("Your orders")}>
+                        View all <ArrowUpRight size={14} />
+                      </button>
+                    </div>
+                    {orderList}
+                  </>
+                ) : section === "Your orders" ? (
+                  <>
+                    <p className="account-kicker">Your collection of rituals</p>
+                    <h2>Your orders</h2>
+                    <p className="account-section-copy">
+                      Review your purchases and any available delivery updates.
+                      Development orders are clearly marked.
+                    </p>
+                    {orderList}
+                  </>
+                ) : (
+                  <>
+                    <p className="account-kicker">Your details</p>
+                    <h2>Profile &amp; addresses</h2>
+                    <p className="account-section-copy">
+                      Keep the details you return to up to date.
+                    </p>
+                    <form
+                      onSubmit={async (event) => {
+                        event.preventDefault();
+                        const form = new FormData(event.currentTarget);
+                        try {
+                          const address = {
+                            name: String(form.get("addressName") || ""),
+                            line1: String(form.get("line1") || ""),
+                            city: String(form.get("city") || ""),
+                            postcode: String(form.get("postcode") || ""),
+                            country: String(form.get("country") || ""),
+                          };
+                          const result = await api<Profile>(
+                            "/users/me",
+                            "PATCH",
+                            {
+                              name: String(form.get("name") || ""),
+                              addresses: address.line1
+                                ? [...(user.addresses || []), address]
+                                : user.addresses || [],
+                            },
+                          );
+                          setUser(result);
+                          setNotice("Your details have been saved.");
+                        } catch (e) {
+                          setError((e as Error).message);
+                        }
+                      }}
+                    >
+                      <label>
+                        Your name
+                        <input
+                          name="name"
+                          defaultValue={user.name}
+                          maxLength={120}
+                        />
+                      </label>
+                      <h3 className="account-form-title">
+                        Add a saved address
+                      </h3>
+                      <div className="account-form-grid">
+                        {[
+                          ["addressName", "Address label"],
+                          ["line1", "Street address"],
+                          ["city", "City"],
+                          ["postcode", "Postcode"],
+                          ["country", "Country"],
+                        ].map(([name, label]) => (
+                          <label key={name}>
+                            {label}
+                            <input name={name} maxLength={200} />
+                          </label>
+                        ))}
+                      </div>
+                      <button className="account-primary">
+                        Save details <ArrowUpRight size={15} />
+                      </button>
+                    </form>
+                    <div className="account-addresses">
+                      {user.addresses?.map((address, i) => (
+                        <article key={i}>
+                          <MapPin size={20} strokeWidth={1.2} />
+                          <h3>{address.name || "Saved address"}</h3>
+                          <p>
+                            {address.line1}
+                            <br />
+                            {address.city} {address.postcode}
+                            <br />
+                            {address.country}
+                          </p>
+                          <button
+                            className="account-text-button"
+                            onClick={async () => {
+                              try {
+                                setUser(
+                                  await api<Profile>("/users/me", "PATCH", {
+                                    addresses: user.addresses?.filter(
+                                      (_, n) => n !== i,
+                                    ),
+                                  }),
+                                );
+                                setNotice("Address removed.");
+                              } catch (e) {
+                                setError((e as Error).message);
+                              }
+                            }}
+                          >
+                            Remove address
+                          </button>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </section>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

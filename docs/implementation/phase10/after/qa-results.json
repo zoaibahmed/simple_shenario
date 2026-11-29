@@ -1,0 +1,426 @@
+{
+  "dataset": "isolated local synthetic fixtures",
+  "responsive": [
+    {
+      "area": "checkout",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "checkout",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "checkout",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "checkout",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "checkout",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "checkout",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Dashboard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Orders",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Products",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Inventory",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Customers",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Live chat",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Before & After",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Analytics",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "System settings",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Staff & permissions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "area": "Dashboard",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Orders",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Products",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Inventory",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Customers",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Live chat",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Before & After",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Analytics",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "System settings",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Staff & permissions",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "area": "Dashboard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Orders",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Products",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Inventory",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Customers",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Live chat",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Before & After",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Analytics",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "System settings",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Staff & permissions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "area": "Dashboard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Orders",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Products",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Inventory",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Customers",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Live chat",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Before & After",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Analytics",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "System settings",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Staff & permissions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "Dashboard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Orders",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Products",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Inventory",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Customers",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Live chat",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Before & After",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Analytics",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "System settings",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Staff & permissions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "area": "Dashboard",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Orders",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Products",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Inventory",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Customers",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Live chat",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Before & After",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Analytics",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "System settings",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "area": "Staff & permissions",
+      "width": 375,
+      "overflow": false
+    }
+  ],
+  "audits": [
+    {
+      "name": "Orders empty",
+      "violations": []
+    },
+    {
+      "name": "Checkout card",
+      "violations": []
+    },
+    {
+      "name": "Checkout COD",
+      "violations": []
+    },
+    {
+      "name": "Dashboard",
+      "violations": []
+    },
+    {
+      "name": "Orders",
+      "violations": []
+    },
+    {
+      "name": "Products",
+      "violations": []
+    },
+    {
+      "name": "Inventory",
+      "violations": []
+    },
+    {
+      "name": "Customers",
+      "violations": []
+    },
+    {
+      "name": "Promotions",
+      "violations": []
+    },
+    {
+      "name": "Contact enquiries",
+      "violations": []
+    },
+    {
+      "name": "Live chat",
+      "violations": []
+    },
+    {
+      "name": "Newsletter",
+      "violations": []
+    },
+    {
+      "name": "Reviews",
+      "violations": []
+    },
+    {
+      "name": "Customer media",
+      "violations": []
+    },
+    {
+      "name": "Before & After",
+      "violations": []
+    },
+    {
+      "name": "Announcements",
+      "violations": []
+    },
+    {
+      "name": "Analytics",
+      "violations": []
+    },
+    {
+      "name": "Shipping",
+      "violations": []
+    },
+    {
+      "name": "System settings",
+      "violations": []
+    },
+    {
+      "name": "Staff & permissions",
+      "violations": []
+    },
+    {
+      "name": "Audit logs",
+      "violations": []
+    },
+    {
+      "name": "Dashboard mobile",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

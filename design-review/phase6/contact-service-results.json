@@ -1,0 +1,51 @@
+{
+  "checks": [
+    "Trimmed JSON, disabled pending form, receipt-only success, trimmed reference, focused status and complete reset",
+    "HTTP 200 without a receipt remains unconfirmed and preserves every entered value",
+    "HTTP failure rejects even a receipt-shaped response and preserves the enquiry",
+    "Route departure aborts the request; a late receipt cannot create success after returning"
+  ],
+  "requests": [
+    {
+      "scenario": "received",
+      "body": {
+        "name": "QA User",
+        "email": "qa@example.test",
+        "subject": "Product enquiry",
+        "order": "QA-ORDER",
+        "message": "A test message with surrounding spaces."
+      }
+    },
+    {
+      "scenario": "missing-receipt",
+      "body": {
+        "name": "QA User",
+        "email": "qa@example.test",
+        "subject": "Product enquiry",
+        "order": "QA-ORDER",
+        "message": "A test message with surrounding spaces."
+      }
+    },
+    {
+      "scenario": "http-failure",
+      "body": {
+        "name": "QA User",
+        "email": "qa@example.test",
+        "subject": "Product enquiry",
+        "order": "QA-ORDER",
+        "message": "A test message with surrounding spaces."
+      }
+    },
+    {
+      "scenario": "route-departure",
+      "body": {
+        "name": "QA User",
+        "email": "qa@example.test",
+        "subject": "Product enquiry",
+        "order": "QA-ORDER",
+        "message": "A test message with surrounding spaces."
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,50 @@
+{
+  "desktop": {
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 50
+    },
+    "metrics": {
+      "fcp": "0.2 s",
+      "lcp": "1.1 s",
+      "lcpMs": 1100,
+      "tbt": "60 ms",
+      "tbtMs": 59,
+      "cls": "0.001",
+      "si": "0.7 s"
+    },
+    "renderBlocking": "Est savings of 50 ms",
+    "unusedCss": "none",
+    "unusedJs": "Est savings of 37 KiB",
+    "imageDelivery": "Est savings of 13 KiB",
+    "forcedReflow": 1,
+    "runtimeError": null
+  },
+  "mobile": {
+    "scores": {
+      "performance": 87,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 50
+    },
+    "metrics": {
+      "fcp": "1.0 s",
+      "lcp": "2.9 s",
+      "lcpMs": 2901,
+      "tbt": "360 ms",
+      "tbtMs": 358,
+      "cls": "0.004",
+      "si": "1.6 s"
+    },
+    "renderBlocking": "none",
+    "unusedCss": "none",
+    "unusedJs": "Est savings of 37 KiB",
+    "imageDelivery": "none",
+    "forcedReflow": 1,
+    "runtimeError": null
+  }
+}

@@ -1,0 +1,6 @@
+/* Match the display face's narrower proportions while the existing webfont
+   loads. Scoped to these editorial routes; approved storefront pages keep
+   their existing typography. Explicit line-height keeps the line box stable. */
+@font-face{font-family:'SHENERIO Editorial Fallback';src:local('Georgia');size-adjust:88%;font-style:normal;font-weight:300 600}
+@font-face{font-family:'SHENERIO Editorial Fallback';src:local('Georgia Italic');size-adjust:88%;font-style:italic;font-weight:300 600}
+:is(.philosophy-page,.ritual-page,.journal-page,.journal-article-page,.journal-unavailable) :is(h1,h2,h3,h4){font-family:'Cormorant Garamond','SHENERIO Editorial Fallback',serif}

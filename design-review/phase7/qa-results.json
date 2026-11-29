@@ -1,0 +1,824 @@
+{
+  "base": "http://127.0.0.1:4176",
+  "timestamp": "2026-11-25T08:21:08.634Z",
+  "widthsTested": [
+    1440,
+    1024,
+    768,
+    390,
+    375
+  ],
+  "layouts": [
+    {
+      "route": "/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/shop",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-radiance-cream",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/formulation",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/our-philosophy",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/the-ritual",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/journal",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/journal/ingredient-atlas",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/journal/not-an-article",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/faq",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/checkout",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/order-tracking",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/not-a-page",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/shop",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-radiance-cream",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/formulation",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/our-philosophy",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/the-ritual",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/journal",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/journal/ingredient-atlas",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/journal/not-an-article",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/faq",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/checkout",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/order-tracking",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/not-a-page",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/shop",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-radiance-cream",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/formulation",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/our-philosophy",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/the-ritual",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/journal",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/journal/ingredient-atlas",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/journal/not-an-article",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/faq",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/checkout",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/order-tracking",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/not-a-page",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/shop",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-radiance-cream",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/formulation",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/our-philosophy",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/the-ritual",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/journal",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/journal/ingredient-atlas",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/journal/not-an-article",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/faq",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/checkout",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/order-tracking",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/not-a-page",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/shop",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/product/lumiclear-radiance-cream",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/formulation",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/our-philosophy",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/the-ritual",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/journal",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/journal/ingredient-atlas",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/journal/not-an-article",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/faq",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/checkout",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/order-tracking",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "route": "/not-a-page",
+      "width": 375,
+      "overflow": false
+    }
+  ],
+  "axe": [
+    {
+      "route": "/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/shop",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/product/lumiclear-radiance-cream",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/formulation",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/our-philosophy",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/the-ritual",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/journal",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/journal/ingredient-atlas",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/journal/not-an-article",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/faq",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/checkout",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/order-tracking",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/not-a-page",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/shop",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/product/lumiclear-target-serum",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/product/lumiclear-radiance-cream",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/formulation",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/our-philosophy",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/the-ritual",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/journal",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/journal/ingredient-atlas",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/journal/not-an-article",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/faq",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/checkout",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/order-tracking",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/not-a-page",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "checks": {
+    "heroAndHeader": {
+      "fontSize": "64px",
+      "fontWeight": "300",
+      "lineHeight": "69.12px",
+      "slide1CurrentSrc": "http://127.0.0.1:4176/assets/hero-still-1-1600.webp",
+      "announcementCenterDeltaPx": 0
+    },
+    "heroTransitions": "3 slides verified via tabs & active states",
+    "announcements": "4 categories + pause/resume + centered alignment verified",
+    "stickyHeader": true,
+    "conditionalSections": "Customer Experiences & Before/After properly hidden with zero placeholders",
+    "homeIngredients": "4 interactive tabs + keyboard ArrowRight/End verified",
+    "productHover": {
+      "primaryWebp": "http://127.0.0.1:4176/assets/home-serum-packshot.webp",
+      "hoverOpacities": {
+        "primary": 0,
+        "alternate": 1,
+        "altSrc": "http://127.0.0.1:4176/assets/home-serum-lifestyle-960.webp"
+      }
+    },
+    "videoLoops": [
+      {
+        "index": 0,
+        "currentTime": 2.3805,
+        "duration": 3.6,
+        "paused": false,
+        "persistentButtonHidden": true
+      },
+      {
+        "index": 1,
+        "currentTime": 0.7171,
+        "duration": 3.6,
+        "paused": false,
+        "persistentButtonHidden": true
+      }
+    ],
+    "newsletter": "validation + consent + honest unavailable state verified",
+    "popups": "newsletter + offer popups open, axe-clean, Escape closes",
+    "liveChat": "4-field pre-chat form validation + honest offline state + axe-clean verified",
+    "headerDialogs": "lazy Search, Account, Bag, and Menu dialogs all verified",
+    "pdpCartContactFaq": "both PDPs (4 accordions + Key Ingredients), Shop/Cart/Checkout preview, Contact form, and FAQ keyboard controls verified",
+    "mobileTouch": "single-tap product navigation + announcement Next tap verified on 390px",
+    "londonKoreaProposal": "desktop (1440px) & mobile (390px) optional heritage-image proposals generated"
+  },
+  "screenshots": [
+    "D:/new-client/design-review/phase7/routes/home-1440.png",
+    "D:/new-client/design-review/phase7/routes/shop-1440.png",
+    "D:/new-client/design-review/phase7/routes/product-lumiclear-target-serum-1440.png",
+    "D:/new-client/design-review/phase7/routes/product-lumiclear-radiance-cream-1440.png",
+    "D:/new-client/design-review/phase7/routes/formulation-1440.png",
+    "D:/new-client/design-review/phase7/routes/our-philosophy-1440.png",
+    "D:/new-client/design-review/phase7/routes/the-ritual-1440.png",
+    "D:/new-client/design-review/phase7/routes/journal-1440.png",
+    "D:/new-client/design-review/phase7/routes/faq-1440.png",
+    "D:/new-client/design-review/phase7/routes/contact-1440.png",
+    "D:/new-client/design-review/phase7/routes/home-390.png",
+    "D:/new-client/design-review/phase7/routes/shop-390.png",
+    "D:/new-client/design-review/phase7/routes/product-lumiclear-target-serum-390.png",
+    "D:/new-client/design-review/phase7/routes/product-lumiclear-radiance-cream-390.png",
+    "D:/new-client/design-review/phase7/routes/formulation-390.png",
+    "D:/new-client/design-review/phase7/routes/our-philosophy-390.png",
+    "D:/new-client/design-review/phase7/routes/the-ritual-390.png",
+    "D:/new-client/design-review/phase7/routes/journal-390.png",
+    "D:/new-client/design-review/phase7/routes/faq-390.png",
+    "D:/new-client/design-review/phase7/routes/contact-390.png",
+    "D:/new-client/design-review/phase7/hero-desktop-1440.png",
+    "D:/new-client/design-review/phase7/popup-newsletter-1440.png",
+    "D:/new-client/design-review/phase7/customer-care-1440.png",
+    "D:/new-client/design-review/phase7/hero-mobile-390.png",
+    "D:/new-client/design-review/phase7/london-korea-proposal-desktop.png",
+    "D:/new-client/design-review/phase7/london-korea-proposal-mobile.png"
+  ],
+  "errors": []
+}

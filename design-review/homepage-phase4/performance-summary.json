@@ -1,0 +1,44 @@
+{
+  "desktop": {
+    "scores": {
+      "performance": 85,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "firstContentfulPaint": "1.7 s",
+      "largestContentfulPaint": "4.0 s",
+      "totalBlockingTime": "120 ms",
+      "cumulativeLayoutShift": "0",
+      "speedIndex": "2.5 s"
+    },
+    "totalByteWeight": "Total size was 1,046 KiB",
+    "requests": 16,
+    "mainThreadWork": "2.7 s",
+    "renderBlocking": "Not reported",
+    "unusedJavaScript": "Est savings of 43 KiB",
+    "unusedCss": "Est savings of 25 KiB"
+  },
+  "mobile": {
+    "scores": {
+      "performance": 88,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "firstContentfulPaint": "1.5 s",
+      "largestContentfulPaint": "3.7 s",
+      "totalBlockingTime": "150 ms",
+      "cumulativeLayoutShift": "0",
+      "speedIndex": "1.8 s"
+    },
+    "totalByteWeight": "Total size was 1,045 KiB",
+    "requests": 16,
+    "mainThreadWork": "2.8 s",
+    "renderBlocking": "Not reported",
+    "unusedJavaScript": "Est savings of 43 KiB",
+    "unusedCss": "Est savings of 25 KiB"
+  }
+}

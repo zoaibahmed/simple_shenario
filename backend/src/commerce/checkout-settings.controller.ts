@@ -1,0 +1,12 @@
+import {Controller,Get,Post,Body,Req,UseGuards,ForbiddenException} from '@nestjs/common';
+import {ApiBearerAuth} from '@nestjs/swagger';
+import {JwtAuthGuard} from '../auth/jwt-auth.guard';
+import {CheckoutPolicyService} from './checkout-policy.service';
+@Controller()
+export class CheckoutSettingsController{
+  constructor(private policy:CheckoutPolicyService){}
+  @Get('checkout/options')options(){return this.policy.options();}
+  private permit(req:any){if(!['ADMIN','SUPER_ADMIN','STORE_MANAGER'].includes(req.user.role))throw new ForbiddenException();}
+  @ApiBearerAuth() @UseGuards(JwtAuthGuard) @Get('admin/checkout-settings')get(@Req()req:any){this.permit(req);return this.policy.options();}
+  @ApiBearerAuth() @UseGuards(JwtAuthGuard) @Post('admin/checkout-settings')save(@Req()req:any,@Body()body:any){this.permit(req);return this.policy.save(body,req.user.sub);}
+}

@@ -1,0 +1,26 @@
+/tmp/
+/.next/
+*.tsbuildinfo
+/ipython_*.png
+
+/node_modules/
+
+# Local dependencies, builds and tooling state
+node_modules/
+dist/
+.next/
+.wrangler/
+/.deck-build/
+/output/
+*.log
+
+# Private runtime configuration and local databases
+.env
+.env.*
+!.env.example
+.admin-review.env
+*.pem
+*.key
+*.db
+*.sqlite
+*.sqlite3

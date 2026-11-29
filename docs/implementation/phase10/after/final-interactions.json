@@ -1,0 +1,579 @@
+{
+  "dataset": "isolated local synthetic fixtures",
+  "audits": [
+    {
+      "name": "Order details drawer",
+      "violations": []
+    },
+    {
+      "name": "Inventory confirmation",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "responsive": [
+    {
+      "name": "Dashboard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Orders",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Products",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Inventory",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Customers",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Promotions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Contact enquiries",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Live chat",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Newsletter",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Reviews",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Customer media",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Before & After",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Announcements",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Analytics",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Shipping",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "System settings",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Staff & permissions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Audit logs",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "name": "Dashboard",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Orders",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Products",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Inventory",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Customers",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Promotions",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Contact enquiries",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Live chat",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Newsletter",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Reviews",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Customer media",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Before & After",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Announcements",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Analytics",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Shipping",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "System settings",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Staff & permissions",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Audit logs",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "name": "Dashboard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Orders",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Products",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Inventory",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Customers",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Promotions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Contact enquiries",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Live chat",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Newsletter",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Reviews",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Customer media",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Before & After",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Announcements",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Analytics",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Shipping",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "System settings",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Staff & permissions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Audit logs",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "name": "Dashboard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Orders",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Products",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Inventory",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Customers",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Promotions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Contact enquiries",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Live chat",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Newsletter",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Reviews",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Customer media",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Before & After",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Announcements",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Analytics",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Shipping",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "System settings",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Staff & permissions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Audit logs",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "name": "Dashboard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Orders",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Products",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Inventory",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Customers",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Promotions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Contact enquiries",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Live chat",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Newsletter",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Reviews",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Customer media",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Before & After",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Announcements",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Analytics",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Shipping",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "System settings",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Staff & permissions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Audit logs",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "name": "Dashboard",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Orders",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Products",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Inventory",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Customers",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Promotions",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Contact enquiries",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Live chat",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Newsletter",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Reviews",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Customer media",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Before & After",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Announcements",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Analytics",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Shipping",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "System settings",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Staff & permissions",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "name": "Audit logs",
+      "width": 375,
+      "overflow": false
+    }
+  ],
+  "latencyMs": {
+    "admin/order-management": [
+      46,
+      36,
+      31,
+      26,
+      28
+    ],
+    "admin/analytics?days=30": [
+      63,
+      62,
+      58,
+      56,
+      57
+    ]
+  },
+  "checks": [
+    "Order drawer focus trap and Escape/return focus",
+    "Inventory confirmation Escape/return focus without mutation",
+    "Admin refresh preserves active page",
+    "Mobile navigation closes and focuses heading",
+    "Reduced-motion mobile order drawer has no page overflow"
+  ]
+}

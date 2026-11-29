@@ -1,0 +1,378 @@
+{
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "passed": true,
+      "overflow": false,
+      "announcement": {
+        "count": 4,
+        "destinations": [
+          "#/faq#shipping",
+          "#/shop",
+          "#/#newsletter",
+          "#/#newsletter"
+        ],
+        "barHeight": 36,
+        "autoplay": true,
+        "pause": true,
+        "sticky": true
+      },
+      "films": [
+        {
+          "title": "Skincare you can feel",
+          "height": 440,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 9.410604166666667,
+            "timeAdvanced": 0.7291
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/sensory-loop-desktop.mp4",
+            "error": null
+          },
+          "passed": true
+        },
+        {
+          "title": "Luxury in every detail",
+          "height": 440,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 37.743604166666664,
+            "timeAdvanced": 0.7167
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/detail-loop-desktop.mp4",
+            "error": null
+          },
+          "passed": true
+        }
+      ],
+      "ingredients": {
+        "count": 4,
+        "selected": "true",
+        "focusOutline": "solid 2px",
+        "decorativeTopBars": 0
+      },
+      "customerSafeguards": {
+        "unpublishedStories": true,
+        "unpublishedComparisons": true
+      },
+      "features": {
+        "offerDisclosure": true,
+        "neverSimultaneous": true,
+        "popupWithinViewport": true,
+        "dismissalFrequency": true,
+        "newsletterValidation": true,
+        "newsletterUnavailable": true,
+        "noSimulatedSubscription": true,
+        "chatRequiredFields": true,
+        "chatOffline": true,
+        "chatWithinViewport": true,
+        "chatFocusReturn": true
+      }
+    },
+    {
+      "name": "tablet",
+      "width": 1024,
+      "height": 900,
+      "passed": true,
+      "overflow": false,
+      "announcement": {
+        "count": 4,
+        "destinations": [
+          "#/faq#shipping",
+          "#/shop",
+          "#/#newsletter",
+          "#/#newsletter"
+        ],
+        "barHeight": 36,
+        "manual": true,
+        "pause": true,
+        "sticky": true
+      },
+      "films": [
+        {
+          "title": "Skincare you can feel",
+          "height": 380,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 9.8225,
+            "timeAdvanced": 0.7329
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/sensory-loop-desktop.mp4",
+            "error": null
+          },
+          "passed": true
+        },
+        {
+          "title": "Luxury in every detail",
+          "height": 380,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 37.661541666666665,
+            "timeAdvanced": 0.7246
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/detail-loop-desktop.mp4",
+            "error": null
+          },
+          "passed": true
+        }
+      ],
+      "ingredients": {
+        "count": 4,
+        "selected": "true",
+        "focusOutline": "solid 2px",
+        "decorativeTopBars": 0
+      },
+      "customerSafeguards": {
+        "unpublishedStories": true,
+        "unpublishedComparisons": true
+      },
+      "features": null
+    },
+    {
+      "name": "mobile-390",
+      "width": 390,
+      "height": 844,
+      "passed": true,
+      "overflow": false,
+      "announcement": {
+        "count": 4,
+        "destinations": [
+          "#/faq#shipping",
+          "#/shop",
+          "#/#newsletter",
+          "#/#newsletter"
+        ],
+        "barHeight": 36,
+        "manual": true,
+        "pause": true,
+        "sticky": true
+      },
+      "films": [
+        {
+          "title": "Skincare you can feel",
+          "height": 340,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 6.2255,
+            "timeAdvanced": 0.7181000000000001
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/sensory-loop-mobile.mp4",
+            "error": null
+          },
+          "passed": true
+        },
+        {
+          "title": "Luxury in every detail",
+          "height": 340,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 33.984833333333334,
+            "timeAdvanced": 0.7105999999999999
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/detail-loop-mobile.mp4",
+            "error": null
+          },
+          "passed": true
+        }
+      ],
+      "ingredients": {
+        "count": 4,
+        "selected": "true",
+        "focusOutline": "solid 2px",
+        "decorativeTopBars": 0
+      },
+      "customerSafeguards": {
+        "unpublishedStories": true,
+        "unpublishedComparisons": true
+      },
+      "features": {
+        "offerDisclosure": true,
+        "neverSimultaneous": true,
+        "popupWithinViewport": true,
+        "dismissalFrequency": true,
+        "newsletterValidation": true,
+        "newsletterUnavailable": true,
+        "noSimulatedSubscription": true,
+        "chatRequiredFields": true,
+        "chatOffline": true,
+        "chatWithinViewport": true,
+        "chatFocusReturn": true
+      }
+    },
+    {
+      "name": "mobile-375",
+      "width": 375,
+      "height": 812,
+      "passed": true,
+      "overflow": false,
+      "announcement": {
+        "count": 4,
+        "destinations": [
+          "#/faq#shipping",
+          "#/shop",
+          "#/#newsletter",
+          "#/#newsletter"
+        ],
+        "barHeight": 36,
+        "manual": true,
+        "pause": true,
+        "sticky": true
+      },
+      "films": [
+        {
+          "title": "Skincare you can feel",
+          "height": 340,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 6.2255,
+            "timeAdvanced": 0.7187
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/sensory-loop-mobile.mp4",
+            "error": null
+          },
+          "passed": true
+        },
+        {
+          "title": "Luxury in every detail",
+          "height": 340,
+          "normalControl": {
+            "opacity": "0",
+            "pointerEvents": "none"
+          },
+          "focusedOpacity": "1",
+          "blurredOpacity": "0",
+          "pauseVerified": true,
+          "motion": {
+            "meanPixelDifference": 34.03754166666667,
+            "timeAdvanced": 0.7092999999999999
+          },
+          "playback": {
+            "duration": 3.6,
+            "resumed": true,
+            "nativeControls": false,
+            "muted": true,
+            "playsInline": true,
+            "readyState": 4,
+            "currentSrc": "http://127.0.0.1:4173/assets/detail-loop-mobile.mp4",
+            "error": null
+          },
+          "passed": true
+        }
+      ],
+      "ingredients": {
+        "count": 4,
+        "selected": "true",
+        "focusOutline": "solid 2px",
+        "decorativeTopBars": 0
+      },
+      "customerSafeguards": {
+        "unpublishedStories": true,
+        "unpublishedComparisons": true
+      },
+      "features": null
+    }
+  ],
+  "errors": [],
+  "reducedMotion": {
+    "announcementStable": true,
+    "videos": 0,
+    "posters": 1
+  },
+  "lazyRoute": {
+    "shopHeading": true,
+    "errors": true
+  }
+}

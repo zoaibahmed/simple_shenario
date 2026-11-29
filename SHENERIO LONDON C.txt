@@ -1,0 +1,536 @@
+# SHENERIO LONDON | CLIENT REVIEW IMPLEMENTATION PLANNING & DESIGN APPROVAL
+
+## ROLE
+
+You are acting as a senior luxury e-commerce UX architect, creative director, visual designer, motion design specialist and Next.js technical lead.
+
+We have received the official client review dated 18 November 2026 from Naim Hasan.
+
+The client is satisfied with the current colour palette and overall design.
+
+The task is to elevate the experience through better interactions, animation, customer engagement, ingredient storytelling and shopping functionality.
+
+THIS IS NOT AUTHORISATION FOR A COMPLETE REDESIGN.
+
+## CRITICAL APPROVAL REQUIREMENT
+
+The client has specifically requested proposed layouts or visual mockups BEFORE implementation.
+
+Therefore:
+
+**Stage 1: Inspect the existing project and prepare approval-ready designs.**
+
+**Stage 2: Implement only after the client approves the relevant designs.**
+
+Do not skip this approval boundary.
+
+Do not change production components during Stage 1, except where necessary to create an isolated, non-production design preview.
+
+## 1. CURRENT WEBSITE AND SOURCE INSPECTION
+
+Inspect the complete existing SHENERIO application, including every route.
+
+Use the uploaded recording:
+
+`Screen Recording 2026-11-19 234752.mp4`
+
+Also review:
+
+- Both original SHENERIO PDFs
+- Existing design-audit documents
+- Current source code
+- Existing motion and scroll infrastructure
+- Product assets and approved packaging
+- Current mobile layouts
+- Any purchased e-commerce theme or integration
+- Existing cart, customer account, newsletter and promotion functionality
+
+The recording does not demonstrate every page or feature, so inspect the live application directly rather than assuming that everything is complete.
+
+Do not replace existing working functionality unnecessarily.
+
+## 2. CREATIVE BENCHMARKS
+
+Review representative current pages and design systems from:
+
+- https://www.drsturm.com/
+- https://www.elemis.com/
+- https://tatcha.com/
+- https://www.lancome-usa.com/
+
+Analyse their navigation, promotional presentation, product merchandising, customer experience, ingredient education and responsive layouts.
+
+Also preserve the original four animation videos as references for cinematic motion.
+
+Our design identity is:
+
+**Korean Skincare Aesthetics + Understated London Luxury**
+
+Maintain:
+
+- Existing warm ivory/cream palette
+- Existing brand typography
+- Official SHENERIO logo and product photography
+- Rounded premium imagery and components
+- Editorial whitespace
+- Existing successful homepage product choreography
+
+Avoid generic template layouts, unnecessary glass effects, loud promotional colours, oversized badges and intrusive animations.
+
+## 3. SLIM ANNOUNCEMENT BAR
+
+Design a narrow announcement strip above the navigation.
+
+The client requests four rotating messages:
+
+1. Free UK delivery on orders over £50
+2. Special promotions
+3. Upcoming launches
+4. Seasonal offers and announcements
+
+Create a refined typographic layout with subtle transitions.
+
+The announcement should rotate at a readable pace and provide manual controls or pause behaviour where appropriate.
+
+Every message must link to a genuine, relevant destination.
+
+All promotional copy, shipping thresholds, dates and destinations must be configurable and approved before activation.
+
+Do not invent current promotions or future launches.
+
+Propose desktop and mobile designs.
+
+## 4. GLOBAL NAVIGATION REDESIGN
+
+The client's desired header arrangement is mandatory.
+
+LEFT: Menu icon
+
+CENTRE: SHENERIO London branding
+
+RIGHT: Account, Search and Shopping Bag icons
+
+This arrangement must remain consistent while scrolling.
+
+Use a true three-zone layout that maintains a mathematically centred logo, regardless of the widths of the left and right controls.
+
+The header should be sticky without creating awkward scroll jumps.
+
+Move secondary navigation into a beautifully designed menu drawer or panel.
+
+The menu should include Collections, Our House, Formulation, The Ritual, Journal and customer-service links.
+
+Design:
+
+- Default desktop navigation
+- Sticky desktop navigation
+- Mobile navigation
+- Expanded menu
+- Search interaction
+- Account and shopping-bag states
+
+Include keyboard focus management, Escape dismissal, clear labels and responsive touch targets.
+
+The announcement bar may scroll away while the main navigation remains sticky, subject to the approved design.
+
+## 5. HOMEPAGE HERO AND IMAGE TRANSITIONS
+
+Preserve the current luxury campaign identity.
+
+Improve image transitions without making the hero excessively complicated.
+
+Propose a refined editorial campaign sequence.
+
+If multiple homepage banners are required, design a restrained carousel with a limited number of genuinely different campaign stories.
+
+Use gentle image masking, elegant dissolves or coordinated photographic transitions.
+
+Preserve readable headlines and clear CTAs.
+
+Provide a visible pause control if the hero moves automatically.
+
+Do not add multiple banners containing repetitive images of the same two products.
+
+All transitions must respect reduced-motion settings and support mobile interaction.
+
+## 6. LUXURY VIDEO CONTENT
+
+Propose appropriate placements for short, high-quality skincare videos.
+
+Priority placements:
+
+A. Homepage | Short product texture or application film
+
+B. Our House | Premium brand-story film
+
+C. Product pages | Relevant application or formulation footage
+
+Limit media placement according to the actual storytelling value.
+
+Do not turn every section into an autoplay video.
+
+Video specifications:
+
+- Muted autoplay when appropriate
+- `playsInline`
+- Seamless looping where justified
+- Responsive source selection
+- High-quality poster frames
+- Appropriate compression and lazy loading
+- No layout shifts
+- Reduced-motion fallback
+- Pause controls where needed
+- Captions or equivalent accessible information when speech/instruction is present
+
+Use real, approved SHENERIO assets or clearly identified licensed concept footage.
+
+Do not use reference-brand videos as SHENERIO content.
+
+## 7. TWO DISTINCT PROMOTIONAL POPUPS
+
+Design two separate experiences.
+
+### Popup A | Special Offers
+
+Purpose: Promote an approved offer or campaign.
+
+Design a sophisticated ivory editorial popup with a compact campaign image, concise headline, CTA and clear close button.
+
+### Popup B | Newsletter and Membership
+
+Purpose: Encourage visitors to subscribe and learn about new collections and approved member benefits.
+
+Include email capture, concise privacy information and clearly defined subscription states.
+
+Do not invent an operational membership programme, loyalty points or exclusive benefits.
+
+### UX rules
+
+The two popups must not open together.
+
+Create a sensible priority, delay and frequency-cap strategy.
+
+Respect previous dismissal.
+
+Do not interrupt checkout, account login or important form submissions.
+
+Provide proper keyboard and screen-reader behaviour.
+
+Prevent background scroll-lock bugs.
+
+Do not submit newsletter data to a fake backend.
+
+Present both popup layouts for approval.
+
+## 8. BEFORE & AFTER CUSTOMER GALLERY
+
+The client requests a section directly above the homepage newsletter.
+
+Design a premium horizontal gallery containing four or five equally proportioned photo pairs.
+
+On desktop, use one coherent horizontal composition.
+
+On mobile, provide accessible swipe or button-controlled navigation.
+
+Include tasteful controls and image captions.
+
+However, this feature is CONTENT-APPROVAL DEPENDENT.
+
+Before launch, verify:
+
+- Genuine customer identity and permission to use the content
+- Signed and dated image authenticity evidence
+- Product and usage context
+- Consistent, non-misleading photographic presentation
+- Adequate substantiation for implied efficacy
+- Client approval of the final published claims
+
+Do not fabricate before-and-after photographs.
+
+Do not generate artificial skincare results.
+
+Do not use another brand's customers.
+
+For Stage 1, prepare a clearly labelled structural mockup if real approved images are not yet available.
+
+The gallery must not go live without approved customer evidence.
+
+## 9. CUSTOMER PHOTO AND VIDEO EXPERIENCES
+
+Design a reusable customer-content component.
+
+It should support:
+
+- Customer photographs
+- Product experience videos
+- Genuine written testimonials
+- Approved before-and-after content
+- Product association
+- Accessible video controls
+
+The presentation should feel authentic rather than like a generic testimonial slider.
+
+Provide content management fields for permissions, moderation, publication status and claim approval.
+
+Only verified, approved customer material should be published.
+
+Avoid fake star ratings and invented quotations.
+
+## 10. PRODUCT DETAIL PAGES | FOUR EXPANDABLE SECTIONS
+
+On BOTH actual SHENERIO product pages, design four accordions:
+
+1. Product Description
+2. How to Use
+3. Key Ingredients
+4. Full Ingredients List
+
+Initially display the headings and a concise, always-visible product introduction.
+
+Clicking or keyboard-activating a heading should expand the relevant content.
+
+Use an elegant (+) and (-) indicator.
+
+The accordions should be smooth, accessible and readable.
+
+Do not hide the product name, price, gallery, purchase CTA or essential availability details inside accordions.
+
+Preserve the exact approved product information from the original PDFs.
+
+Use the current correct product packaging assets.
+
+Do not invent new products or ingredients.
+
+## 11. KEY INGREDIENTS | SIGNATURE EXPERIENCE
+
+This must be one of the most visually impressive new features.
+
+Create a distinctive Korean-inspired ingredient presentation.
+
+Do not simply introduce another grid of generic ingredient cards.
+
+Proposed concept:
+
+**THE FORMULATION ATLAS**
+
+Use a large editorial ingredient image stage alongside a refined, interactive ingredient selector.
+
+For the serum, feature relevant ingredients including:
+
+- Niacinamide
+- Panthenol
+- Sodium Hyaluronate
+- Glycerin
+
+For the cream, feature relevant ingredients including:
+
+- Niacinamide
+- Squalane
+- Shea Butter
+- Panthenol
+- Sodium Hyaluronate
+
+Use the complete supplied ingredient information as the source of truth.
+
+When a visitor selects an ingredient:
+
+- Update the featured photograph.
+- Update the ingredient name.
+- Update the factual explanation.
+- Use a subtle coordinated image and text transition.
+- Clearly identify the active selection.
+- Maintain a readable layout on mobile.
+
+Use high-quality photographic material appropriate to the ingredient's cosmetic role.
+
+Not every ingredient has to be represented by a literal raw-ingredient image.
+
+The presentation should balance scientific communication with beauty and art direction.
+
+Reuse or extend the current working Formulation Ingredient Index rather than introducing an unrelated duplicate interaction.
+
+For the product pages, adapt the component to the appropriate scale and content.
+
+Design desktop and mobile variants.
+
+## 12. OUR PHILOSOPHY | KOREAN CULTURAL PHOTOGRAPHY
+
+Add one culturally meaningful Korean image to the relevant philosophy section on `/our-house`.
+
+Possible visual direction:
+
+- Traditional Korean Hanok architecture
+- Hanji paper textures
+- Natural material craft
+- Refined Korean landscapes
+- Traditional aesthetic principles relevant to the brand story
+
+Choose one strong and authentic image.
+
+Integrate the photograph into the existing warm-ivory editorial composition.
+
+Do not add a generic Korean flag or tourist collage.
+
+Do not present stock cultural imagery as proof of SHENERIO's own premises or history.
+
+Use appropriate image licensing.
+
+Keep London's influence present through understated typography, layout discipline and the brand's actual London-founded story.
+
+## 13. LIVE CHAT WITH PRE-CHAT FORM
+
+Design an elegant floating live-chat entry point.
+
+Before a new conversation begins, request:
+
+- Full name
+- Email address or telephone number
+- Country
+- Message or enquiry
+
+The form should be concise and clearly labelled.
+
+Provide:
+
+- Validation
+- Privacy information
+- Error states
+- Submission feedback
+- Mobile keyboard handling
+- Accessible dialog behaviour
+- Connection to a real chat provider when selected
+- Fallback contact method if agents are unavailable
+
+Do not invent live agent availability or show a conversation as connected when no support provider is configured.
+
+Avoid requiring newsletter or promotional consent merely to ask a customer-service question.
+
+Include data-protection considerations and appropriate retention controls in the proposed integration.
+
+## 14. MOTION DESIGN PRINCIPLES
+
+Create a coherent site-wide motion language.
+
+Brand motion:
+
+- Elegant hero image transitions
+- Editorial heading reveals
+- Selected texture or product-video moments
+
+Content motion:
+
+- Ingredient image/text transitions
+- Refined card reveals
+- Responsive customer-content galleries
+
+Functional motion:
+
+- Announcement changes
+- Menu open/close
+- Product accordions
+- Popup entrance and dismissal
+- Chat opening and form transitions
+
+Do not apply the same fade-up animation everywhere.
+
+Do not introduce excessive pinning or scroll hijacking.
+
+Preserve consistent smooth scrolling across routes.
+
+All movement should have a clear UX purpose.
+
+## 15. DESIGN APPROVAL PACKAGE | REQUIRED NOW
+
+Before changing the production application, prepare approval-ready visual proposals.
+
+Include:
+
+A. Global header and announcement bar
+
+B. Homepage hero/banner transition concept
+
+C. Special-offer popup
+
+D. Newsletter/membership popup
+
+E. New signature ingredient experience
+
+F. Product detail page with four accordions
+
+G. Before-and-after/customer gallery
+
+H. Live-chat pre-form and expanded chat interface
+
+I. Our Philosophy with Korean cultural image
+
+J. Proposed video placement examples
+
+For each area, show appropriate desktop and mobile compositions.
+
+Use Figma or an equivalent inspectable design-preview format supported by the available tools.
+
+The mockups must use the existing SHENERIO design tokens and correct current product assets.
+
+Label unapproved promotional content, representative imagery and customer-content placeholders.
+
+Provide a short rationale for each concept and identify the proposed animation behaviour.
+
+The client wants to review the VISUAL DESIGN, not just read an explanation.
+
+## 16. TECHNICAL DISCOVERY BEFORE IMPLEMENTATION
+
+Inspect the purchased theme mentioned by the client.
+
+Determine whether the current project actually uses that theme or a custom Next.js application.
+
+Do not assume a purchased Shopify theme feature will automatically work in a separate headless frontend.
+
+Identify which existing components can be reused and which integrations require additional configuration.
+
+Identify dependencies for:
+
+- Real promotions
+- Delivery thresholds
+- Membership/newsletter provider
+- Customer content and consent management
+- Live-chat service
+- Media hosting
+- Commerce backend
+- Analytics and privacy controls
+
+Do not connect production services without authorisation.
+
+## 17. STAGE 1 COMPLETION
+
+Deliver:
+
+1. A concise review of existing functionality.
+2. The proposed layout and visual mockup package.
+3. A site-wide UI/component plan.
+4. Proposed animation behaviour.
+5. An asset and content dependency checklist.
+6. A technical integration plan.
+7. A list of items requiring client approval.
+8. A sequenced implementation roadmap.
+
+DO NOT implement production changes yet.
+
+DO NOT publish the redesign.
+
+DO NOT activate promotions or customer data collection.
+
+**Stop after the design approval package and request client approval.**
+
+## FINAL STANDARD
+
+The client already likes the SHENERIO design.
+
+Our responsibility is to make it livelier, more luxurious, more interactive and more commercially effective while retaining its clean presentation.
+
+Korean skincare aesthetics must inform the ingredient and ritual storytelling.
+
+Understated London luxury must remain visible in the typography, composition, navigation and brand identity.
+
+The final website should feel like one coherent premium experience, not a collection of copied features from other luxury brands.
+
+Start Stage 1 now.

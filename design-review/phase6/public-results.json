@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "Public Home retains both photographic posters with no video elements, MP4 requests, private-film state, unapproved offer, customer stories or comparisons",
+    "Both public products hide private ingredient mappings, private INCI transcriptions and review copy while explaining approval requirements",
+    "Draft manuscripts and proposed article links are unavailable publicly; unavailable article routes are noindex, nofollow",
+    "Public Contact validates honestly, never claims receipt, and has clean fresh desktop/mobile captures",
+    "Checkout and order tracking remain explicit previews with no payment or order-processing claim"
+  ],
+  "layouts": [
+    {
+      "route": "/contact",
+      "viewport": 1440,
+      "document": 1440
+    },
+    {
+      "route": "/contact",
+      "viewport": 390,
+      "document": 390
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "screenshots": [
+    "D:/new-client/design-review/phase6/public-contact-1440.png",
+    "D:/new-client/design-review/phase6/public-contact-390.png"
+  ]
+}

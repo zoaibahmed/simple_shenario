@@ -1,0 +1,167 @@
+# SHENERIO | REVISE CLIENT DESIGN APPROVAL OUTPUT
+
+I have reviewed the two latest recordings of your Design Review website:
+
+- `20261120-0613-05.3690930.mp4`
+- `20261120-0614-55.8599631.mp4`
+
+The current output is NOT approved as the final client-facing design proposal.
+
+You have produced an elaborate design-review website containing explanations, design principles, architecture details and implementation plans.
+
+Although some component concepts are relevant, this presentation does not sufficiently demonstrate the real SHENERIO customer experience requested by Naim Hasan in his email dated 18 November 2026.
+
+## IMPORTANT: UNDERSTAND THE CLIENT'S REQUEST
+
+The client already likes the current SHENERIO website's colour palette and overall design.
+
+He is asking for specific enhancements, not a complete redesign or a new concept website.
+
+He wants to review the actual proposed visual changes before implementation.
+
+Therefore, do not create another long presentation or additional strategy documents.
+
+## YOUR NEW TASK
+
+Create a focused, realistic, approval-ready prototype demonstrating how the REQUESTED FEATURES will look within the EXISTING SHENERIO website.
+
+Preserve its actual:
+
+- Ivory and cream palette
+- Typography and visual identity
+- Official logo
+- Correct product bottles
+- Existing page architecture
+- Successful product animations
+- Rounded premium components
+
+Use the current website as the foundation.
+
+## REQUIRED VISUAL PREVIEWS
+
+### 1. HOMEPAGE
+
+Show the actual proposed homepage experience with:
+
+- Four-message announcement bar
+- Centered SHENERIO logo and minimal sticky navigation
+- Smooth campaign image transitions
+- One carefully integrated skincare video section
+- Four or five before-and-after photo-pair placeholders directly above the newsletter
+- A tasteful live-chat entry point
+
+Do not present these features only as isolated components.
+
+Show their actual placement, spacing, scale and visual relationship within the homepage.
+
+### 2. TWO POPUPS
+
+Show the special-offer popup and newsletter/membership popup separately.
+
+Each must have a polished desktop and mobile design.
+
+Demonstrate how they open and close without interrupting shopping.
+
+Do not invent real promotional offers.
+
+### 3. BOTH PRODUCT DETAIL PAGES
+
+Show the actual Target Serum and Radiance Cream pages.
+
+Preserve the correct packaging and product data.
+
+Include all four required expandable sections:
+
+- Product Description
+- How to Use
+- Key Ingredients
+- Full Ingredients List
+
+Show collapsed and expanded states.
+
+The Key Ingredients section should feature premium ingredient photography and elegant interactive selection.
+
+Make it genuinely distinctive, not another generic grid.
+
+### 4. CUSTOMER CONTENT
+
+Present a realistic layout for the requested before-and-after gallery and customer photo/video experiences.
+
+Use clearly labelled placeholders until genuine approved customer content is supplied.
+
+Show the row layout on desktop and accessible carousel behaviour on mobile.
+
+Do not generate fake before-and-after results.
+
+### 5. LIVE CHAT
+
+Show the complete experience:
+
+- Chat entry button
+- Pre-chat form
+- Validation states
+- Form completion
+- Chat conversation interface
+- Unavailable/offline support state
+
+The client needs to understand the entire user journey, not just the form.
+
+Use preview-only interactions until a genuine support provider is configured.
+
+### 6. OUR HOUSE | KOREAN INFLUENCE
+
+Replace the generic coastal image concept with an authentic, culturally meaningful Korean photograph.
+
+Prefer a traditional Hanok architectural composition, Hanji material study or an appropriately identified Korean landscape.
+
+The photograph must clearly communicate Korean cultural influence and visually complement understated London luxury.
+
+Do not imply a stock location belongs to SHENERIO.
+
+### 7. VIDEO STORYTELLING
+
+Show exactly where the homepage, Our House and product video content would appear.
+
+Present representative motion or short preview footage if suitable assets exist.
+
+If the actual footage is unavailable, show a clearly identified poster and concise shot-by-shot concept.
+
+Do not claim that still-image previews demonstrate completed autoplay video.
+
+## PRESENTATION REQUIREMENTS
+
+Remove the excessive design-theory sections from the main client review.
+
+No large architecture tables, multi-page implementation essays or repeated statements about the design philosophy.
+
+Present the actual designs at realistic desktop and mobile sizes, with the same visual hierarchy visitors will experience.
+
+Make the preview easy to navigate.
+
+Each requested change should be clear enough for the client to approve individually.
+
+Use a concise approval checklist at the end.
+
+Do not change the production website until the designs are approved.
+
+## REQUIRED VERIFICATION
+
+Check the proposed visuals against all 12 requirements in Naim Hasan's original email.
+
+Confirm that no requirement has been silently removed or replaced by an unrelated feature.
+
+Test the preview's functioning interactions, navigation, responsive layouts and basic accessibility.
+
+Run the appropriate project tests and production build.
+
+Do not generate unnecessary reports, screenshots or recordings as separate deliverables.
+
+## FINAL INSTRUCTION
+
+The objective is to demonstrate what Naim Hasan's existing SHENERIO website will look like AFTER his requested improvements.
+
+The client should immediately recognise his current brand and clearly see every proposed enhancement.
+
+**Stop expanding the design-presentation website. Refocus on realistic, contextual, interactive website mockups that directly answer his requirements.**
+
+Complete the revised approval prototype and provide a concise summary of the design choices requiring client sign-off.

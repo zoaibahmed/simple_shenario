@@ -1,0 +1,790 @@
+{
+  "viewportChecks": [
+    {
+      "route": "/",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "THE ART OF\nELEVATED\nSKINCARE."
+    },
+    {
+      "route": "/collections",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "The collections."
+    },
+    {
+      "route": "/collections/lumiclear",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR."
+    },
+    {
+      "route": "/products/lumiclear-target-serum",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR\nTARGET SERUM"
+    },
+    {
+      "route": "/products/lumiclear-radiance-cream",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR\nRADIANCE CREAM"
+    },
+    {
+      "route": "/our-house",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Our House."
+    },
+    {
+      "route": "/formulation",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "The formulation."
+    },
+    {
+      "route": "/the-ritual",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "The ritual."
+    },
+    {
+      "route": "/journal",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "The Journal."
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Niacinamide: an essential ingredient in modern skincare."
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "We are here to assist."
+    },
+    {
+      "route": "/faq",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Frequently Asked Questions"
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Shipping & Delivery"
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Returns & Refunds"
+    },
+    {
+      "route": "/order-tracking",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Order Tracking"
+    },
+    {
+      "route": "/search",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Search SHENERIO"
+    },
+    {
+      "route": "/bag",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Your shopping bag"
+    },
+    {
+      "route": "/account",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Your account"
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Privacy Policy"
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Cookie Policy"
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Terms & Conditions"
+    },
+    {
+      "route": "/returns-policy",
+      "width": 1440,
+      "height": 900,
+      "scrollEngine": "smooth",
+      "title": "Returns Policy"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "THE ART OF\nELEVATED\nSKINCARE."
+    },
+    {
+      "route": "/collections",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "The collections."
+    },
+    {
+      "route": "/collections/lumiclear",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR."
+    },
+    {
+      "route": "/products/lumiclear-target-serum",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR\nTARGET SERUM"
+    },
+    {
+      "route": "/products/lumiclear-radiance-cream",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR\nRADIANCE CREAM"
+    },
+    {
+      "route": "/our-house",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Our House."
+    },
+    {
+      "route": "/formulation",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "The formulation."
+    },
+    {
+      "route": "/the-ritual",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "The ritual."
+    },
+    {
+      "route": "/journal",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "The Journal."
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Niacinamide: an essential ingredient in modern skincare."
+    },
+    {
+      "route": "/contact",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "We are here to assist."
+    },
+    {
+      "route": "/faq",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Frequently Asked Questions"
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Shipping & Delivery"
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Returns & Refunds"
+    },
+    {
+      "route": "/order-tracking",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Order Tracking"
+    },
+    {
+      "route": "/search",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Search SHENERIO"
+    },
+    {
+      "route": "/bag",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Your shopping bag"
+    },
+    {
+      "route": "/account",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Your account"
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Privacy Policy"
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Cookie Policy"
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Terms & Conditions"
+    },
+    {
+      "route": "/returns-policy",
+      "width": 1024,
+      "height": 768,
+      "scrollEngine": "smooth",
+      "title": "Returns Policy"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "THE ART OF\nELEVATED\nSKINCARE."
+    },
+    {
+      "route": "/collections",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "The collections."
+    },
+    {
+      "route": "/collections/lumiclear",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR."
+    },
+    {
+      "route": "/products/lumiclear-target-serum",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR\nTARGET SERUM"
+    },
+    {
+      "route": "/products/lumiclear-radiance-cream",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "LUMICLEAR\nRADIANCE CREAM"
+    },
+    {
+      "route": "/our-house",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Our House."
+    },
+    {
+      "route": "/formulation",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "The formulation."
+    },
+    {
+      "route": "/the-ritual",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "The ritual."
+    },
+    {
+      "route": "/journal",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "The Journal."
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Niacinamide: an essential ingredient in modern skincare."
+    },
+    {
+      "route": "/contact",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "We are here to assist."
+    },
+    {
+      "route": "/faq",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Frequently Asked Questions"
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Shipping & Delivery"
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Returns & Refunds"
+    },
+    {
+      "route": "/order-tracking",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Order Tracking"
+    },
+    {
+      "route": "/search",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Search SHENERIO"
+    },
+    {
+      "route": "/bag",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Your shopping bag"
+    },
+    {
+      "route": "/account",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Your account"
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Privacy Policy"
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Cookie Policy"
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Terms & Conditions"
+    },
+    {
+      "route": "/returns-policy",
+      "width": 768,
+      "height": 1024,
+      "scrollEngine": "smooth",
+      "title": "Returns Policy"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "THE ART OF\nELEVATED\nSKINCARE."
+    },
+    {
+      "route": "/collections",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "The collections."
+    },
+    {
+      "route": "/collections/lumiclear",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "LUMICLEAR."
+    },
+    {
+      "route": "/products/lumiclear-target-serum",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "LUMICLEAR\nTARGET SERUM"
+    },
+    {
+      "route": "/products/lumiclear-radiance-cream",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "LUMICLEAR\nRADIANCE CREAM"
+    },
+    {
+      "route": "/our-house",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Our House."
+    },
+    {
+      "route": "/formulation",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "The formulation."
+    },
+    {
+      "route": "/the-ritual",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "The ritual."
+    },
+    {
+      "route": "/journal",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "The Journal."
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Niacinamide: an essential ingredient in modern skincare."
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "We are here to assist."
+    },
+    {
+      "route": "/faq",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Frequently Asked Questions"
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Shipping & Delivery"
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Returns & Refunds"
+    },
+    {
+      "route": "/order-tracking",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Order Tracking"
+    },
+    {
+      "route": "/search",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Search SHENERIO"
+    },
+    {
+      "route": "/bag",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Your shopping bag"
+    },
+    {
+      "route": "/account",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Your account"
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Privacy Policy"
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Cookie Policy"
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Terms & Conditions"
+    },
+    {
+      "route": "/returns-policy",
+      "width": 390,
+      "height": 844,
+      "scrollEngine": "native",
+      "title": "Returns Policy"
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "THE ART OF\nELEVATED\nSKINCARE."
+    },
+    {
+      "route": "/collections",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "The collections."
+    },
+    {
+      "route": "/collections/lumiclear",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "LUMICLEAR."
+    },
+    {
+      "route": "/products/lumiclear-target-serum",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "LUMICLEAR\nTARGET SERUM"
+    },
+    {
+      "route": "/products/lumiclear-radiance-cream",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "LUMICLEAR\nRADIANCE CREAM"
+    },
+    {
+      "route": "/our-house",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Our House."
+    },
+    {
+      "route": "/formulation",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "The formulation."
+    },
+    {
+      "route": "/the-ritual",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "The ritual."
+    },
+    {
+      "route": "/journal",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "The Journal."
+    },
+    {
+      "route": "/journal/niacinamide",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Niacinamide: an essential ingredient in modern skincare."
+    },
+    {
+      "route": "/contact",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "We are here to assist."
+    },
+    {
+      "route": "/faq",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Frequently Asked Questions"
+    },
+    {
+      "route": "/shipping-delivery",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Shipping & Delivery"
+    },
+    {
+      "route": "/returns-refunds",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Returns & Refunds"
+    },
+    {
+      "route": "/order-tracking",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Order Tracking"
+    },
+    {
+      "route": "/search",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Search SHENERIO"
+    },
+    {
+      "route": "/bag",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Your shopping bag"
+    },
+    {
+      "route": "/account",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Your account"
+    },
+    {
+      "route": "/privacy-policy",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Privacy Policy"
+    },
+    {
+      "route": "/cookie-policy",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Cookie Policy"
+    },
+    {
+      "route": "/terms-conditions",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Terms & Conditions"
+    },
+    {
+      "route": "/returns-policy",
+      "width": 320,
+      "height": 740,
+      "scrollEngine": "native",
+      "title": "Returns Policy"
+    }
+  ],
+  "interactions": [
+    "Mobile navigation disclosure, route link and browser Back",
+    "Homepage quick view, gallery, Escape, focus return and PDP link",
+    "Both PDP prices, galleries, quantities, accordions and unavailable purchase controls",
+    "Ritual keyboard tabs and complete morning and evening guidance",
+    "Exact contact fields, local-only validation and all 17 FAQ entries",
+    "Search by ingredient and no-result state, preview manuscript excluded",
+    "General, unavailable-product and article 404s"
+  ],
+  "errors": [
+    "interactions: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerScrollHandler scrollRef={{scrollRef:null, ...}} renderTree={{...}}>\n      <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>\n        <LoadingBoundary name=\"search/\" loading={null}>\n          <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>\n            <RedirectBoundary>\n              <RedirectErrorBoundary router={{...}}>\n                <InnerLayoutRouter url=\"/search?q=...\" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>\n                  <SegmentViewNode type=\"page\" pagePath=\"search/pag...\">\n                    <SegmentTrieNode>\n                    <SearchPage>\n                      <CarePage>\n                        <div className=\"care-page\">\n                          <header>\n                          <div className=\"care-search\">\n                            <form action=\"/search\" method=\"get\" role=\"search\" className=\"care-searc...\">\n                              <label>\n                              <div className=\"care-searc...\">\n                                <input\n                                  id=\"site-search-query\"\n                                  type=\"search\"\n                                  name=\"q\"\n                                  defaultValue=\"niacinamide\"\n                                  placeholder=\"Try Target Serum or niacinamide\"\n                                  maxLength={160}\n                                  required={true}\n-                                 style={{caret-color:\"transparent\"}}\n                                >\n                                ...\n                            ...\n                  ...\n                ...\n      ...\n",
+    "interactions: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template).",
+    "interactions: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template)."
+  ],
+  "accessibility": [],
+  "brokenLinks": []
+}
