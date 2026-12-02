@@ -1,18 +1,23 @@
 import { AdminAccess } from '@/context/AuthContext'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
+import CircularCursor from '@/components/CircularCursor'
 import SiteMotion, { RouteEntrance } from '@/components/SiteMotion'
+import HomepageIntro from '@/components/HomepageIntro'
 import { CartProvider, useCart } from '@/context/CartContext'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import LiveChat from '@/components/LiveChat'
 import Home from '@/pages/Home'
 import type { Invitation } from '@/lib/invitations'
+import './styles/StoreMotion.css'
 
 const CartDrawer = lazy(() => import('@/components/CartDrawer'))
 const SearchOverlay = lazy(() => import('@/components/SearchOverlay'))
 const Popups = lazy(() => import('@/components/Popups'))
 
+const BrandChapter = lazy(() => import('@/pages/BrandChapter'))
+const SkincareStories = lazy(() => import('@/pages/SkincareStories'))
 const Shop = lazy(() => import('@/pages/Shop'))
 const ProductPage = lazy(() => import('@/pages/Product'))
 const Formulation = lazy(() => import('@/pages/Formulation'))
@@ -74,9 +79,11 @@ export default function App() {
   const location = useLocation()
   if(location.pathname.replace(/\/+$/, '') === '/admin') return <Suspense fallback={<div className="route-loading">Opening store management…</div>}><AdminAccess><Admin /></AdminAccess></Suspense>
   return <CartProvider>
+    <CircularCursor />
     <SiteMotion />
-    <div className="flex min-h-[100dvh] flex-col bg-white text-[hsl(var(--ink))]">
+    <div className="storefront flex min-h-[100dvh] flex-col bg-white text-[hsl(var(--ink))]">
       <Header onSearch={() => setSearchOpen(true)} />
+      {location.pathname === '/' && !location.hash && <HomepageIntro />}
       <main className="flex-1">
         <Suspense fallback={<div className="route-loading" role="status">Opening the page…</div>}>
           <RouteEntrance>
@@ -92,6 +99,10 @@ export default function App() {
               <Route path="/shop" element={<Shop />} />
               <Route path="/product/:slug" element={<ProductPage />} />
               <Route path="/formulation" element={<Formulation />} />
+              <Route path="/our-story" element={<BrandChapter chapter="our-story"/>} />
+              <Route path="/our-future" element={<BrandChapter chapter="our-future"/>} />
+              <Route path="/founders-letter" element={<BrandChapter chapter="founders-letter"/>} />
+              <Route path="/skincare-stories" element={<SkincareStories/>} />
               <Route path="/our-philosophy" element={<Philosophy />} />
               <Route path="/the-ritual" element={<Ritual />} />
               <Route path="/journal" element={<Journal />} />

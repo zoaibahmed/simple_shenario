@@ -65,7 +65,7 @@ const m = require("mongoose");
     const payload = {
       email,
       address: "Synthetic test",
-      country: "ZZ",
+      country: "GB",
       paymentMethod: "sandbox",
       idempotencyKey: crypto.randomUUID(),
     };

@@ -19,30 +19,60 @@ export default function SiteMotion() {
     }
     setup()
     const observer = new MutationObserver(syncModal)
-    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-hidden','aria-modal','style']})
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-hidden','aria-modal']})
+    const bodyObserver = new MutationObserver(syncModal)
+    bodyObserver.observe(document.body,{attributes:true,attributeFilter:['style']})
     preference.addEventListener('change',setup); mouse.addEventListener('change',setup)
     const previous = history.scrollRestoration; history.scrollRestoration = 'manual'
-    return () => { observer.disconnect(); preference.removeEventListener('change',setup); mouse.removeEventListener('change',setup); scrollEngine?.destroy(); scrollEngine=null; history.scrollRestoration=previous }
+    return () => { observer.disconnect(); bodyObserver.disconnect(); preference.removeEventListener('change',setup); mouse.removeEventListener('change',setup); scrollEngine?.destroy(); scrollEngine=null; history.scrollRestoration=previous }
   },[])
   return null
 }
 export function RouteEntrance({children}:{children:ReactNode}) {
-  const location=useLocation(), navigation=useNavigationType(), node=useRef<HTMLDivElement>(null), path=useRef('')
-  useLayoutEffect(()=>{
-    const element=node.current;if(!element)return
-    const entryKey=location.key+'|'+location.pathname+'|'+location.hash
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-    const anchor=location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null
-    const offset=Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--storefront-offset')) || 116
-    const top=anchor ? anchor.getBoundingClientRect().top+scrollY-offset-20 : navigation==='POP' ? positions.get(entryKey) ?? 0 : 0
-    if(scrollEngine)scrollEngine.scrollTo(top,{immediate:true,force:true});else window.scrollTo({top,behavior:'instant'})
-    let animation:Animation|undefined
-    if(path.current!==location.pathname){
-      path.current=location.pathname
-      if(!reduced)animation=element.animate([{opacity:.65,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'cubic-bezier(.22,.7,.2,1)'})
-      if(!anchor){const heading=element.querySelector<HTMLElement>('h1');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true})}
+  const location = useLocation()
+  const navigation = useNavigationType()
+  const node = useRef<HTMLDivElement>(null)
+  const pathname = useRef(location.pathname)
+
+  useLayoutEffect(() => {
+    const element = node.current
+    if (!element) return
+    const entryKey = [location.key, location.pathname, location.hash].join('|')
+    const headingChanged = pathname.current !== location.pathname
+    pathname.current = location.pathname
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let anchorId = location.hash.slice(1)
+    try {
+      anchorId = decodeURIComponent(anchorId)
+    } catch {
+      // Invalid escapes can still refer to a literal element ID.
     }
-    return()=>{positions.set(entryKey,window.scrollY);animation?.cancel()}
-  },[location.key,location.pathname,location.hash,navigation])
+    const anchor = anchorId ? document.getElementById(anchorId) : null
+    const offset = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--storefront-offset')) || 116
+    const top = anchor ? anchor.getBoundingClientRect().top + scrollY - offset - 20
+      : navigation === 'POP' ? positions.get(entryKey) ?? 0 : 0
+    if (scrollEngine) scrollEngine.scrollTo(top, { immediate: true, force: true })
+    else window.scrollTo({ top, behavior: 'instant' })
+
+    let animation: Animation | undefined
+    if (headingChanged && navigation !== 'POP' && !anchor) {
+      const heading = element.querySelector<HTMLElement>('h1')
+      heading?.setAttribute('tabindex', '-1')
+      heading?.focus({ preventScroll: true })
+      if (!motion.matches && element.animate) {
+        animation = element.animate([{ opacity: .36 }, { opacity: 1 }], {
+          duration: 330, easing: 'cubic-bezier(.22, .61, .36, 1)',
+        })
+      }
+    }
+    const cancel = () => animation?.cancel()
+    if (animation) motion.addEventListener('change', cancel)
+    return () => {
+      positions.set(entryKey, window.scrollY)
+      motion.removeEventListener('change', cancel)
+      cancel()
+    }
+  }, [location.key, location.pathname, location.hash, navigation])
+
   return <div ref={node} className="route-content">{children}</div>
 }

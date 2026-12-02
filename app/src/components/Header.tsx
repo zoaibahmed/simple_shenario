@@ -1,18 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import CountrySelector from './CountrySelector'
 import { Link, useLocation } from 'react-router'
-import { ArrowRight, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
 import { api } from '@/lib/api'
 import { activeAnnouncements } from '@/data/announcements'
+import './HeaderMenu.css'
 
 
+
+const HOUSE_LINKS = [
+  ['/our-story', 'Our Story'],
+  ['/our-philosophy', 'Our Philosophy'],
+  ['/our-future', 'Our Future'],
+  ['/founders-letter', 'Our Founder'],
+] as const
 
 const DEFAULT_ANNOUNCEMENTS = activeAnnouncements(false)
 
 const MENU_LINKS = [
   { to: '/shop', label: 'Shop' },
   { to: '/formulation', label: 'Formulation' },
-  { to: '/our-philosophy', label: 'Our Philosophy' },
+  { to: '/our-story', label: 'Our House' },
   { to: '/the-ritual', label: 'The Ritual' },
   { to: '/journal', label: 'The Journal' },
   { to: '/faq', label: 'FAQ' },
@@ -94,9 +103,13 @@ function AnnouncementBar() {
 export default function Header({ onSearch }: { onSearch: () => void }) {
   const { count, openCart } = useCart()
   const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuEntry, setMenuEntry] = useState<string | null>(null)
+  const [houseOpen, setHouseOpen] = useState(false)
   const location = useLocation()
+  const menuOpen = menuEntry === location.key
   const menuRef = useRef<HTMLDivElement>(null)
+  const scrollPanel = useRef<HTMLDivElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
   const menuTrigger = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -109,40 +122,61 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
     }
   }, [])
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!menuOpen) return
     const panel = menuRef.current
     const trigger = menuTrigger.current
-    const focusTimer = window.setTimeout(() => panel?.querySelector<HTMLElement>('button')?.focus(), 50)
+    if (!panel?.parentElement) return
+
+    const siblings = [...panel.parentElement.children].filter(
+      (element): element is HTMLElement => element instanceof HTMLElement && element !== panel && !element.inert,
+    )
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    siblings.forEach(element => { element.inert = true })
+    if (scrollPanel.current) scrollPanel.current.scrollTop = 0
+    closeButton.current?.focus({ preventScroll: true })
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
-      if (event.key === 'Tab' && panel) {
-        const controls = Array.from(panel.querySelectorAll<HTMLElement>('a[href],button'))
-        const first = controls[0]
-        const last = controls.at(-1)
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault()
-          last?.focus()
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault()
-          first?.focus()
-        }
+      if (event.defaultPrevented) return
+      if (event.key === 'Escape') {
+        if (CSS.supports('selector(:open)') && panel.querySelector('select:open')) return
+        event.preventDefault()
+        setMenuEntry(null)
+      }
+      if (event.key !== 'Tab') return
+      const controls = [...panel.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),select:not([disabled])')]
+        .filter(control => control.tabIndex >= 0 && !control.closest('[inert]') && control.getClientRects().length)
+      const first = controls[0]
+      const last = controls.at(-1)
+      const focused = document.activeElement
+      if (!panel.contains(focused) || focused === (event.shiftKey ? first : last)) {
+        event.preventDefault()
+        const target = event.shiftKey ? last : first
+        target?.focus()
       }
     }
-    window.addEventListener('keydown', onKey)
+
+    const onHistory = () => setMenuEntry(null)
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('popstate', onHistory)
     return () => {
-      window.clearTimeout(focusTimer)
-      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('popstate', onHistory)
+      siblings.forEach(element => { element.inert = false })
+      document.body.style.overflow = previousOverflow
       trigger?.focus({ preventScroll: true })
     }
   }, [menuOpen])
+
+  function openMenu() {
+    setHouseOpen(false)
+    setMenuEntry(location.key)
+  }
+
+  function closeMenu() {
+    setMenuEntry(null)
+  }
 
   return (
     <>
@@ -159,8 +193,11 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
                 type="button"
                 aria-label="Open menu"
                 ref={menuTrigger}
-                onClick={() => setMenuOpen(true)}
-                className="inline-flex h-11 w-11 items-center justify-center -ml-2 transition-opacity duration-300 hover:opacity-50"
+                aria-haspopup="dialog"
+                aria-expanded={menuOpen}
+                aria-controls="store-navigation"
+                onClick={openMenu}
+                className="store-header-action inline-flex h-11 w-11 items-center justify-center -ml-2"
               >
                 <Menu className="h-5 w-5" strokeWidth={1.25} />
               </button>
@@ -168,7 +205,7 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
 
             {/* centre: brand */}
             <Link to="/" className="store-header-brand group flex flex-col items-center" title="SHENERIO London — home">
-              <span className="font-display text-[22px] font-medium leading-none tracking-[0.28em] md:text-[26px]">
+              <span className="font-brand text-[22px] font-medium leading-none tracking-[0.28em] md:text-[26px]">
                 SHENERIO
               </span>
               <span className="mt-1 text-[9px] font-light tracking-[0.55em] text-[hsl(var(--ink-soft))] transition-opacity duration-300 group-hover:opacity-60">
@@ -181,7 +218,7 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
               <Link
                 to="/account"
                 aria-label="Account"
-                className="inline-flex h-11 w-11 items-center justify-center transition-opacity duration-300 hover:opacity-50"
+                className="store-header-action inline-flex h-11 w-11 items-center justify-center"
               >
                 <User className="h-[18px] w-[18px]" strokeWidth={1.25} />
               </Link>
@@ -189,7 +226,7 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
                 type="button"
                 aria-label="Search"
                 onClick={onSearch}
-                className="inline-flex h-11 w-11 items-center justify-center transition-opacity duration-300 hover:opacity-50"
+                className="store-header-action inline-flex h-11 w-11 items-center justify-center"
               >
                 <Search className="h-[18px] w-[18px]" strokeWidth={1.25} />
               </button>
@@ -197,7 +234,7 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
                 type="button"
                 aria-label={`Open bag, ${count} item${count === 1 ? '' : 's'}`}
                 onClick={openCart}
-                className="relative inline-flex h-11 w-11 items-center justify-center transition-opacity duration-300 hover:opacity-50"
+                className="store-header-action relative inline-flex h-11 w-11 items-center justify-center"
               >
                 <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.25} />
                 {count > 0 && (
@@ -214,20 +251,19 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
       {/* full-screen editorial menu — all viewports */}
       <div
         ref={menuRef}
-        className={`nav-menu-dialog fixed inset-0 z-50 overflow-hidden bg-[hsl(var(--blush-soft))] transition-[opacity,visibility] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          menuOpen ? 'visible opacity-100' : 'invisible opacity-0'
-        }`}
+        id="store-navigation"
+        className="nav-menu-dialog fixed inset-0 z-50 overflow-hidden bg-[hsl(var(--blush-soft))]"
+        data-open={menuOpen}
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         {/* Softly masked skincare photography — top atmospheric veil on mobile, seamless left-to-blush dissolve on desktop */}
         <div
           aria-hidden="true"
-          className={`nav-menu-photo-wrap pointer-events-none absolute inset-x-0 top-0 h-[195px] transition-[opacity,transform] duration-[580ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:inset-y-0 md:right-auto md:h-auto md:w-[54%] ${
-            menuOpen ? 'scale-100 opacity-55 delay-[70ms] md:opacity-100' : 'scale-[1.02] opacity-0 delay-0'
-          }`}
+          className="nav-menu-photo-wrap pointer-events-none absolute inset-x-0 top-0 h-[195px] md:inset-y-0 md:right-auto md:h-auto md:w-[54%]"
         >
           <picture>
             <source
@@ -250,14 +286,14 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
         </div>
 
         {/* Top header bar inside overlay — immediate availability */}
-        <div className="relative z-10 store-header-row relative mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:h-20 md:px-10">
+        <div className="relative z-10 store-header-row mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:h-20 md:px-10">
           <Link
             to="/"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenu}
             className="flex flex-col items-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--ink))]"
             title="SHENERIO London — home"
           >
-            <span className="font-display text-[20px] font-medium leading-none tracking-[0.28em] md:text-[22px]">
+            <span className="font-brand text-[20px] font-medium leading-none tracking-[0.28em] md:text-[22px]">
               SHENERIO
             </span>
             <span className="mt-1 text-[8px] font-light tracking-[0.55em] text-[hsl(var(--ink-soft))]">
@@ -266,45 +302,55 @@ export default function Header({ onSearch }: { onSearch: () => void }) {
           </Link>
           <button
             type="button"
+            ref={closeButton}
             aria-label="Close menu"
-            onClick={() => setMenuOpen(false)}
-            className="inline-flex h-11 w-11 items-center justify-center transition-opacity duration-300 hover:opacity-55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--ink))]"
+            onClick={closeMenu}
+            className="store-header-action inline-flex h-11 w-11 items-center justify-center"
           >
             <X className="h-5 w-5" strokeWidth={1.25} />
           </button>
         </div>
 
-        {/* Navigation links positioned cleanly over SHENERIO blush background on the right */}
-        <div className="relative z-10 mx-auto grid h-[calc(100%-4rem)] max-w-[1400px] items-center overflow-y-auto px-6 pb-10 pt-4 md:h-[calc(100%-5rem)] md:grid-cols-12 md:px-10 md:py-8">
-          <nav aria-label="Menu" className="flex flex-col md:col-span-5 md:col-start-7 lg:col-span-5 lg:col-start-8">
-            {MENU_LINKS.map((item, i) => {
-              const active = location.pathname === item.to
+        <div className="nav-menu-scroll" ref={scrollPanel} data-lenis-prevent>
+          <nav aria-label="Main navigation" className="nav-menu-links">
+            {MENU_LINKS.map((item, index) => {
+              const isHouse = item.label === 'Our House'
+              const active = isHouse
+                ? HOUSE_LINKS.some(([to]) => to === location.pathname)
+                : location.pathname === item.to
               return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  aria-current={active ? 'page' : undefined}
-                  onClick={() => setMenuOpen(false)}
-                  style={{ transitionDelay: menuOpen ? `${90 + i * 60}ms` : '0ms' }}
-                  className={`group flex items-baseline gap-5 border-b border-[hsl(var(--ink))]/12 py-3.5 transition-[opacity,transform] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--ink))] md:py-4 ${
-                    menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-[10px] opacity-0'
-                  }`}
-                >
-                  <span className="w-5 shrink-0 text-[10px] tracking-luxe-sm text-[hsl(var(--ink-soft))] tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="relative inline-block font-display text-[28px] font-light leading-[1.2] tracking-[0.02em] text-[hsl(var(--ink))] transition-opacity duration-300 group-hover:opacity-60 sm:text-[32px] md:text-[36px]">
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-[hsl(var(--ink))]/45 transition-transform duration-300 ease-out ${
-                        active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                      }`}
-                    />
-                  </span>
-                </Link>
+                <div key={item.label} className="nav-menu-entry"
+                  style={{ "--menu-order": index } as CSSProperties}>
+                  {isHouse ? (
+                    <>
+                      <button type="button" className="nav-menu-primary" data-current={active}
+                        aria-expanded={houseOpen} aria-controls="menu-house-chapters"
+                        onClick={() => setHouseOpen(value => !value)}>
+                        Our House <ChevronDown size={19} strokeWidth={1.35} aria-hidden="true" />
+                      </button>
+                      <div id="menu-house-chapters" className="nav-house-disclosure" data-open={houseOpen} inert={!houseOpen}>
+                        <div>
+                          <ul className="nav-house-chapters">
+                            {HOUSE_LINKS.map(([to, label]) => (
+                              <li key={to}><Link to={to} aria-current={location.pathname === to ? 'page' : undefined}
+                                onClick={closeMenu}>{label}</Link></li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <Link className="nav-menu-primary" to={item.to} aria-current={active ? 'page' : undefined}
+                      onClick={closeMenu}>{item.label}</Link>
+                  )}
+                </div>
               )
             })}
+            <div className="nav-menu-secondary">
+              <Link to="/skincare-stories" aria-current={location.pathname === '/skincare-stories' ? 'page' : undefined}
+                onClick={closeMenu}>Skincare Stories</Link>
+              <CountrySelector enabled={menuOpen} />
+            </div>
           </nav>
         </div>
       </div>

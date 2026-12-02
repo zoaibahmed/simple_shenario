@@ -17,22 +17,23 @@
 
 .product-image-switch-primary,
 .product-image-switch-alternate {
-  transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 360ms var(--store-ease), transform 520ms var(--store-ease);
 }
 
 .product-image-switch-alternate {
   opacity: 0;
+  transform: scale(1.025);
+}
+
+a:focus-visible .product-image-switch-alternate {
+  opacity: 1;
+  transform: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a:hover .product-image-switch-primary,
-  a:focus-visible .product-image-switch-primary {
-    opacity: 0;
-  }
-
-  a:hover .product-image-switch-alternate,
-  a:focus-visible .product-image-switch-alternate {
+  a:hover .product-image-switch-alternate {
     opacity: 1;
+    transform: none;
   }
 }
 
@@ -40,5 +41,6 @@
   .product-image-switch-primary,
   .product-image-switch-alternate {
     transition: none;
+    transform: none;
   }
 }

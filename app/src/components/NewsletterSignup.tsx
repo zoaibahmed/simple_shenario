@@ -1,37 +1,85 @@
-import {Feedback} from "./Feedback"
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { privateReview } from '@/data/homepage'
+import { Feedback } from './Feedback'
+import { api } from '@/lib/api'
 import './StoreOverlayStyles.css'
 
-export default function NewsletterSignup() {
-  const id=useId(), form=useRef<HTMLFormElement>(null), request=useRef<AbortController|null>(null)
-  const [state,setState]=useState<'idle'|'pending'|'subscribed'|'invalid'|'unavailable'|'error'>('idle')
-  const [invalidField,setInvalidField]=useState<'email'|'consent'|null>(null)
-  useEffect(()=>()=>request.current?.abort(),[])
-  async function submit(event:FormEvent<HTMLFormElement>){
+type Subscription = { status: string; unsubscribeToken?: string }
+
+export default function NewsletterSignup({ invitation = false }: { invitation?: boolean }) {
+  const id = useId()
+  const form = useRef<HTMLFormElement>(null)
+  const request = useRef<AbortController | null>(null)
+  const [state, setState] = useState<'idle' | 'pending' | 'subscribed' | 'email' | 'consent' | 'error'>('idle')
+  const [unsubscribeToken, setUnsubscribeToken] = useState('')
+  const pending = state === 'pending'
+  useEffect(() => () => request.current?.abort(), [])
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if(state==='pending')return
-    const values=new FormData(event.currentTarget), email=String(values.get('email')??'').trim(), consent=values.get('consent')==='on'
-    const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    if(!validEmail || !consent){setState('invalid');setInvalidField(validEmail?'consent':'email');form.current?.querySelector<HTMLElement>(validEmail?'input[type=checkbox]':'input[type=email]')?.focus();return}
-    const endpoint=import.meta.env.VITE_NEWSLETTER_ENDPOINT
-    if(!endpoint){setState('unavailable');return}
+    if (request.current) return
+    const values = new FormData(event.currentTarget)
+    const email = String(values.get('email') ?? '').trim()
+    const consent = values.get('consent') === 'on'
+    const field = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254
+      ? 'email' : !consent ? 'consent' : null
+    if (field) {
+      setState(field)
+      form.current?.querySelector<HTMLElement>(`[name=${field}]`)?.focus()
+      return
+    }
+
+    const controller = new AbortController()
+    request.current = controller
     setState('pending')
-    request.current?.abort();const controller=new AbortController();request.current=controller;const timeout=window.setTimeout(()=>{if(!controller.signal.aborted){controller.abort();setState('error')}},12000)
-    try{const response=await fetch(endpoint,{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({email,consent})});const result=await response.json();if(!controller.signal.aborted)setState(response.ok && result.status==='subscribed'?'subscribed':'error')}catch{if(!controller.signal.aborted)setState('error')}finally{window.clearTimeout(timeout)}
+    const timeout = window.setTimeout(() => {
+      controller.abort()
+      setState('error')
+    }, 12000)
+    try {
+      const result = await api<Subscription>('/newsletter', 'POST', { email, consent }, {}, controller.signal)
+      if (controller.signal.aborted) return
+      if (result.status !== 'subscribed') {
+        setState('error')
+        return
+      }
+      setUnsubscribeToken(result.unsubscribeToken ?? '')
+      setState('subscribed')
+      try { sessionStorage.setItem('shenerio-invitation-shown', '1') } catch { /* The subscription is already saved. */ }
+    } catch {
+      if (!controller.signal.aborted) setState('error')
+    } finally {
+      window.clearTimeout(timeout)
+      request.current = null
+    }
   }
-  if(!import.meta.env.VITE_NEWSLETTER_ENDPOINT&&!privateReview)return <div className="store-newsletter-unavailable"><p>Subscriptions are currently unavailable.</p><p>Please visit again for new collections and skincare perspectives. No email address is collected here.</p></div>
-  return <form ref={form} className="store-newsletter-form" onSubmit={submit} noValidate onChange={()=>{if(state!=='pending')setState('idle')}}>
-    <label htmlFor={id}>Your email address</label><div className="store-newsletter-input"><input id={id} name="email" type="email" autoComplete="email" placeholder="Email address" required maxLength={254} disabled={state==='pending'} aria-invalid={state==='invalid'&&invalidField==='email'} aria-describedby={`${id}-status`} /><button type="submit" disabled={state==='pending'}>{state==='pending'?'Joining…':'Join the community'} <span aria-hidden="true">↗</span></button></div>
-    <label className="store-newsletter-consent"><input type="checkbox" name="consent" required disabled={state==='pending'} aria-invalid={state==='invalid'&&invalidField==='consent'} aria-describedby={`${id}-status`} />I would like to receive SHENERIO news and selected updates by email.</label>
+
+  const button = <button type="submit" disabled={pending || state === 'subscribed'}>
+    {pending ? 'Subscribing…' : state === 'subscribed' ? 'Subscribed' : invitation ? 'Subscribe' : 'Join the community'}
+    <ArrowRight size={16} strokeWidth={1.4} aria-hidden="true" />
+  </button>
+
+  return <form ref={form} className={`store-newsletter-form${invitation ? ' store-newsletter-form--invitation' : ''}`} onSubmit={submit} noValidate onChange={() => { if (!pending) setState('idle') }}>
+    <label htmlFor={id}>Your email address</label>
+    <div className="store-newsletter-input">
+      <input id={id} name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} disabled={pending} aria-invalid={state === 'email' || undefined} aria-describedby={state === 'email' ? `${id}-status` : undefined} />
+      {!invitation && button}
+    </div>
+    <label className="store-newsletter-consent">
+      <input type="checkbox" name="consent" required disabled={pending} aria-invalid={state === 'consent' || undefined} aria-describedby={state === 'consent' ? `${id}-status` : undefined} />
+      <span>I would like to receive SHENERIO news and selected updates by email.</span>
+    </label>
+    {invitation && button}
     <p>You may unsubscribe at any time. <Link to="/privacy-policy">Privacy information</Link>.</p>
     <div id={`${id}-status`}>
-      {state==='subscribed'?<Feedback tone="success" title="Welcome to the community">Your subscription is confirmed. You can unsubscribe at any time.</Feedback>:
-       state==='invalid'?<Feedback tone="error" title="One small detail">{invalidField==='email'?'Enter a valid email address.':'Select email consent to receive SHENERIO updates.'}</Feedback>:
-       state==='unavailable'?<Feedback title="Subscriptions are not connected yet">Your email has not been submitted or saved. Please return later.</Feedback>:
-       state==='error'?<Feedback tone="error" title="We couldn’t confirm your subscription">Please try again. Your subscription is confirmed only after a successful response.</Feedback>:
-       !import.meta.env.VITE_NEWSLETTER_ENDPOINT?<p className="store-form-status">Private form review. Subscriptions await connection.</p>:null}
+      {state === 'subscribed' && <Feedback tone="success" title="Welcome to the community">
+        Your subscription is confirmed.{unsubscribeToken && <> <Link to={`/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`}>Unsubscribe</Link></>}
+      </Feedback>}
+      {(state === 'email' || state === 'consent') && <Feedback tone="error" title="Check your details">
+        {state === 'email' ? 'Enter a valid email address.' : 'Select email consent to receive SHENERIO updates.'}
+      </Feedback>}
+      {state === 'error' && <Feedback tone="error" title="We couldn’t confirm your subscription">The service may be temporarily unavailable. Please try again.</Feedback>}
     </div>
   </form>
 }

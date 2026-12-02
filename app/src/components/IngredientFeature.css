@@ -1,0 +1,152 @@
+.ingredient-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  grid-template-areas: 'photo intro' 'photo details';
+  align-content: center;
+  align-items: start;
+  column-gap: clamp(32px, 7vw, 106px);
+  row-gap: 22px;
+  color: #302620;
+}
+
+.ingredient-feature-intro { grid-area: intro; align-self: end; }
+.ingredient-feature-intro h2 {
+  margin: 11px 0 12px;
+  font: 400 clamp(40px, 5vw, 70px)/.99 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.036em;
+  text-wrap: balance;
+}
+.ingredient-feature-intro > p:last-child {
+  color: #5f534a;
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 44ch;
+}
+.ingredient-feature-image { grid-area: photo; align-self: center; margin: 0; }
+.ingredient-feature-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9ded3;
+  aspect-ratio: 1.1;
+}
+.ingredient-feature-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: ingredient-reveal .28s ease-out;
+}
+.ingredient-feature-image figcaption {
+  margin-top: 9px;
+  font-size: 12px;
+  color: #655649;
+}
+
+.ingredient-feature-body { grid-area: details; min-width: 0; }
+.ingredient-feature-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  border-bottom: 1px solid #d6c8bb;
+  padding-bottom: 5px;
+}
+.ingredient-feature-tabs button {
+  padding: 5px 1px;
+  min-height: 44px;
+  position: relative;
+  color: #655649;
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.25;
+  transition: color .18s ease;
+}
+.ingredient-feature-tabs button:hover,
+.ingredient-feature-tabs button[data-state='active'] { color: #302620; }
+.ingredient-feature-tabs button[data-state='active']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 1px;
+  border-bottom: 1px solid #583b37;
+}
+.ingredient-feature :focus-visible { outline: 2px solid #775349; outline-offset: 3px; }
+.ingredient-feature-panels { display: grid; }
+.ingredient-feature-panel {
+  grid-area: 1 / 1;
+  padding-block: 18px 10px;
+}
+.ingredient-feature-panel[data-state='inactive'] { visibility: hidden; }
+.ingredient-feature-panel[data-state='active'] { animation: ingredient-reveal .24s ease-out; }
+.ingredient-feature-role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #665249;
+  font-size: 12px;
+  letter-spacing: .035em;
+}
+.ingredient-feature-role span {
+  border-right: 1px solid #baaa9d;
+  padding-right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ingredient-feature-panel h3 {
+  margin: 6px 0;
+  font: 500 clamp(27px, 3.2vw, 43px)/1.03 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.ingredient-feature-panel > p:last-child {
+  color: #5f534a;
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 45ch;
+}
+.ingredient-feature-body > a { margin-top: 7px; }
+
+.ingredient-feature--atlas .ingredient-feature-frame { aspect-ratio: 1.04; }
+.ingredient-feature--compact {
+  column-gap: 20px;
+  row-gap: 13px;
+  grid-template-columns: minmax(105px, .7fr) minmax(0, 1fr);
+  grid-template-areas: 'intro intro' 'photo details';
+}
+.ingredient-feature--compact .ingredient-feature-image { align-self: start; }
+.ingredient-feature--compact .ingredient-feature-frame { aspect-ratio: .93; }
+.ingredient-feature--compact .ingredient-feature-tabs { gap: 0 12px; }
+.ingredient-feature--compact .ingredient-feature-tabs button { font-size: 13px; }
+.ingredient-feature--compact .ingredient-feature-panel { padding-block: 13px 4px; }
+.ingredient-feature--compact .ingredient-feature-panel h3 { font-size: 28px; }
+.ingredient-feature--compact .ingredient-feature-intro > p,
+.ingredient-feature--compact .ingredient-feature-panel > p:last-child { font-size: 14px; }
+
+@keyframes ingredient-reveal {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 850px) {
+  .ingredient-feature:not(.ingredient-feature--compact) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'photo' 'details';
+    row-gap: 17px;
+  }
+  .ingredient-feature:not(.ingredient-feature--compact) .ingredient-feature-frame { aspect-ratio: 1.5; }
+}
+
+@media (max-width: 600px) {
+  .ingredient-feature--compact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'intro' 'photo' 'details';
+  }
+  .ingredient-feature--compact .ingredient-feature-frame { aspect-ratio: 1.7; }
+  .ingredient-feature-tabs { gap: 0 15px; }
+  .ingredient-feature-intro h2 { font-size: clamp(39px, 10vw, 50px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingredient-feature-frame img,
+  .ingredient-feature-panel[data-state='active'] { animation: none; }
+  .ingredient-feature-tabs button { transition: none; }
+}

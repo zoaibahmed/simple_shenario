@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import CountrySelector from './CountrySelector'
+import '../pages/RoundTwo.css'
 
 const DISCOVER = [
   { to: '/', label: 'Home' },
@@ -10,6 +12,7 @@ const DISCOVER = [
   { to: '/journal', label: 'The Journal' },
 ]
 
+const HOUSE = [{to:'/our-story',label:'Our Story'},{to:'/our-philosophy',label:'Our Philosophy'},{to:'/our-future',label:'Our Future'},{to:'/founders-letter',label:'Our Founder'},{to:'/skincare-stories',label:'Skincare Stories'}]
 const CARE = [
   { to: '/contact', label: 'Contact Us' },
   { to: '/faq', label: 'FAQ' },
@@ -23,7 +26,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-10 md:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-display text-2xl font-medium tracking-[0.22em]">SHENERIO</p>
+            <p className="font-brand text-2xl font-medium tracking-[0.22em]">SHENERIO</p>
             <p className="mt-1 text-[10px] tracking-[0.5em] text-[hsl(var(--ink-soft))]">LONDON</p>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-[hsl(var(--ink-soft))]">
               Advanced skincare. Refined by design. Founded in London, United Kingdom — formulated and manufactured
@@ -55,10 +58,8 @@ export default function Footer() {
             </ul>
           </nav>
           <div className="md:col-span-2">
-            <p className="text-[11px] tracking-luxe-sm">CONNECT</p>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-[hsl(var(--ink-soft))]">
-              Official SHENERIO social channels will be confirmed at launch.
-            </p>
+            <p className="text-[11px] tracking-luxe-sm">OUR HOUSE</p>
+            <nav aria-label="Our House" className="footer-house-links">{HOUSE.map(link=><Link key={link.to} to={link.to}>{link.label}</Link>)}</nav><CountrySelector/>
           </div>
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[hsl(var(--border))] pt-8 text-xs text-[hsl(var(--ink-soft))] md:flex-row md:items-center">

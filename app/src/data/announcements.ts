@@ -1,5 +1,5 @@
 export const announcements = [
-  { category: 'Delivery', text: 'Free UK delivery on orders over £50', to: '/faq#shipping', approved: true },
+  { category: 'Delivery', text: 'Check delivery availability', to: '/faq#shipping', approved: true },
   { category: 'Special offers', text: 'Special offers — discover LUMICLEAR', to: '/shop', approved: true },
   { category: 'Upcoming launches', text: 'Launches & updates — join our community', to: '/#newsletter', approved: true },
   { category: 'Seasonal announcements', text: 'Seasonal edits & announcements', to: '/#newsletter', approved: true },

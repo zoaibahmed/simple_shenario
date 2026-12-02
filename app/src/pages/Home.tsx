@@ -8,7 +8,8 @@ import HomeFormulation from '@/components/HomeFormulation'
 import HomeCustomerExperiences from '@/components/HomeCustomerExperiences'
 import HomeBeforeAfter from '@/components/HomeBeforeAfter'
 import ProductImageHover from '@/components/ProductImageHover'
-import NewsletterSignup from '@/components/NewsletterSignup'
+import HouseNewsletter from '@/components/HouseNewsletter'
+import FormulationNote from '@/components/FormulationNote'
 import { products, formatPrice } from '@/data/products'
 import { textureFilm } from '@/data/homepage'
 
@@ -173,7 +174,7 @@ function HeroSlider() {
               <Link
                 to="/shop"
                 tabIndex={i === index ? 0 : -1}
-                className="bg-[hsl(var(--ink))] px-10 py-4 text-[11px] tracking-luxe-sm text-white transition-opacity duration-300 hover:opacity-80"
+                className="store-campaign-cta bg-[hsl(var(--ink))] px-10 py-4 text-[11px] tracking-luxe-sm text-white"
               >
                 DISCOVER THE COLLECTION
               </Link>
@@ -250,7 +251,7 @@ export default function Home() {
               formulation to the experience of incorporating it into your daily ritual.
             </p>
             <Link
-              to="/our-philosophy"
+              to="/our-story"
               className="mt-8 inline-block text-[11px] tracking-luxe-sm underline underline-offset-8 transition-opacity duration-300 hover:opacity-50"
             >
               DISCOVER OUR HOUSE
@@ -299,6 +300,7 @@ export default function Home() {
 
       {/* Section 5 — Formulation and Ingredients */}
       <HomeFormulation />
+      <FormulationNote />
 
       {/* Section 6 — London × South Korea */}
       <section className="home-deferred-section border-y border-[hsl(var(--border))] bg-[hsl(var(--blush-soft))]/35">
@@ -418,7 +420,7 @@ export default function Home() {
                 </h3>
                 <p className="mt-4 text-[15px] leading-[1.7] text-[hsl(var(--ink-soft))]">
                   Niacinamide, also known as vitamin B3, is one of the most widely recognised ingredients in
-                  contemporary skincare. Discover why it features in both Lumiclear formulations.
+                  contemporary skincare. Explore its role as a skin-conditioning ingredient.
                 </p>
               </Link>
             </Reveal>
@@ -426,7 +428,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section 10 — Customer Experiences (conditional; hidden when no approved stories exist) */}
+      {/* Section 10 — Skincare Stories and approved customer experiences */}
       <HomeCustomerExperiences />
 
       {/* Section 11 — Before & After (conditional; immediately above Newsletter when published) */}
@@ -456,20 +458,4 @@ export default function Home() {
   )
 }
 
-export function NewsletterSection() {
-  return (
-    <section id="newsletter" className="mx-auto max-w-[760px] scroll-mt-28 px-6 py-20 text-center md:py-28">
-      <Reveal>
-        <p className="text-[11px] tracking-luxe-sm text-[hsl(var(--ink-soft))]">NEWSLETTER</p>
-        <h2 className="section-title mt-5">Stay connected with SHENERIO</h2>
-        <p className="mx-auto mt-5 max-w-md text-[15px] leading-[1.7] text-[hsl(var(--ink-soft))]">
-          Discover new collections, skincare insights and selected updates. Be among the first to experience what
-          comes next.
-        </p>
-        <div className="mx-auto mt-9 max-w-md text-left [&_.store-newsletter-input]:rounded-none">
-          <NewsletterSignup />
-        </div>
-      </Reveal>
-    </section>
-  )
-}
+export function NewsletterSection() {return <HouseNewsletter/>}

@@ -11,11 +11,12 @@ import { InjectConnection } from "@nestjs/mongoose";
 import { Connection } from "mongoose";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { ApiBearerAuth } from "@nestjs/swagger";
+import { StoreSettingsService } from './store-settings.service';
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @Controller("admin")
 export class AnalyticsController {
-  constructor(@InjectConnection() private db: Connection) {}
+  constructor(@InjectConnection() private db: Connection, private readonly settings: StoreSettingsService) {}
   @Get("analytics") async analytics(
     @Req() req: any,
     @Query("days") days: string,
@@ -28,6 +29,7 @@ export class AnalyticsController {
       )
     )
       throw new ForbiddenException();
+    const lowStock = (await this.settings.get('inventory')).value.lowStock;
     const londonDay = (value: string, last = false) => {
       let date = new Date(value + "T00:00:00Z");
       if (
@@ -255,7 +257,7 @@ export class AnalyticsController {
           .collection("products")
           .countDocuments({
             status: { $ne: "archived" },
-            $expr: { $lte: [{ $subtract: ["$stock", "$reserved"] }, 5] },
+            $expr: { $lte: [{ $subtract: ["$stock", { $ifNull: ["$reserved", 0] }] }, lowStock] },
           }),
         this.db.collection("conversations").countDocuments({ unread: true }),
       ]),

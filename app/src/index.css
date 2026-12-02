@@ -225,12 +225,6 @@
 html.lenis,html.lenis body{scroll-behavior:auto!important}
 .route-content{min-height:50vh}
 .route-loading{min-height:60vh;display:grid;place-items:center;background:#fbf8f2;color:#756b61;font-size:14px}
-@media(hover:hover) and (pointer:fine){
- body{cursor:url('/assets/cursor-arrow.svg') 3 2,auto}
- a,button,summary,[role=button],[role=tab],input[type=checkbox]{cursor:pointer}
- input,textarea,[contenteditable=true]{cursor:text}
- button:disabled{cursor:not-allowed}
-}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
 .house-perspectives{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin:40px auto 0;text-align:left;max-width:880px;align-items:start}

@@ -1,15 +1,24 @@
+import AdminProductCatalog from "@/components/admin/AdminProductCatalog";
 import AdminProductEditor from "./AdminProductEditor";
 import {useAdminConfirm} from "@/components/admin/useAdminConfirm";
-import AdminCheckoutSettings from "./AdminCheckoutSettings";
-import {StatusBadge,AdminPagination,AdminSkeleton,AdminEmptyState} from "@/components/admin/AdminUI";
+import AdminStoreOperations from "./AdminStoreOperations";
+import AdminReturns from "./AdminReturns";
+import AdminOperationsWorkload from "./AdminOperationsWorkload";
 import AdminOrders from "./AdminOrders";
 import {Link} from "react-router";
+import * as Popover from "@radix-ui/react-popover";
 import { useAuth } from "@/context/AuthContext";
 import { canOpenAdminPage } from "@/lib/adminAccess";
 import { api as sharedApi } from "@/lib/api";
+import { AdminNotice } from "@/components/admin/AdminUI";
 import {
   Bell,
-  Trash2,
+  CreditCard,
+  Menu,
+  Search,
+  X,
+  LogOut,
+  ArrowUpRight,
   LayoutDashboard,
   ChartNoAxesCombined,
   Package,
@@ -30,8 +39,12 @@ import {
 import AdminDashboard from "./AdminDashboard";
 import StaffPanel from "./StaffPanel";
 import "./Admin.css";
+import "./AdminRefinements.css";
+import "./AdminOverview.css";
+import "./AdminWorkspace.css";
 import ManagementPanel from "./ManagementPanel";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy } from "react";
+const EditorialAdmin = lazy(() => import("./EditorialAdmin"));
 type Product = {
   _id: string;
   name: string;
@@ -50,6 +63,7 @@ const navigationIcons: Record<string, typeof Package> = {
   Products: Package,
   Inventory: Boxes,
   Orders: ShoppingBag,
+  "Returns & refunds": ShoppingBag,
   Customers: Users,
   Promotions: Tag,
   "Contact enquiries": Mail,
@@ -59,11 +73,23 @@ const navigationIcons: Record<string, typeof Package> = {
   "Customer media": Image,
   "Before & After": Image,
   Announcements: FileText,
+  "Editorial content": FileText,
   Shipping: Truck,
+  "Payment methods": CreditCard,
+  "Checkout settings": ShoppingBag,
   "System settings": Settings,
   "Staff & permissions": Shield,
   "Audit logs": FileText,
 };
+const navigationGroups = [
+  { title: 'Overview', pages: ['Overview', 'Reports'] },
+  { title: 'Commerce', pages: ['Orders', 'Products', 'Inventory', 'Returns & refunds', 'Customers', 'Promotions'] },
+  { title: 'Customer care', pages: ['Contact enquiries', 'Live chat', 'Newsletter'] },
+  { title: 'Content', pages: ['Reviews', 'Customer media', 'Before & After', 'Announcements', 'Editorial content'] },
+  { title: 'Store operations', pages: ['Shipping', 'Payment methods', 'Checkout settings', 'System settings', 'Staff & permissions', 'Audit logs'] },
+]
+const pageTitle = (page: string) => page === 'Overview' ? 'Dashboard' : page === 'Reports' ? 'Analytics' : page
+
 function NavigationIcon({ label }: { label: string }) {
   const Icon = navigationIcons[label] || Settings;
   return <Icon size={16} strokeWidth={1.7} />;
@@ -73,27 +99,23 @@ export default function Admin() {
   const auth = useAuth(),
     user = auth.user,
     token = sessionStorage.getItem("shenerio-session") || "";
-  const [staffName, setStaffName] = useState(user?.name || user?.email || ""),
-    [navigationSearch, setNavigationSearch] = useState(""),
-    [notices, setNotices] = useState(0),
+  const staffName = user?.name || user?.email || "", staffRole = user?.role || "";
+  const [navigationSearch, setNavigationSearch] = useState(""),
+    [priorities,setPriorities] = useState<Record<string,number> | null>(null),
+    [prioritiesOpen,setPrioritiesOpen] = useState(false),
     [collapsed, setCollapsed] = useState(false),
-    [staffRole, setStaffRole] = useState(user?.role || ""),
     [navOpen, setNavOpen] = useState(false),
     [products, setProducts] = useState<Product[]>([]),
-    [history, setHistory] = useState<
-      | {
-          delta: number;
-          reason?: string;
-          createdAt: string;
-          actorName: string;
-        }[]
-      | null
-    >(null),
+    [inventoryLocations,setInventoryLocations] = useState<{id:string;name:string}[] | null>(null),
     [productPage, setProductPage] = useState(1),
     [productTotal, setProductTotal] = useState(0),
+    [lowStockThreshold,setLowStockThreshold] = useState(5),
     [productLoading,setProductLoading]=useState(true),
     [productQuery, setProductQuery] = useState(""),
     [sort, setSort] = useState("name"),
+    [productStatus, setProductStatus] = useState(""),
+    [stockFilter, setStockFilter] = useState(""),
+    [productRefresh, setProductRefresh] = useState(0),
     [error, setError] = useState(""),
     [message, setMessage] = useState(""),
     [page, setCurrentPage] = useState(() => {
@@ -110,114 +132,77 @@ export default function Admin() {
     sessionStorage.setItem('shenerio-admin-page:'+user?._id,next);
     requestAnimationFrame(()=>{const heading=document.querySelector<HTMLElement>('.admin-shell main h1');heading?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});});
   }
-  async function api<
-    T = { items: Product[]; total: number; [key: string]: unknown },
-  >(path: string, method = "GET", body?: unknown, auth = token) {
-    return sharedApi<T>(path, method, body, {
-      Authorization: "Bearer " + auth,
-    });
-  }
-  async function load(auth = token, requestedPage = productPage) {
-    const profile = user!;
-    const [items, stats] = await Promise.all([
-      ["ADMIN", "SUPER_ADMIN", "STORE_MANAGER"].includes(profile.role)
-        ? api("/admin/products?" + new URLSearchParams({page: String(requestedPage), q: productQuery, sort}), "GET", undefined, auth)
-        : Promise.resolve({ items: [], total: 0 }),
-      api("/admin/overview", "GET", undefined, auth),
-    ]);
-    setProducts(items.items);
-    setProductTotal(items.total || 0);
-    setStaffRole(profile.role);
-    setStaffName(profile.name || profile.email);
-    setNotices(
-      Number(stats.enquiries || 0) +
-        Number(stats.pendingContent || 0) +
-        Number(stats.pendingOrders || 0),
-    );
-  }
   useEffect(() => {
-    let active = true;
-    void Promise.all([
-      ["ADMIN", "SUPER_ADMIN", "STORE_MANAGER"].includes(user?.role || "")
-        ? sharedApi<{ items: Product[]; total: number }>(
-            "/admin/products?page=1",
-          )
-        : Promise.resolve({ items: [], total: 0 }),
-      sharedApi<Record<string, number>>("/admin/overview"),
-    ])
-      .then(([items, stats]) => {
-        if (active) {
-          setProducts(items.items);
-          setProductTotal(items.total);
-          setNotices(
-            Number(stats.enquiries || 0) +
-              Number(stats.pendingContent || 0) +
-              Number(stats.pendingOrders || 0),
-          );
-        }
-      })
-      .catch((e) => {
-        if (active && e.name !== "AbortError") setError(e.message);
-      });
-    return () => {
-      active = false;
-    };
-  }, [token, user?.role]);
+    const controller = new AbortController();
+    void sharedApi<Record<string,number>>('/admin/overview', 'GET', undefined, {}, controller.signal).then(setPriorities).catch(error => {if (!controller.signal.aborted) setError(error.message);});
+    return () => controller.abort();
+  }, [token]);
   useEffect(()=>{
     if(!["Products","Inventory"].includes(page))return;
     const controller=new AbortController(),timer=setTimeout(()=>{
       setProductLoading(true);
-      void sharedApi<{items:Product[];total:number}>("/admin/products?"+new URLSearchParams({page:String(productPage),q:productQuery,sort}),"GET",undefined,{},controller.signal).then(value=>{setProducts(value.items);setProductTotal(value.total);setError('');}).catch(e=>{if(!controller.signal.aborted)setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setProductLoading(false);});
+      void sharedApi<{items:Product[];total:number;lowStockThreshold?:number;locations?:{id:string;name:string}[]}>("/admin/products?"+new URLSearchParams({page:String(productPage),q:productQuery,sort,status:productStatus,stock:stockFilter,view:page === "Inventory" ? "inventory" : ""}),"GET",undefined,{},controller.signal).then(value=>{setProducts(value.items);setInventoryLocations(value.locations ?? null);setProductTotal(value.total);setLowStockThreshold(value.lowStockThreshold??5);setError('');}).catch(e=>{if(!controller.signal.aborted)setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setProductLoading(false);});
     },180);
     return()=>{clearTimeout(timer);controller.abort();};
-  },[page,productPage,productQuery,sort]);
+  },[page,productPage,productQuery,sort,productStatus,stockFilter,productRefresh]);
   async function removeProduct(product: Product) {
     if (busy || !await askConfirm({title: 'Delete ' + product.name + '?', description: 'Remove this product from the catalogue and storefront. Past order records are retained. Reserved stock must be resolved first.', confirmLabel: 'Delete product', destructive: true})) return;
     setBusy(true); setError(''); setMessage('');
-    try {await api('/admin/products/' + product._id, 'DELETE'); await load(); setMessage('Product deleted. Past order records have been preserved.');}
+    try {await sharedApi('/admin/products/' + product._id, 'DELETE'); setProductPage(1); setProductLoading(true); setProductRefresh(value => value + 1); setMessage('Product deleted. Past order records have been preserved.');}
     catch (error) {setError((error as Error).message);}
     finally {setBusy(false);}
   }
+  const priorityItems = [
+    ['pendingOrders','Pending orders','Orders'],
+    ['enquiries','Open enquiries','Contact enquiries'],
+    ['pendingContent','Content awaiting review','Customer media'],
+  ].filter(([, ,destination]) => canOpenAdminPage(staffRole,destination));
+  const noticeTotal = priorityItems.reduce((count,[key]) => count + (priorities?.[key] || 0),0);
   return (
     <div
       className="admin-shell"
       data-collapsed={collapsed}
       data-page={page}
+      data-navigation-open={navOpen}
     >
       {dialog}
       <header className="adm-topbar">
         <div>
-          <strong className="adm-brand"><span>S</span> SHENERIO</strong>
-          <p>Store administration</p>
+          <strong className="adm-brand">SHENERIO</strong>
+          <p>London <span aria-hidden="true">/</span> Administration</p>
         </div>
-        <Link className="adm-storefront-link" to="/" target="_blank" rel="noopener noreferrer">View storefront ↗</Link>
+        <Link className="adm-storefront-link" aria-label="View storefront (opens in a new tab)" to="/" target="_blank" rel="noopener noreferrer"><span>View storefront</span><ArrowUpRight size={16}/></Link>
         {token && (
           <div className="adm-staff-profile">
-            <button
-              aria-label={"View operational priorities, " + notices + " items"}
-              title="Operational priorities"
-              onClick={() =>
-                setPage(
-                  staffRole === "CONTENT_MANAGER"
-                    ? "Customer media"
-                    : staffRole === "CUSTOMER_SUPPORT"
-                      ? "Contact enquiries"
-                      : "Overview",
-                )
-              }
-            >
-              <Bell size={17} />
-              {notices > 0 && <span aria-hidden="true">{notices}</span>}
-            </button>
-            <div>
-              <strong>{staffName}</strong>
-              <small>{staffRole.toLowerCase().replaceAll("_", " ")}</small>
+            <Popover.Root open={prioritiesOpen} onOpenChange={setPrioritiesOpen}>
+              <Popover.Trigger asChild>
+                <button aria-label={`View operational priorities, ${noticeTotal} items`} title="Operational priorities">
+                  <Bell size={17} />{noticeTotal > 0 && <span aria-hidden="true">{noticeTotal}</span>}
+                </button>
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Content align="end" sideOffset={10} className="adm-priority-popover" aria-label="Operational priorities">
+                  <h2>Operational priorities</h2>
+                  {priorities && priorityItems.length ? priorityItems.map(([key, label, destination]) => (
+                    <button key={key} type="button" onClick={() => {setPrioritiesOpen(false);setPage(destination);}}>
+                      <span>{label}</span><strong>{priorities[key] || 0}</strong><ArrowUpRight size={14} aria-hidden="true" />
+                    </button>
+                  )) : <p>Current priorities are unavailable.</p>}
+                </Popover.Content>
+              </Popover.Portal>
+            </Popover.Root>
+            <span className="adm-profile-avatar" aria-hidden="true">{(/local development|review only/i.test(staffName) ? 'Store owner' : staffName).split(/\s+/).slice(0,2).map(part => part[0]).join('').toUpperCase()}</span>
+            <div className="adm-profile-identity" title={staffName}>
+              <strong>{/local development|review only/i.test(staffName) ? 'Store owner' : staffName}</strong>
+              <small>{staffRole === 'SUPER_ADMIN' ? 'Owner' : staffRole.toLowerCase().replaceAll("_", " ")}</small>
             </div>
           </div>
         )}
         {token && (
           <button
             className="adm-collapse-control"
+            aria-controls="admin-navigation"
+            aria-expanded={!collapsed}
             aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
             onClick={() => setCollapsed((value) => !value)}
           >
@@ -229,7 +214,7 @@ export default function Admin() {
           </button>
         )}
         {token && (
-          <button
+          <button className="adm-signout" aria-label="Sign out"
             onClick={async () => {
               window.dispatchEvent(new Event("shenerio:staff-signout"));
               try {
@@ -242,190 +227,61 @@ export default function Admin() {
               }
             }}
           >
-            Sign out
+            <LogOut size={15}/> <span>Sign out</span>
           </button>
         )}
       </header>
-      {error && (
-        <p role="alert" style={{ padding: 16, background: "#fce9e8" }}>
-          {error}
-        </p>
-      )}
-      {message && <p role="status">{message}</p>}
-
       <>
         <button
           className="admin-menu-toggle"
           type="button"
           aria-expanded={navOpen}
           aria-controls="admin-navigation"
-          onClick={() => setNavOpen((value) => !value)}
+          onClick={() => setNavOpen(value => !value)}
         >
-          Menu / {page}
+          {navOpen ? <X size={18} /> : <Menu size={18} />} {navOpen ? 'Close navigation' : 'Menu'} <span>{pageTitle(page)}</span>
         </button>
         <nav
           id="admin-navigation"
           className="admin-nav"
+          aria-label="Management pages"
           data-open={navOpen}
-          style={{
-            display: "flex",
-            gap: 12,
-            flexWrap: "wrap",
-            marginBlock: 28,
+          onKeyDown={event => {
+            if (event.key === 'Escape' && navOpen) {
+              setNavOpen(false);
+              document.querySelector<HTMLButtonElement>('.admin-menu-toggle')?.focus();
+            }
           }}
         >
-          <input
-            className="adm-nav-search"
-            aria-label="Find a management page"
-            placeholder="Find a page…"
-            value={navigationSearch}
-            onChange={(e) => setNavigationSearch(e.target.value)}
-          />
-          {[
-            "Overview",
-            "Commerce",
-            "Products",
-            "Inventory",
-            "Orders",
-            "Customers",
-            "Promotions",
-            "Customer engagement",
-            "Contact enquiries",
-            "Live chat",
-            "Newsletter",
-            "Content",
-            "Reviews",
-            "Customer media",
-            "Before & After",
-            "Announcements",
-            "Management",
-            "Reports",
-            "Shipping",
-            "System settings",
-            "Staff & permissions",
-            "Audit logs",
-          ]
-            .filter((label) => {
-              if (staffRole === "SUPER_ADMIN") return true;
-              if (staffRole === "ADMIN") return label !== "Staff & permissions";
-              const scope: Record<string, string[]> = {
-                STORE_MANAGER: [
-                  "Overview",
-                  "Commerce",
-                  "Products",
-                  "Inventory",
-                  "Orders",
-                  "Customers",
-                  "Promotions",
-                  "Customer engagement",
-                  "Contact enquiries",
-                  "Live chat",
-                  "Newsletter",
-                  "Content",
-                  "Reviews",
-                  "Customer media",
-                  "Before & After",
-                  "Announcements",
-                  "Management",
-                  "Reports",
-                  "Shipping",
-                ],
-                ORDER_MANAGER: [
-                  "Overview",
-                  "Commerce",
-                  "Orders",
-                  "Management",
-                  "Reports",
-                ],
-                CONTENT_MANAGER: [
-                  "Overview",
-                  "Content",
-                  "Reviews",
-                  "Customer media",
-                  "Before & After",
-                  "Announcements",
-                ],
-                CUSTOMER_SUPPORT: [
-                  "Overview",
-                  "Customer engagement",
-                  "Customers",
-                  "Contact enquiries",
-                  "Live chat",
-                ],
-              };
-              return scope[staffRole]?.includes(label);
-            })
-            .filter(
-              (label) =>
-                !navigationSearch ||
-                label.toLowerCase().includes(navigationSearch.toLowerCase()),
-            )
-            .map((label) =>
-              [
-                "Commerce",
-                "Customer engagement",
-                "Content",
-                "Management",
-              ].includes(label) ? (
-                <h2 key={label}>{label}</h2>
-              ) : (
-                <button
-                  key={label}
-                  aria-label={
-                    label === "Overview"
-                      ? "Dashboard"
-                      : label === "Reports"
-                        ? "Analytics"
-                        : label
-                  }
-                  title={label}
-                  aria-pressed={page === label}
-                  onClick={() => {
-                    sessionStorage.setItem(
-                      "shenerio-admin-page:" + user?._id,
-                      label,
-                    );
-                    setPage(label);
-                    setNavOpen(false);
-                    setMessage("");
-                  }}
-                  style={{
-                    padding: "12px 20px",
-                    borderRadius: 10,
-                    background: page === label ? "#302b27" : "white",
-                    color: page === label ? "white" : "inherit",
-                  }}
-                >
-                  <NavigationIcon label={label} />
-                  <span className="adm-nav-label">
-                    {label === "Overview"
-                      ? "Dashboard"
-                      : label === "Reports"
-                        ? "Analytics"
-                        : label}
-                  </span>
-                </button>
-              ),
-            )}
+          <label className="adm-navigation-search"><Search size={15} aria-hidden="true" />
+            <input className="adm-nav-search" aria-label="Find a management page" placeholder="Find a page" value={navigationSearch} onChange={event => setNavigationSearch(event.target.value)} />
+          </label>
+          {navigationGroups.map(group => {
+            const visible = group.pages.filter(label => canOpenAdminPage(staffRole,label) &&
+              (label + ' ' + pageTitle(label)).toLowerCase().includes(navigationSearch.trim().toLowerCase()));
+            if (!visible.length) return null;
+            return <div className="adm-nav-group" key={group.title}>
+              <h2>{group.title}</h2>
+              {visible.map(label => <button type="button" key={label} title={pageTitle(label)}
+                aria-label={pageTitle(label)} aria-current={page === label ? 'page' : undefined}
+                aria-pressed={page === label} onClick={() => {setPage(label);setMessage('');setNavigationSearch('');}}>
+                <NavigationIcon label={label} /><span className="adm-nav-label">{pageTitle(label)}</span>
+              </button>)}
+            </div>;
+          })}
         </nav>
         <main>
           <div className="adm-page-header">
             <div>
-              <p className="adm-breadcrumb">
-                Workspace / {page === "Overview" ? "Dashboard" : page}
-              </p>
-              <h1 tabIndex={-1}>
-                {page === "Reports"
-                  ? "Analytics"
-                  : page === "Overview"
-                    ? "Dashboard"
-                    : page}
-              </h1>
+              <p className="adm-breadcrumb">{navigationGroups.find(group => group.pages.includes(page))?.title ?? 'Commerce'}</p>
+              <h1 tabIndex={-1}>{pageTitle(page)}</h1>
             </div>
-            <span className="adm-workspace-badge">Private development</span>
+
           </div>
-          {page === "Orders" ? <AdminOrders /> : page === "Reports" ? (
-            <AdminDashboard token={token} navigate={setPage} analytics />
+          {error && <AdminNotice error>{error}</AdminNotice>}
+          {message && <AdminNotice>{message}</AdminNotice>}
+          {page === "Editorial content" ? <EditorialAdmin/> : page === "Orders" ? <AdminOrders /> : page === "Returns & refunds" ? <AdminReturns /> : page === "System settings" ? <AdminStoreOperations /> : page === "Shipping" ? <AdminStoreOperations key="delivery" initial="delivery" standalone /> : page === "Payment methods" ? <AdminStoreOperations key="payment" initial="payment" standalone /> : page === "Checkout settings" ? <AdminStoreOperations key="checkout" initial="checkout" standalone /> : page === "Reports" ? (
+            <><AdminOperationsWorkload/><AdminDashboard token={token} navigate={setPage} analytics /></>
           ) : page === "Staff & permissions" ? (
             <StaffPanel token={token} />
           ) : ![
@@ -435,8 +291,6 @@ export default function Admin() {
               "Edit product",
               "Add product",
             ].includes(page) ? (
-            <>
-            {page==="System settings" && <AdminCheckoutSettings/>}
             <ManagementPanel
               key={page}
               token={token}
@@ -453,14 +307,11 @@ export default function Admin() {
                     "Customer media": "media",
                     "Before & After": "comparisons",
                     Announcements: "announcements",
-                    Shipping: "shipping",
-                    "System settings": "settings",
                     "Audit logs": "audit_logs",
                   } as Record<string, string>
                 )[page]
               }
             />
-            </>
           ) : page === "Overview" ? (
             ["ADMIN", "SUPER_ADMIN", "STORE_MANAGER", "ORDER_MANAGER"].includes(
               staffRole,
@@ -484,6 +335,7 @@ export default function Admin() {
                         "Customer media",
                         "Before & After",
                         "Announcements",
+            "Editorial content",
                       ]
                     : ["Contact enquiries", "Live chat", "Customers"]
                   ).map((label) => (
@@ -495,267 +347,13 @@ export default function Admin() {
               </section>
             )
           ) : page === "Edit product" || page === "Add product" ? (
-            <AdminProductEditor key={editing?._id || 'new-product'} product={editing} onCancel={() => {setEditing(null); setPage('Products');}} onComplete={message => {setEditing(null); setProductQuery(''); setProductPage(1); setProductLoading(true); setPage('Products'); setMessage(message); setError('');}}/>
+            <AdminProductEditor key={editing?._id || 'new-product'} product={editing} onCancel={() => {setEditing(null); setPage('Products');}} onComplete={message => {setEditing(null); setProductQuery(''); setProductStatus(''); setStockFilter(''); setProductPage(1); setProductLoading(true); setPage('Products'); setMessage(message); setError('');}}/>
           ) : (
-            <>
-              <p style={{ marginBottom: 20 }}>
-                Manage product details, photographs and availability in one place.
-              </p>
-              <button
-                onClick={() => {
-                  setEditing(null); setMessage(""); setError("");
-                  setPage("Add product");
-                }}
-                style={{
-                  padding: 12,
-                  background: "#f0e5df",
-                  borderRadius: 8,
-                }}
-              >
-                Add product
-              </button>
-              <div
-                style={{
-                  display: "flex",
-                  gap: 12,
-                  flexWrap: "wrap",
-                  marginTop: 20,
-                }}
-              >
-                <input
-                  aria-label="Search products"
-                  placeholder="Search name or SKU"
-                  value={productQuery}
-                  onChange={(e) => {setProductQuery(e.target.value);setProductPage(1);setProductLoading(true);}}
-                  style={{
-                    padding: 12,
-                    border: "1px solid #ddd",
-                    borderRadius: 8,
-                  }}
-                />
-                <select
-                  aria-label="Sort products"
-                  value={sort}
-                  onChange={(e) => setSort(e.target.value)}
-                >
-                  <option value="name">Name A-Z</option>
-                  <option value="stock">Lowest stock first</option>
-                </select>
-              </div>
-              <>
-                {history && page === "Inventory" && (
-                  <section className="adm-panel">
-                    <div className="adm-panel-heading">
-                      <h3>Recent stock movements</h3>
-                      <button onClick={() => setHistory(null)}>
-                        Close history
-                      </button>
-                    </div>
-                    {history.length ? (
-                      history.map((item, i) => (
-                        <div key={i} className="adm-stat-row">
-                          <span>
-                            {new Date(item.createdAt).toLocaleString("en-GB")} ·{" "}
-                            {item.reason || "Stock operation"} ·{" "}
-                            {item.actorName}
-                          </span>
-                          <strong>
-                            {item.delta > 0 ? "+" : ""}
-                            {item.delta}
-                          </strong>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="adm-definition">
-                        No adjustments have been recorded for this product.
-                      </p>
-                    )}
-                  </section>
-                )}
-              </>
-              <p className="admin-table-hint">
-                Swipe the table to see prices, stock and actions.
-              </p>
-              {productLoading && <AdminSkeleton label="Loading products"/>}
-              {!productLoading && !products.length && <AdminEmptyState title={productQuery?"No products match your search":"No products yet"} description={productQuery?"Try another name or SKU.":"Add your first product to begin. New products start as drafts with zero stock."}/>}
-              <div
-                hidden={productLoading || !products.length}
-                tabIndex={0}
-                role="region"
-                aria-label="Product table"
-                style={{ overflowX: "auto", marginTop: 20 }}
-              >
-                <table
-                  style={{
-                    width: "100%",
-                    textAlign: "left",
-                    borderCollapse: "collapse",
-                  }}
-                >
-                  <thead>
-                    <tr>
-                      {[
-                        "Product",
-                        "SKU",
-                        "Price",
-                        "Stock",
-                        "Status",
-                        "Actions",
-                      ].map((label) => (
-                        <th
-                          key={label}
-                          style={{
-                            padding: 12,
-                            borderBottom: "1px solid #ddd",
-                          }}
-                        >
-                          {label}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {products
-                      .filter((product) =>
-                        (product.name + " " + product.sku)
-                          .toLowerCase()
-                          .includes(productQuery.toLowerCase()),
-                      )
-                      .sort((a, b) =>
-                        sort === "stock"
-                          ? a.stock - b.stock
-                          : a.name.localeCompare(b.name),
-                      )
-                      .map((product) => (
-                        <tr key={product._id}>
-                          <td style={{ padding: 12 }}>
-                            <div
-                              style={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 12,
-                              }}
-                            >
-                              {product.image && (
-                                <img
-                                  src={product.image}
-                                  alt=""
-                                  style={{
-                                    width: 42,
-                                    height: 50,
-                                    objectFit: "cover",
-                                    borderRadius: 8,
-                                  }}
-                                />
-                              )}
-                              <span>{product.name}</span>
-                            </div>
-                          </td>
-                          <td>{product.sku}</td>
-                          <td>£{(product.pricePence / 100).toFixed(2)}</td>
-                          <td>
-                            {page === "Inventory"
-                              ? `${product.stock} on hand / ${product.reserved || 0} reserved / ${product.stock - (product.reserved || 0)} available`
-                              : product.stock}
-                          </td>
-                          <td>
-                            <StatusBadge value={product.status}/>
-                          </td>
-                          <td>
-                            <button
-                              onClick={() => {
-                                              setMessage(""); setError(""); setEditing(product);
-                                setPage("Edit product");
-                              }}
-                            >
-                              Edit
-                            </button>
-                            {page === 'Products' && <button disabled={busy} className="adm-product-table-delete" aria-label={'Delete ' + product.name} onClick={() => void removeProduct(product)}><Trash2 size={14}/>Delete</button>}
-                            {page === "Inventory" && (
-                              <form
-                                onSubmit={async (event) => {
-                                  event.preventDefault();
-                                  const form = new FormData(
-                                    event.currentTarget,
-                                  );
-                                  if(!await askConfirm({title:"Apply this inventory adjustment?",description:"Stock availability will change. Confirm the quantity and reason before continuing.",confirmLabel:"Apply adjustment"}))return;
-                                  setBusy(true);
-                                  try {
-                                    await api(
-                                      "/admin/products/" +
-                                        product._id +
-                                        "/stock",
-                                      "POST",
-                                      {
-                                        delta: Number(form.get("delta")),
-                                        reason: String(
-                                          form.get("reason") ||
-                                            "Manual adjustment",
-                                        ),
-                                      },
-                                    );
-                                    await load();
-                                    setMessage("Stock adjusted.");
-                                  } catch (e) {
-                                    setError((e as Error).message);
-                                  } finally {setBusy(false);}
-                                }}
-                              >
-                                <input
-                                  name="delta"
-                                  type="number"
-                                  aria-label={
-                                    "Stock adjustment for " + product.name
-                                  }
-                                  required
-                                  style={{
-                                    width: 80,
-                                    border: "1px solid #ccc",
-                                    margin: 8,
-                                  }}
-                                />
-                                <input
-                                  name="reason"
-                                  aria-label={
-                                    "Adjustment reason for " + product.name
-                                  }
-                                  required
-                                  placeholder="Reason for adjustment"
-                                  style={{ width: 180, padding: 8 }}
-                                />
-                                <button disabled={busy}>Adjust stock</button>
-                                <button
-                                  type="button"
-                                  onClick={async () => {
-                                    try {
-                                      setHistory(
-                                        await api<NonNullable<typeof history>>(
-                                          "/admin/inventory-history/" +
-                                            product._id,
-                                        ),
-                                      );
-                                    } catch (e) {
-                                      setError((e as Error).message);
-                                    }
-                                  }}
-                                >
-                                  History
-                                </button>
-                              </form>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-                {!products.length && (
-                  <p style={{ padding: 24 }}>
-                    No products yet. Add your first product to begin.
-                  </p>
-                )}
-              </div>
-              <AdminPagination page={productPage} total={productTotal} onPage={value=>{setProductPage(value);setProductLoading(true);}}/>
-            </>
+            <AdminProductCatalog locations={inventoryLocations} lowStockThreshold={lowStockThreshold} inventory={page === 'Inventory'} products={products} total={productTotal} page={productPage} loading={productLoading} busy={busy} query={productQuery} sort={sort} status={productStatus} stock={stockFilter}
+              onQuery={value => {setProductQuery(value);setProductPage(1);setProductLoading(true);}} onSort={value => {setSort(value);setProductPage(1);setProductLoading(true);}}
+              onStatus={value => {setProductStatus(value);setProductPage(1);setProductLoading(true);}} onStock={value => {setStockFilter(value);setProductPage(1);setProductLoading(true);}} onPage={value => {setProductPage(value);setProductLoading(true);}}
+              onAdd={() => {setEditing(null);setMessage('');setError('');setPage('Add product');}} onEdit={product => {setMessage('');setError('');setEditing(product);setPage('Edit product');}} onDelete={product => void removeProduct(product)} onRefresh={() => {setProductLoading(true);setProductRefresh(value => value + 1);}}/>
+
           )}
         </main>
       </>

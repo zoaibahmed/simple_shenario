@@ -38,12 +38,13 @@ export class PublishedContentController {
         .find(
           {
             status: "approved",
+            consentWithdrawnAt: {$exists: false},
             ...(kind === "promotions"
               ? { startsAt: { $lte: now }, endsAt: { $gte: now } }
               : {}),
           },
           {
-            projection: { consentRecord: 0, evidenceRecord: 0, submittedBy: 0 },
+            projection: ["reviews", "media", "comparisons"].includes(kind) ? {name:1,productId:1,personalStory:1,text:1,caption:1,image:1,video:1,before:1,after:1,position:1} : { consentRecord: 0, evidenceRecord: 0, submittedBy: 0 },
           },
         )
         .sort({ position: 1 })
@@ -57,6 +58,8 @@ export class PublishedContentController {
 @Controller("submissions")
 export class CustomerSubmissionController {
   constructor(@InjectConnection() private db: Connection) {}
+  @Get() async own(@Req() request:any){const items=(await Promise.all(['reviews','media','comparisons'].map(async kind=>(await this.db.collection(kind).find({submittedBy:request.user.sub},{projection:{name:1,status:1,createdAt:1,productId:1,text:1,caption:1,image:1,video:1,removalRequested:1}}).limit(50).toArray()).map(item=>({...item,kind}))))).flat().sort((a:any,b:any)=>+new Date(b.createdAt)-+new Date(a.createdAt));return {items};}
+  @Post(':kind/:id/withdraw') async withdraw(@Req() request:any,@Param('kind') kind:string,@Param('id') id:string){if(!['reviews','media','comparisons'].includes(kind)||!Types.ObjectId.isValid(id))throw new BadRequestException();const result=await this.db.collection(kind).updateOne({_id:new Types.ObjectId(id),submittedBy:request.user.sub},{$set:{status:'archived',removalRequested:true,consentWithdrawnAt:new Date()}});if(!result.matchedCount)throw new ForbiddenException();await this.db.collection('audit_logs').insertOne({kind,action:'publication_permission_withdrawn',recordId:id,actor:request.user.sub,createdAt:new Date()});return {status:'archived',removalRequested:true};}
   @Post() async submit(
     @Req() request: any,
     @Body()
@@ -69,6 +72,7 @@ export class CustomerSubmissionController {
       before?: string;
       after?: string;
       consent: boolean;
+      personalStory?: boolean;
     },
   ) {
     if (
@@ -76,7 +80,11 @@ export class CustomerSubmissionController {
       body.consent !== true ||
       typeof body.productId !== "string"
     )
-      throw new BadRequestException("Product and publication consent required");
+      throw new BadRequestException("Choose a contribution type and confirm publication consent");
+    if (typeof body.text !== "string" || body.text.trim().length < 10 || body.productId.length > 120) throw new BadRequestException("Add your genuine experience in at least 10 characters.");
+    if (body.kind === "media" && !body.image && !body.video || body.kind === "comparisons" && (!body.before || !body.after)) throw new BadRequestException("Add the media for this contribution.");
+    if (!body.productId && body.personalStory !== true || body.kind === "comparisons" && !body.productId) throw new BadRequestException("Choose the product for this contribution.");
+    if (body.productId && !["serum","cream"].includes(body.productId) && (!Types.ObjectId.isValid(body.productId) || !await this.db.collection("products").findOne({_id:new Types.ObjectId(body.productId)}))) throw new BadRequestException("Choose a known product.");
     for (const field of ["image", "video", "before", "after"] as const)
       if (
         body[field] &&
@@ -114,6 +122,7 @@ export class CustomerSubmissionController {
     const record = {
       name: profile?.name || "Customer contribution",
       productId: body.productId,
+      personalStory: body.personalStory === true,
       text: body.text || "",
       caption: body.text || "",
       image: body.image || "",
@@ -168,6 +177,7 @@ export class ManagementController {
     @Query("page") page: string,
     @Query("q") search: string,
     @Query("status") status: string,
+    @Query("area") area: string,
   ) {
     this.permit(req, kind);
     if (
@@ -190,11 +200,22 @@ export class ManagementController {
     const n = Math.max(1, Math.min(100000, Math.floor(Number(page) || 1)));
     const baseFilter: any = kind === "users" ? { role: "CUSTOMER" } : {};
     const filter: any = { ...baseFilter };
-    if ((search !== undefined && typeof search !== 'string') || (status !== undefined && typeof status !== 'string')) throw new BadRequestException('Use one search and status value.');
+    if ((search !== undefined && typeof search !== 'string') || (status !== undefined && typeof status !== 'string') || (area !== undefined && typeof area !== 'string')) throw new BadRequestException('Use one search and status value.');
     if(status)filter.status=String(status).slice(0,50);
+    if(kind === 'audit_logs' && area) filter.kind=area.slice(0,50);
     if(search?.trim()){
       const pattern=search.trim().slice(0,150).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-      filter.$or=['name','email','reference','subject','contact','text','action','code','caption','sku'].map(key=>({[key]:{$regex:pattern,$options:'i'}}));
+      filter.$or=['name','email','reference','subject','contact','text','action','code','caption','sku',...(kind === 'audit_logs' ? ['actorName','kind','recordId'] : [])].map(key=>({[key]:{$regex:pattern,$options:'i'}}));
+    }
+    if (kind === 'audit_logs') {
+      const pipeline: any[] = [
+        {$lookup: {from: 'users', let: {actorId: {$convert: {input: '$actor', to: 'objectId', onError: null, onNull: null}}}, pipeline: [{$match: {$expr: {$eq: ['$_id', '$$actorId']}}}, {$project: {name: 1}}], as: 'actorRecord'}},
+        {$addFields: {actorName: {$ifNull: [{$arrayElemAt: ['$actorRecord.name', 0]}, 'Actor not recorded']}, kind: {$ifNull: ['$kind', {$cond: [{$regexMatch: {input: {$ifNull: ['$action', '']}, regex: '^staff_'}}, 'staff', 'store']}]}}},
+        {$match: filter},
+        {$facet: {items: [{$sort: {createdAt: -1, _id: -1}}, {$skip: (n - 1) * 25}, {$limit: 25}, {$project: {actorRecord: 0}}], count: [{$count: 'total'}]}},
+      ];
+      const [result] = await this.db.collection('audit_logs').aggregate(pipeline).toArray();
+      return {items: result?.items || [], total: result?.count?.[0]?.total || 0, unfilteredTotal: await this.db.collection('audit_logs').countDocuments(), page: n};
     }
     return {
       items: await this.db
@@ -235,6 +256,9 @@ export class ManagementController {
     id?: string,
   ) {
     this.permit(req, kind);
+    if (kind === 'shipping' && (process.env.NODE_ENV === 'production' || process.env.QA_DATASET !== 'true' || !process.env.MONGODB_URI?.startsWith('mongodb://127.0.0.1:'))) {
+      throw new ForbiddenException('Use Shipping settings to configure delivery.');
+    }
     if(kind === "orders") {
       if(!id) throw new BadRequestException("Use checkout to create an order");
       return this.orders.update(id, body, req.user.sub);
@@ -291,17 +315,23 @@ export class ManagementController {
         Number(body.discountPercent) > 100)
     )
       throw new BadRequestException("Invalid discount");
-    for (const key of ["startsAt", "endsAt"])
-      if (body[key]) {
-        const date = new Date(String(body[key]));
-        if (Number.isNaN(+date)) throw new BadRequestException("Invalid date");
+    for (const key of ['startsAt', 'endsAt']) {
+      if (body[key] === '' || body[key] === null) {body[key] = null; continue;}
+      if (body[key] !== undefined) {
+        const value = String(body[key]), parts = /^(\d{4})-(\d{2})-(\d{2})T/.exec(value), date = new Date(value);
+        const year = Number(parts?.[1]), month = Number(parts?.[2]), day = Number(parts?.[3]);
+        const days = [31, year % 400 === 0 || year % 4 === 0 && year % 100 !== 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+        if (!parts || year < 1 || !Number.isFinite(+date) || date.getUTCFullYear() > 9999 || month < 1 || month > 12 || day < 1 || day > days[month - 1]) throw new BadRequestException((key === 'startsAt' ? 'Start' : 'End') + ' date must be valid and use a four-digit year, for example 2026.');
         body[key] = date;
       }
+    }
     if (id && !Types.ObjectId.isValid(id)) throw new BadRequestException();
     const existing = id
       ? await this.db.collection(kind).findOne({ _id: new Types.ObjectId(id) })
       : null;
     const merged = { ...existing, ...body };
+    if(['reviews','media','comparisons'].includes(kind)&&merged.status==='approved'&&merged.consentWithdrawnAt)throw new BadRequestException('The customer withdrew publication permission. New consent is required.');
+    if (kind === 'promotions' && merged.startsAt && merged.endsAt && +new Date(merged.endsAt) <= +new Date(merged.startsAt)) throw new BadRequestException('Choose an end date after the start date.');
     for (const key of [
       "url",
       "image",
@@ -403,6 +433,8 @@ export class ManagementController {
         !merged.text ||
         !merged.startsAt ||
         !merged.endsAt ||
+        !Number.isFinite(+new Date(merged.startsAt)) ||
+        !Number.isFinite(+new Date(merged.endsAt)) ||
         +new Date(merged.endsAt) <= +new Date(merged.startsAt))
     )
       throw new BadRequestException(
@@ -435,9 +467,8 @@ export class ManagementController {
       changes.resolvedAt = new Date();
     let result;
     if (id) {
-      await this.db
-        .collection(kind)
-        .updateOne({ _id: new Types.ObjectId(id) }, { $set: changes });
+      const updated = await this.db.collection(kind).updateOne({ _id: new Types.ObjectId(id), ...(["media","comparisons","reviews"].includes(kind) && body.status === "approved" ? {consentWithdrawnAt:{$exists:false}} : {}) }, { $set: changes });
+      if (!updated.matchedCount) throw new BadRequestException("This contribution changed or publication permission was withdrawn. Reload it before reviewing.");
       result = { id };
     } else {
       result = await this.db.collection(kind).insertOne({

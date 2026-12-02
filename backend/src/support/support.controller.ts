@@ -18,6 +18,7 @@ import { InjectConnection } from "@nestjs/mongoose";
 import { Connection, Types } from "mongoose";
 import { randomBytes, createHash } from "crypto";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
+import { OwnerConfirmation } from "../auth/owner-confirmation.service";
 const hash = (value: string) =>
   createHash("sha256").update(value).digest("hex");
 function text(value: unknown, max = 2000) {
@@ -27,7 +28,7 @@ function text(value: unknown, max = 2000) {
 }
 @Controller()
 export class SupportController {
-  constructor(@InjectConnection() private db: Connection) {}
+  constructor(@InjectConnection() private db: Connection, private readonly owner: OwnerConfirmation) {}
   @Post("contact") async contact(@Body() body: Record<string, unknown>) {
     const name = text(body.name, 120),
       email = text(body.email, 254),
@@ -151,12 +152,12 @@ export class SupportController {
     );
     return { status: "received" };
   }
-  @ApiBearerAuth() @UseGuards(JwtAuthGuard) @Get("admin/subscribers/export") async export(
+  @ApiBearerAuth() @UseGuards(JwtAuthGuard) @Post("admin/subscribers/export") async export(
     @Req() req: any,
+    @Body() body: { password?:string },
     @Res() res: Response,
   ) {
-    if (!["ADMIN", "SUPER_ADMIN", "STORE_MANAGER"].includes(req.user.role))
-      throw new ForbiddenException();
+    await this.owner.confirm(req.user, body?.password);
     const rows = await this.db
       .collection("subscribers")
       .find({})
@@ -164,7 +165,7 @@ export class SupportController {
       .toArray();
     const cell = (value: unknown) => {
       let text = String(value ?? "");
-      if (/^[=+@-]/.test(text)) text = "'" + text;
+      if (/^\s*[=+@-]/.test(text)) text = "'" + text;
       return '"' + text.replace(/"/g, '""') + '"';
     };
     const csv = [
@@ -177,12 +178,14 @@ export class SupportController {
     ]
       .map((row) => row.map(cell).join(","))
       .join("\r\n");
+    await this.db.collection('audit_logs').insertOne({ actor: req.user.sub, kind: 'subscribers', action: 'subscriber_export', count: rows.length, createdAt: new Date() });
+    res.setHeader('Cache-Control', 'no-store');
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader(
       "Content-Disposition",
       'attachment; filename="shenerio-subscribers.csv"',
     );
-    res.send(csv);
+    res.status(200).send(csv);
   }
   @ApiBearerAuth() @UseGuards(JwtAuthGuard) @Post("admin/chat/presence") async presence(
     @Req() req: any,

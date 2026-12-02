@@ -18,6 +18,7 @@ export const ProductSchema = new Schema(
     legacyId: { type: String },
     deletedAt: { type: Date },
     description: { type: String, default: "", maxlength: 10000 },
+    weightGrams: { type: Number, min: 1, max: 1000000, validate: (value: number|null) => value === null || Number.isInteger(value) },
     image: { type: String, default: "", maxlength: 2000 },
     pricePence: {
       type: Number,
@@ -27,6 +28,7 @@ export const ProductSchema = new Schema(
     },
     stock: { type: Number, default: 0, min: 0, validate: Number.isInteger },
     reserved: { type: Number, default: 0, min: 0, validate: Number.isInteger },
+    stockByLocation: { type: Map, of: Number, default: undefined },
     status: {
       type: String,
       enum: ["draft", "published", "archived"],

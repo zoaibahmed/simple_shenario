@@ -9,11 +9,12 @@ import { AuthController } from "./auth.controller";
 import { RecoveryController } from "./recovery.controller";
 import { PasswordRecoveryService } from "./password-recovery.service";
 import { StaffController } from "./staff.controller";
+import { OwnerConfirmation } from "./owner-confirmation.service";
 @Global()
 @Module({
   imports: [UsersModule],
-  providers: [AuthService, SessionsService, JwtAuthGuard, OtpService, VerificationMailService, PasswordRecoveryService],
+  providers: [AuthService, SessionsService, JwtAuthGuard, OtpService, VerificationMailService, PasswordRecoveryService, OwnerConfirmation],
   controllers: [AuthController, RecoveryController, StaffController],
-  exports: [AuthService, SessionsService, JwtAuthGuard, UsersModule, OtpService],
+  exports: [AuthService, SessionsService, JwtAuthGuard, UsersModule, OtpService, OwnerConfirmation],
 })
 export class AuthModule {}

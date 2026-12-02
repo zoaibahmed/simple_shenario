@@ -1,0 +1,219 @@
+{
+  "our-story": {
+    "key": "our-story",
+    "title": "Our Story",
+    "subtitle": "A Story Rooted in Care. A Vision Inspired by Possibility.",
+    "intro": "Beyond Beauty. Beyond Expectations.",
+    "sections": [
+      {
+        "heading": "The Art Of A Greater Purpose",
+        "subheading": "A Story Rooted in Care. A Vision Inspired by Possibility.",
+        "paragraphs": [
+          "Some stories begin with an idea. Others begin with an experience that changes the way we see the world.",
+          "The story of SHENERIO began with someone very close to us: our founder's mother.",
+          "When she experienced an adverse reaction to a skincare product from a well-known luxury beauty house, an experience intended to be an act of self-care became one of discomfort and concern.",
+          "For our founder, witnessing this experience raised a question that would ultimately become the foundation of SHENERIO.",
+          "Could skincare be approached with greater consideration for the people who use it?",
+          "It was a question born from personal experience, but one that inspired a much greater ambition.",
+          "We began to look beyond the aesthetics of beauty, recognising that skincare is deeply personal and that every individual has a different relationship with their skin.",
+          "We wanted to create something that reflected this understanding. A brand where thoughtful development, considered formulations and a genuine appreciation of individual experiences would form the foundation of everything we do.",
+          "And so, SHENERIO began."
+        ]
+      },
+      {
+        "heading": "The Journey Of Discovery",
+        "subheading": "Five Years of Dedication. One Enduring Vision.",
+        "paragraphs": [
+          "Meaningful creations are rarely born overnight. They are shaped by patience, curiosity, experience and an unwavering commitment to a vision.",
+          "For five years, we have dedicated ourselves to bringing SHENERIO to life. Our journey has taken us across countries, exploring formulation possibilities, researching different approaches and seeking the expertise that aligned with our philosophy.",
+          "Our exploration eventually led us to South Korea, where the country's skincare innovation and formulation expertise became an important part of our development journey.",
+          "Yet we believed that creating thoughtful skincare required more than research and formulation expertise alone.",
+          "It required listening.",
+          "Over the course of our journey, our products have been shared with individuals across almost 30 different countries, reaching people from diverse cultures, backgrounds and skin experiences.",
+          "Their perspectives and feedback have provided valuable opportunities to learn, reflect and refine our approach.",
+          "Every experience has reinforced our belief that skincare should never be approached through a singular perspective.",
+          "These five years have represented far more than product development. They have been a journey of discovery, dedication and the gradual realisation of a vision."
+        ]
+      },
+      {
+        "heading": "A World Of Perspectives",
+        "subheading": "Inspired by People. Guided by Listening.",
+        "paragraphs": [
+          "At SHENERIO, we believe that listening is an essential part of thoughtful skincare.",
+          "The experiences shared with us by individuals across almost 30 countries have helped shape our understanding of the people behind the products we create.",
+          "And our commitment to listening does not end with the launch of our first creations.",
+          "We intend to remain closely connected to our consumers, particularly the mothers and women who share their experiences with us from different corners of the world.",
+          "Their perspectives, expectations and feedback will continue to inspire our learning and inform the ongoing development of future formulations.",
+          "We do not consider a product launch to be the end of its development journey.",
+          "For us, it is the beginning of a continuing relationship with the people who choose SHENERIO. We will continue to explore, listen, learn and refine, remaining open to new perspectives and possibilities as we grow.",
+          "Because thoughtful skincare begins with understanding. And understanding begins with listening."
+        ]
+      },
+      {
+        "heading": "The SHENERIO Identity",
+        "subheading": "British Elegance. South Korean Formulation Expertise.",
+        "paragraphs": [
+          "Two influences, brought together by a singular vision.",
+          "London represents the foundation of our identity, inspiring our appreciation for timeless elegance, understated sophistication and considered design.",
+          "South Korea represents the formulation expertise and skincare innovation that have helped shape our development journey.",
+          "Together, these influences form the distinctive character of SHENERIO: a London-founded luxury skincare house with a South Korean formulation connection.",
+          "We believe that true luxury is found in the details.",
+          "In the thought behind a formulation. In the care taken throughout development. In the simplicity of considered design and the experience created for those who choose our products.",
+          "Our first creations, a serum and a face cream, represent the beginning of this philosophy.",
+          "They are the first expressions of a vision that continues to evolve."
+        ]
+      },
+      {
+        "heading": "Our House Philosophy",
+        "subheading": "Considered in Every Detail. Guided by Purpose.",
+        "paragraphs": [
+          "We believe that beauty should never be defined by appearance alone.",
+          "True luxury is found in the intention behind what we create, the dedication invested in its development and the responsibility with which we approach the people who use it.",
+          "Our philosophy rests upon three enduring principles.",
+          "CONSIDERATION",
+          "Recognising that skincare is personal and that every individual's experience deserves attention.",
+          "INNOVATION Remaining curious, exploring new possibilities and continually refining our approach to formulation development.",
+          "RESPONSIBILITY",
+          "Building with integrity, listening to our consumers and approaching every ambition with care and purpose.",
+          "These principles are not simply expressions of our identity. They are the values we aspire to carry into every chapter of SHENERIO."
+        ]
+      }
+    ],
+    "images": [
+      {
+        "slot": "hero",
+        "src": "/assets/home-london-1400.webp",
+        "alt": "The curved façades of Regent Street in London.",
+        "caption": "London, where SHENERIO began."
+      },
+      {
+        "slot": "detail",
+        "src": "/assets/korean-heritage-1600.webp",
+        "alt": "Traditional Korean architecture; cultural context.",
+        "caption": "South Korea, where our formulations took shape."
+      }
+    ]
+  },
+  "our-future": {
+    "key": "our-future",
+    "title": "Our Future",
+    "subtitle": "A Vision Beyond Beauty",
+    "intro": "Our Commitment to a Greater Future.",
+    "sections": [
+      {
+        "heading": "A Vision Beyond Beauty",
+        "subheading": "Our Commitment to a Greater Future.",
+        "paragraphs": [
+          "The experience that inspired SHENERIO was deeply personal. The ambitions that guide our future, however, extend much further.",
+          "We aspire to build an organisation that contributes beyond the world of skincare, embracing education, support, scientific collaboration and a greater understanding of skin health.",
+          "Our long-term vision is guided by two important milestones."
+        ]
+      },
+      {
+        "heading": "2030 / The SHENERIO Care Initiative",
+        "subheading": "A commitment to mothers. A vision for greater support.",
+        "paragraphs": [
+          "By 2030, our ambition is to establish the SHENERIO Care Initiative, a dedicated programme focused on supporting mothers experiencing skincare-related concerns.",
+          "Inspired by the experience that gave birth to SHENERIO, we envision creating a platform where mothers can access reliable skincare information, appropriate professional guidance and meaningful support.",
+          "A central part of this vision is a dedicated skincare support helpline, developed in collaboration with appropriately qualified professionals.",
+          "We hope to create an initiative where mothers feel heard, understood and supported, with guidance towards appropriate professional care when needed.",
+          "For us, this ambition carries a particular significance. It represents the transformation of a personal experience into an opportunity to make a positive difference in the lives of others."
+        ]
+      },
+      {
+        "heading": "2035 / The SHENERIO Skin Cancer Research Centre",
+        "subheading": "A commitment to discovery. A vision for the future of skin health.",
+        "paragraphs": [
+          "Looking further ahead, our ambition by 2035 is to establish a dedicated Skin Cancer Research Centre.",
+          "We envision a centre committed to contributing to scientific research, education and greater public awareness of skin cancer.",
+          "Through collaboration with qualified researchers, dermatologists, medical institutions and scientific professionals, we aspire to support meaningful research and contribute to a deeper understanding of skin health.",
+          "We recognise that this is a significant undertaking, requiring specialist expertise, investment, collaboration and sustained dedication.",
+          "Nevertheless, it represents one of the most meaningful ambitions within the future of SHENERIO.",
+          "We believe that the responsibility of a skincare house can extend beyond the products it creates today, towards the wellbeing of individuals and generations to come."
+        ]
+      },
+      {
+        "heading": "The Next Chapter",
+        "subheading": "A Legacy in the Making.",
+        "paragraphs": [
+          "SHENERIO is at the beginning of its journey, yet the vision behind it has been years in the making.",
+          "Five years of dedication have brought us to this moment. Experiences from almost 30 countries have broadened our perspective. And the voices of our consumers will continue to inspire the direction in which we grow.",
+          "There are new formulations to explore, ideas to develop, relationships to build and ambitions to pursue.",
+          "We remain committed to listening, learning and refining, never losing sight of the personal experience that inspired our beginning.",
+          "We believe that the true measure of a brand lies not only in what it creates, but also in what it contributes. Our aspirations are ambitious, but our approach remains grounded in patience, integrity and purpose.",
+          "Born from a mother's experience. Shaped by five years of dedication. Inspired by voices from around the world. Guided by a vision beyond beauty.",
+          "This is SHENERIO.",
+          "BEYOND BEAUTY. BEYOND EXPECTATIONS.",
+          "LONDON · SOUTH KOREA"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "slot": "hero",
+        "src": "/assets/house-serum-study-640.webp",
+        "alt": "Clear serum drops and a glass dropper reflected on a warm stone-coloured surface.",
+        "caption": ""
+      }
+    ]
+  },
+  "founders-letter": {
+    "key": "founders-letter",
+    "title": "A Letter From Our Founder",
+    "subtitle": "A Personal Reflection. A Vision for Something Greater.",
+    "intro": "Dear SHENERIO Community,",
+    "sections": [
+      {
+        "heading": "A Letter From Our Founder",
+        "subheading": "A Personal Reflection. A Vision for Something Greater.",
+        "paragraphs": [
+          "Every brand has a story. For me, the story of SHENERIO begins with someone who has always been very close to my heart: my mother.",
+          "Seeing her experience an adverse reaction to a luxury skincare product was something that stayed with me. An experience that should have been about self-care instead became one of discomfort and concern.",
+          "It made me look at skincare differently.",
+          "I began questioning how products were developed, how individual skin experiences were considered and whether greater thought could be given to the people using them.",
+          "What initially began as a personal reflection gradually became a vision I felt compelled to pursue.",
+          "I wanted to create something meaningful. Something that would approach skincare with greater consideration, dedication and an appreciation of the individuality of every person's skin.",
+          "And so began a journey that would take five years of my life.",
+          "During those years, I explored different countries, researched formulation possibilities and sought the expertise that would eventually lead me to South Korea.",
+          "But I knew that developing products could not simply be about what I believed was right. I wanted to understand the experiences of the people who would eventually use them. I shared our products with individuals across almost 30 different countries, from different cultures, backgrounds and skin experiences. Their feedback, perspectives and observations became an important part of my journey.",
+          "It taught me something I consider fundamental to SHENERIO: we must never stop listening.",
+          "I want this philosophy to remain at the heart of everything we do. As the brand grows, I want us to continue listening to our consumers, particularly mothers and women from different corners of the world, allowing their experiences to inspire our learning and the development of future formulations.",
+          "For me, a product launch should never represent the end of a journey. It should mark the beginning of a continuing commitment to learn, refine and do better."
+        ]
+      },
+      {
+        "heading": "A Vision That Extends Beyond Me",
+        "subheading": "",
+        "paragraphs": [
+          "Although SHENERIO began with a personal experience, my ambitions for the brand have always extended beyond skincare.",
+          "By 2030, I hope to establish the SHENERIO Care Initiative, with a particular focus on supporting mothers experiencing skincare-related concerns. My vision includes a dedicated support helpline, providing access to reliable information and appropriate professional guidance.",
+          "Looking further ahead, I aspire to establish the SHENERIO Skin Cancer Research Centre by 2035, contributing to scientific research, education and greater awareness of skin cancer.",
+          "I understand that these are ambitious goals. They will require time, expertise, meaningful partnerships and sustained commitment. But they represent the kind of organisation I hope SHENERIO can become.",
+          "I want to build something that has meaning beyond commercial success. Something that can contribute positively to people's lives and, in time, leave a lasting contribution."
+        ]
+      },
+      {
+        "heading": "To Everyone Who Becomes Part Of Our Journey",
+        "subheading": "",
+        "paragraphs": [
+          "SHENERIO is still at the beginning, and I know there is much more to achieve.",
+          "To everyone who has shared their experiences, offered feedback, encouraged us or simply taken the time to discover our brand, I am genuinely grateful. Every perspective matters. Every conversation offers an opportunity to learn. And every person who places their trust in SHENERIO becomes part of a journey that means a great deal to me.",
+          "I started this journey because of an experience involving someone I love. I hope the future of SHENERIO will allow us to turn that personal beginning into something meaningful for many others.",
+          "Thank you for being here, and for being part of what we are building.",
+          "With sincere gratitude,",
+          "The Founder",
+          "SHENERIO",
+          "Beyond Beauty. Beyond Expectations."
+        ]
+      }
+    ],
+    "images": [
+      {
+        "slot": "detail",
+        "src": "/assets/sensory-poster-desktop.webp",
+        "alt": "A glass pipette dispensing clear serum into an open palm.",
+        "caption": ""
+      }
+    ]
+  }
+}

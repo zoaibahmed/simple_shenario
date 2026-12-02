@@ -25,7 +25,7 @@ export default function Journal() {
           <article className="grid gap-0 border border-[hsl(var(--border))] md:grid-cols-2">
             <img
               src="/assets/ing-niacinamide.jpg"
-              alt="Niacinamide powder on white ceramic"
+              alt="Illustrative white cosmetic powder in a ceramic dish"
               width="1024"
               height="1024"
               className="aspect-[4/3] w-full object-cover md:aspect-auto md:h-full"

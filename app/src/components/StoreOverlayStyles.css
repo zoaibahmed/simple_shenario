@@ -236,98 +236,6 @@
   z-index: 3;
 }
 
-.store-invitation--newsletter {
-  width: min(880px, calc(100vw - 48px));
-  grid-template-columns: 36% 64%;
-  max-height: calc(100dvh - 40px);
-  border-radius: 23px;
-  min-height: 465px;
-}
-
-.store-invitation--newsletter .store-invitation-image {
-  min-height: 100%;
-  background: #d9cbb9;
-}
-
-.store-invitation--newsletter .store-invitation-image img {
-  object-position: 52% 50%;
-  filter: saturate(0.48);
-}
-
-.store-invitation--newsletter .store-invitation-copy {
-  padding: 38px 40px 32px;
-}
-
-.store-invitation--newsletter h2 {
-  font-size: 42px;
-  line-height: 1.06;
-  max-width: 17ch;
-  margin: 18px 0;
-}
-
-.store-invitation--newsletter .store-invitation-copy > p:not(.home-kicker) {
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 23px;
-  max-width: 40ch;
-}
-
-.store-invitation--newsletter .store-invitation-copy .home-kicker {
-  font-size: 9px;
-  letter-spacing: 0.1em;
-}
-
-.store-invitation--newsletter .store-newsletter-input {
-  display: block;
-  border-radius: 11px;
-}
-
-.store-invitation--newsletter .store-newsletter-input input {
-  min-height: 49px;
-  height: 49px;
-  font-size: 15px;
-  width: 100%;
-  padding-inline: 15px;
-}
-
-.store-invitation--newsletter .store-newsletter-input button {
-  min-height: 47px;
-  width: 100%;
-  justify-content: space-between;
-  padding-inline: 17px;
-  font-size: 12px;
-}
-
-.store-invitation--newsletter .store-newsletter-consent {
-  font-size: 12px;
-  line-height: 1.65;
-  margin-top: 17px;
-  gap: 10px;
-}
-
-.store-invitation--newsletter .store-newsletter-consent input {
-  flex: 0 0 17px;
-  width: 17px;
-  height: 17px;
-  margin-top: 2px;
-}
-
-.store-invitation--newsletter .store-newsletter-form > p {
-  font-size: 10px;
-  line-height: 1.7;
-}
-
-.store-invitation--newsletter .store-modal-close {
-  width: 39px;
-  height: 39px;
-  top: 12px;
-  right: 12px;
-  background: #fbf8f2e6;
-  border: 1px solid #cdbba7;
-  border-radius: 50%;
-}
-
-/* Customer Care LiveChat panel */
 .store-care-launcher {
   position: fixed;
   bottom: 20px;
@@ -519,16 +427,6 @@
   }
 }
 
-@media (max-width: 1023px) and (min-width: 768px) {
-  .store-invitation--newsletter {
-    width: min(850px, calc(100vw - 36px));
-    grid-template-columns: 33% 67%;
-  }
-  .store-invitation--newsletter .store-invitation-copy {
-    padding: 34px;
-  }
-}
-
 @media (max-width: 767px) {
   .store-newsletter-input input,
   .store-newsletter-input button {
@@ -555,48 +453,6 @@
   .store-invitation-copy > p:not(.home-kicker) {
     font-size: 14px;
     margin-bottom: 20px;
-  }
-  .store-invitation--newsletter {
-    display: block;
-    width: calc(100vw - 28px);
-    min-height: 0;
-    max-height: calc(100dvh - 28px);
-    border-radius: 20px;
-  }
-  .store-invitation--newsletter .store-invitation-image {
-    min-height: 0;
-    height: 116px;
-  }
-  .store-invitation--newsletter .store-invitation-image img {
-    object-position: 50% 44%;
-  }
-  .store-invitation--newsletter .store-invitation-copy {
-    padding: 23px 25px 24px;
-  }
-  .store-invitation--newsletter h2 {
-    font-size: 34px;
-    max-width: 18ch;
-    margin-block: 13px 14px;
-  }
-  .store-invitation--newsletter .store-invitation-copy > p:not(.home-kicker) {
-    font-size: 13px;
-    line-height: 1.75;
-    margin-bottom: 19px;
-  }
-  .store-invitation--newsletter .store-newsletter-consent {
-    font-size: 11px;
-    line-height: 1.65;
-    margin-top: 14px;
-  }
-  .store-invitation--newsletter .store-newsletter-form > p {
-    font-size: 10px;
-  }
-  .store-invitation--newsletter .store-newsletter-input button {
-    min-height: 44px;
-  }
-  .store-invitation--newsletter .store-newsletter-input input {
-    height: 46px;
-    min-height: 46px;
   }
   .store-care-launcher {
     width: 56px;
@@ -633,17 +489,118 @@
 
 @media (max-width: 359px) {
   .store-invitation-copy,
-  .store-invitation--newsletter .store-invitation-copy {
-    padding: 21px;
-  }
   .store-invitation-copy h2,
-  .store-invitation--newsletter h2 {
-    font-size: 32px;
-  }
-  .store-invitation--newsletter .store-invitation-image {
-    height: 98px;
-  }
   .store-care-body {
     padding-inline: 16px;
   }
+}
+
+.store-modal-backdrop--newsletter { background: rgb(28 22 23 / 57%); }
+
+.store-invitation.store-invitation--newsletter {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
+  width: min(1032px, calc(100vw - 48px));
+  max-height: calc(100dvh - 40px);
+  overscroll-behavior: contain;
+  border-radius: 6px;
+  background: #fbf8f2;
+  box-shadow: 0 14px 48px rgb(27 19 21 / 14%);
+}
+
+.store-invitation--newsletter .store-invitation-image {
+  background: #e8d7ce;
+  min-height: 100%;
+}
+
+.store-invitation--newsletter .store-invitation-image img { object-position: 51% 54%; }
+
+.store-invitation--newsletter .store-invitation-copy {
+  align-self: center;
+  padding: clamp(34px, 4.7vw, 66px) clamp(32px, 4.1vw, 60px);
+}
+
+.store-invitation--newsletter h2 {
+  font: 400 clamp(40px, 4.1vw, 60px)/.99 'Cormorant Garamond', Georgia, serif;
+  margin-block: 16px 17px;
+  letter-spacing: -.035em;
+  max-width: 12ch;
+}
+
+.store-invitation--newsletter .store-invitation-copy .home-kicker {
+  color: #64564f;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.store-invitation--newsletter .store-invitation-copy > p:not(.home-kicker) {
+  max-width: 36ch;
+  color: #574943;
+  margin-bottom: 25px;
+}
+
+.store-newsletter-form--invitation { gap: 9px; }
+.store-invitation--newsletter .store-newsletter-input {
+  background: #fffdf9;
+  border-color: #b8a99e;
+  border-radius: 4px;
+}
+.store-newsletter-form--invitation .store-newsletter-input input {
+  padding-inline: 13px;
+  font-size: 16px;
+}
+.store-newsletter-form--invitation .store-newsletter-input input::placeholder { color: #72665e; }
+.store-newsletter-form--invitation .store-newsletter-consent {
+  min-height: 44px;
+  align-items: center;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.store-newsletter-form--invitation .store-newsletter-consent input { margin: 0; }
+.store-newsletter-form--invitation > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding-inline: 15px;
+  border-radius: 4px;
+  background: #252021;
+  color: #fff;
+  transition: background-color .2s ease;
+}
+.store-newsletter-form--invitation > button:hover:not(:disabled) { background: #493d3a; }
+.store-newsletter-form--invitation > button:disabled { opacity: .68; }
+.store-newsletter-form--invitation > p { color: #64564f; margin: 1px 0; }
+.store-newsletter-form--invitation > div:empty { display: none; }
+.store-invitation--newsletter .store-modal-close {
+  position: sticky;
+  align-self: start;
+  justify-self: end;
+  grid-area: 1 / 2;
+  margin: 12px;
+  top: 12px;
+  right: auto;
+  border: 0;
+  background: #fbf8f2;
+}
+.store-invitation--newsletter .store-modal-close:focus-visible { outline-offset: 2px; }
+.store-invitation--newsletter .store-invitation-copy { grid-area: 1 / 1; }
+.store-invitation--newsletter .store-invitation-image { grid-area: 1 / 2; }
+
+@media (max-width: 767px) {
+  .store-invitation.store-invitation--newsletter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(440px, calc(100vw - 28px));
+    max-height: calc(100dvh - 28px);
+  }
+  .store-invitation--newsletter .store-modal-close { grid-area: 1 / 1 / span 2; }
+  .store-invitation--newsletter .store-invitation-image { grid-area: 1 / 1; }
+  .store-invitation--newsletter .store-invitation-image { height: clamp(112px, 25dvh, 206px); }
+  .store-invitation--newsletter .store-invitation-image img { object-position: 52% 43%; }
+  .store-invitation--newsletter .store-invitation-copy { grid-area: 2 / 1; padding: 22px clamp(19px, 6vw, 29px) 21px; }
+  .store-invitation--newsletter h2 { font-size: clamp(35px, 9vw, 42px); margin-block: 10px 12px; }
+  .store-invitation--newsletter .store-invitation-copy > p:not(.home-kicker) { margin-bottom: 17px; }
 }

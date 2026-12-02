@@ -17,7 +17,7 @@ const { formulationCopy, formulationIngredients }=await load('formulation')
 
 test('all four client announcement categories exist in private preview',()=>{
   assert.equal(activeAnnouncements(true).length,4)
-  assert.equal(announcements[0].text,'Free UK delivery on orders over £50')
+  assert.equal(announcements[0].text,'Check delivery availability')
   assert.equal(new Set(announcements.map(item=>item.category)).size,4)
   assert.ok(announcements.every(item=>item.to.startsWith('/')))
 })

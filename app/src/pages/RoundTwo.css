@@ -1,0 +1,84 @@
+:root{--house-ivory:#fbf8f2;--house-paper:#f5f0e8;--house-line:#ded6ca;--house-quiet:#6d635a}
+.font-brand{font-family:var(--shenerio-wordmark-font,'Cormorant Garamond'),Georgia,serif}
+.roundtwo-shell{max-width:1400px;margin-inline:auto;padding-inline:40px}
+.country-preference{max-width:280px;margin-top:25px;font-family:Jost,'Segoe UI',sans-serif}
+.country-preference>label{display:block;font-size:12px;margin-bottom:7px;color:#62594f}
+.country-preference>select{width:100%;min-height:44px;border:1px solid var(--house-line);border-radius:7px;padding:9px 32px 9px 12px;background:#fff;color:#302b27;font:14px Jost,sans-serif}
+.country-preference>p{font-size:11px;line-height:1.65;margin-top:8px;color:#6d635a}
+.footer-house-links{display:grid;gap:11px;margin-top:20px;font-size:14px;color:#625b57}
+.menu-house-links{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding-top:22px;font-size:13px;line-height:1.6}
+.menu-house-links>a{padding-block:5px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c6bcb0}
+.nav-menu-dialog .country-preference{margin-top:19px;max-width:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7px 18px}
+.nav-menu-dialog .country-preference>p{grid-column:1/-1;margin:0}
+.nav-menu-dialog .country-preference>label{margin:0}
+.nav-menu-dialog nav{min-width:0}
+.brand-chapter{padding-top:150px;background:var(--house-ivory);color:#302b27}
+.chapter-heading{max-width:1040px;margin:0 auto;text-align:center;padding:45px 30px 55px}
+.chapter-heading h1{font:400 clamp(44px,6.4vw,85px)/1.06 'Cormorant Garamond',Georgia,serif;letter-spacing:-.035em;margin:20px 0}
+.chapter-heading>p:not(.editorial-kicker){font-size:18px;line-height:1.7;max-width:580px;margin:20px auto 0;color:#6b6055}
+.chapter-prose{font-size:17px;line-height:1.95;max-width:67ch}
+.chapter-prose>p+p{margin-top:19px}
+.chapter-aspiration{border-left:2px solid #b39a86;padding:14px 20px;margin-bottom:30px;max-width:720px;font-size:14px;line-height:1.85;color:#64594e}
+.chapter-unavailable{padding:220px 30px 120px;text-align:center}
+.chapter-unavailable>h1{font:40px 'Cormorant Garamond',serif;margin-bottom:20px}
+.house-newsletter{background:#f6efe7;border-top:1px solid #e8ded2}
+.house-newsletter-layout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;padding-top:60px;padding-bottom:65px}
+.house-newsletter-visual{position:relative;padding:0 85px 0 0}
+.house-newsletter-visual figure{max-width:430px}
+.house-newsletter-visual img{width:100%;aspect-ratio:1.03;object-fit:cover;border-radius:9px}
+.house-newsletter-visual figcaption{font-size:11px;margin-top:11px;color:#6d635a}
+.house-newsletter-visual>span{position:absolute;right:0;bottom:55px;background:#fbf8f2;padding:22px 26px;font:30px/1.3 'Cormorant Garamond',serif;box-shadow:0 4px 15px #44281208}
+.house-newsletter-copy>h2{font:400 clamp(38px,4.4vw,62px)/1.1 'Cormorant Garamond',serif;letter-spacing:-.025em;margin-top:18px}
+.house-newsletter-copy>p:not(.editorial-kicker){font-size:16px;line-height:1.8;max-width:44ch;margin-top:20px;color:#665b50}
+.house-newsletter-copy .store-newsletter-form{margin-top:27px}
+.skincare-stories-page{padding-top:150px;background:var(--house-ivory)}
+@media(max-width:1050px){.house-newsletter-layout{gap:50px}.house-newsletter-visual{padding-right:40px}.house-newsletter-visual>span{font-size:24px;padding:19px}}
+@media(max-width:767px){
+ .roundtwo-shell{padding-inline:22px}.brand-chapter,.skincare-stories-page{padding-top:118px}.chapter-heading{padding:32px 22px 36px}.chapter-heading h1{font-size:48px}.chapter-heading>p:not(.editorial-kicker){font-size:16px}.chapter-prose{font-size:16px;line-height:1.95}
+ .house-newsletter-layout{grid-template-columns:1fr;gap:33px;padding-block:40px}.house-newsletter-visual{max-width:520px;width:100%;padding-right:60px}.house-newsletter-visual img{aspect-ratio:1.4}.house-newsletter-visual>span{right:0;bottom:38px;font-size:23px;padding:16px 18px}.house-newsletter-copy>h2{font-size:45px}.house-newsletter-copy>p:not(.editorial-kicker){font-size:15px}
+ .nav-menu-dialog .menu-house-links{font-size:12px;gap:9px 15px;padding-top:17px}.nav-menu-dialog .country-preference{margin-top:17px}.country-preference select{font-size:16px}
+}
+.share-experience{max-width:850px;margin:auto;padding:190px 30px 80px}.share-experience>header{margin-bottom:32px}.share-experience>header>p:last-child{font-size:17px;line-height:1.8;margin-top:20px;max-width:62ch}.share-fields{display:grid;gap:22px;margin:30px 0 50px;min-width:0}.share-fields>label{display:grid;gap:9px;font-size:14px}.share-fields select,.share-fields textarea,.share-fields input:not([type=checkbox]){width:100%;border:1px solid #d6cbbf;border-radius:8px;background:#fff;padding:13px;color:#302b27;min-height:46px}.share-fields small{color:#70665b;font-size:12px}.share-fields>.share-consent{display:flex;align-items:start;gap:13px;line-height:1.8}.share-consent input{margin-top:6px;flex-shrink:0}.share-fields button{justify-self:start}.share-history{border-top:1px solid #ded6ca;padding-top:30px;margin-bottom:40px}.share-history h2{font:400 34px 'Cormorant Garamond',serif;margin-bottom:25px}.share-history article{border-top:1px solid #e0d8cf;padding:22px 0}.share-history article>div:first-child{display:flex;justify-content:space-between;gap:15px;font-size:12px;color:#716357}.share-history article>p{font-size:16px;line-height:1.8;white-space:pre-line;margin:15px 0}.share-history article>button{font-size:13px}.share-withdraw{background:#f1ebe3;padding:18px;border-radius:9px;line-height:1.7}.share-withdraw button{border:1px solid #c8baac;padding:10px 13px;border-radius:5px;margin:12px 12px 0 0;font-size:13px}.adm-editorial-layout>fieldset{min-width:0;border:0;padding:0;margin:0}@media(max-width:767px){.share-experience{padding:140px 22px 50px}}
+
+.brand-chapter .chapter-heading h1:focus{outline:none}
+
+
+
+
+
+/* Editorial layouts for the story invitation and contribution page. */
+.share-experience {
+  max-width: 1280px;
+  background: #fbf8f2;
+  padding: clamp(126px, 13vw, 170px) clamp(24px, 5vw, 72px) 90px;
+}
+.share-opening {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: clamp(24px, 6vw, 86px);
+}
+.share-opening h1 {
+  max-width: 13ch;
+  margin: 14px 0 22px;
+  font: 400 clamp(42px, 5vw, 72px)/1.02 'Cormorant Garamond', Georgia, serif;
+}
+.share-opening p:not(.editorial-kicker) { max-width: 47ch; font-size: 16px; line-height: 1.75; margin-top: 12px; }
+.share-opening img { width: 100%; aspect-ratio: 1.1; object-fit: cover; object-position: 54% center; border-radius: 14px; }
+.share-opening figcaption { margin-top: 9px; color: #6b6158; font-size: 12px; }
+.stories-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; margin-top: 24px; }
+.stories-actions .editorial-link { display: inline-flex; align-items: center; min-height: 44px; }
+.share-history { margin-inline: auto; }
+@media (max-width: 767px) {
+  .share-experience { padding-bottom: 62px; }
+  .share-opening { grid-template-columns: 1fr; }
+  .share-opening img { aspect-ratio: 1.6; }
+}
+
+.ingredient-editorial {
+  background: #f6f0e8;
+  padding-block: clamp(34px, 5.5vw, 78px);
+}
+@media (max-width: 767px) {
+  .house-newsletter-visual:has(img[src='/assets/home-cream-lifestyle-960.webp']) > span { bottom: 14px; }
+}

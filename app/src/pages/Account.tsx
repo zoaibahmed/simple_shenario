@@ -28,6 +28,7 @@ type Order = {
   sandbox: boolean;
   trackingReference?: string;
   trackingUrl?: string;
+  lines?: {productId:string;name:string;qty:number}[];
 };
 export default function Account() {
   const auth = useAuth(),
@@ -39,6 +40,8 @@ export default function Account() {
     [section, setSection] = useState("Overview"),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
+  const [editingAddress,setEditingAddress]=useState<number|null>(null);
+  const addressBeingEdited=editingAddress===null?undefined:user?.addresses?.[editingAddress];
   useEffect(() => {
     if (!user?._id || user?.role !== "CUSTOMER") return;
     let active = true;
@@ -103,6 +106,7 @@ export default function Account() {
               )}
             </div>
             <strong>£{(order.totalPence / 100).toFixed(2)}</strong>
+            {section==="Your orders"&&<CustomerOrderRequest order={order} onSaved={setNotice}/>}
           </article>
         ))
       ) : (
@@ -242,6 +246,7 @@ export default function Account() {
                       Keep the details you return to up to date.
                     </p>
                     <form
+                      id="account-profile-form" key={editingAddress??"new"}
                       onSubmit={async (event) => {
                         event.preventDefault();
                         const form = new FormData(event.currentTarget);
@@ -258,12 +263,15 @@ export default function Account() {
                             "PATCH",
                             {
                               name: String(form.get("name") || ""),
-                              addresses: address.line1
+                              addresses: address.line1 ? editingAddress===null
                                 ? [...(user.addresses || []), address]
+                                : (user.addresses || []).map((saved,index)=>index===editingAddress?address:saved)
                                 : user.addresses || [],
                             },
                           );
                           setUser(result);
+                          setEditingAddress(null);
+                          if(editingAddress===null && event.target instanceof HTMLFormElement)event.target.reset();
                           setNotice("Your details have been saved.");
                         } catch (e) {
                           setError((e as Error).message);
@@ -279,7 +287,7 @@ export default function Account() {
                         />
                       </label>
                       <h3 className="account-form-title">
-                        Add a saved address
+                        {editingAddress===null?"Add a saved address":"Edit saved address"}
                       </h3>
                       <div className="account-form-grid">
                         {[
@@ -291,19 +299,21 @@ export default function Account() {
                         ].map(([name, label]) => (
                           <label key={name}>
                             {label}
-                            <input name={name} maxLength={200} />
+                            <input name={name} maxLength={200} defaultValue={addressBeingEdited?.[name==="addressName"?"name":name as "line1"|"city"|"postcode"|"country"]}/>
                           </label>
                         ))}
                       </div>
                       <button className="account-primary">
                         Save details <ArrowUpRight size={15} />
                       </button>
+                      {editingAddress!==null&&<button type="button" className="account-text-button" onClick={()=>setEditingAddress(null)}>Cancel address edit</button>}
                     </form>
                     <div className="account-addresses">
                       {user.addresses?.map((address, i) => (
                         <article key={i}>
                           <MapPin size={20} strokeWidth={1.2} />
                           <h3>{address.name || "Saved address"}</h3>
+                          {i===0&&<p>Default address</p>}
                           <p>
                             {address.line1}
                             <br />
@@ -311,6 +321,11 @@ export default function Account() {
                             <br />
                             {address.country}
                           </p>
+                          <button className="account-text-button" onClick={()=>{setEditingAddress(i);requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('#account-profile-form [name="line1"]')?.focus());}}>Edit address</button>
+                          {i>0&&<button className="account-text-button" onClick={async()=>{
+                            try{setUser(await api<Profile>("/users/me","PATCH",{addresses:[address,...(user.addresses||[]).filter((_,n)=>n!==i)]}));setEditingAddress(null);setNotice("Default address updated.")}
+                            catch(e){setError((e as Error).message);}
+                          }}>Set as default</button>}
                           <button
                             className="account-text-button"
                             onClick={async () => {
@@ -322,6 +337,7 @@ export default function Account() {
                                     ),
                                   }),
                                 );
+                                setEditingAddress(null);
                                 setNotice("Address removed.");
                               } catch (e) {
                                 setError((e as Error).message);
@@ -342,4 +358,33 @@ export default function Account() {
       </div>
     </div>
   );
+}
+
+function CustomerOrderRequest({order,onSaved}:{order:Order;onSaved:(message:string)=>void}) {
+  const [busy,setBusy]=useState(false);
+  const [sent,setSent]=useState(false);
+  const [error,setError]=useState('');
+  const [product,setProduct]=useState(order.lines?.[0]?.productId||'');
+  const item=order.lines?.find(line=>line.productId===product);
+  const type=['pending','processing'].includes(order.status)?'cancel':['dispatched','delivered','fulfilled'].includes(order.status)?'return':null;
+  if(!type || type==='return'&&!item)return null;
+  return <details className="account-order-request"><summary>{type==='cancel'?'Request cancellation':'Request a return'}</summary>
+    {sent?<p role="status">Your request has been sent.</p>:<form onSubmit={async event=>{
+      event.preventDefault();
+      if(busy)return;
+      const data=new FormData(event.currentTarget);
+      setBusy(true);setError('');
+      try {
+        await api('/orders/'+order._id+'/returns','POST',{type,productId:type==='return'?product:'',quantity:type==='return'?Number(data.get('quantity')):0,reason:String(data.get('reason')||'')});
+        setSent(true);onSaved('Your request is ready for Customer Care to review.');
+      } catch(error){setError((error as Error).message);}
+      finally{setBusy(false);}
+    }}>
+      {error&&<p role="alert">{error}</p>}
+      {type==='return'&&<><label>Item<select value={product} onChange={event=>setProduct(event.target.value)}>{order.lines?.map(line=><option key={line.productId} value={line.productId}>{line.name}</option>)}</select></label>
+        <label>Quantity<input name="quantity" type="number" min={1} max={item?.qty} defaultValue={1} required/></label></>}
+      <label>Reason (optional)<textarea name="reason" maxLength={500} rows={2}/></label>
+      <button type="submit" disabled={busy} className="account-text-button">{busy?'Sending…':'Send request'}</button>
+    </form>}
+  </details>;
 }

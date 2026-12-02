@@ -1,0 +1,195 @@
+.house-chapter { padding-top: var(--storefront-offset, 116px); }
+.house-chapter-opening { padding-block: clamp(36px, 5.5vw, 82px) clamp(32px, 5vw, 72px); }
+.house-chapter-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 32px;
+  row-gap: 12px;
+  padding-bottom: clamp(24px, 3vw, 42px);
+}
+.house-chapter-title h1 {
+  font: 400 clamp(49px, 6.2vw, 88px)/.98 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.035em;
+}
+.house-chapter-title h1:focus { outline: none; }
+.house-chapter-title > p {
+  max-width: 35ch;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: #64574a;
+}
+.house-chapter-image { min-width: 0; margin: 0; }
+.house-chapter-image img { display: block; width: 100%; height: auto; object-fit: cover; }
+.house-chapter-image figcaption { margin-top: 9px; color: #64574a; font-size: 12px; line-height: 1.5; }
+
+.house-chapter-places { display: grid; gap: 16px; }
+.house-chapter-places[data-paired=true] { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.house-chapter-places img { height: clamp(250px, 33vw, 440px); border-radius: 5px; }
+
+.founder-feature {
+  display: grid;
+  align-items: center;
+  max-width: 1260px;
+  padding-block: clamp(32px, 4.3vw, 62px) clamp(32px, 5vw, 72px);
+}
+.founder-feature[data-has-image=true] {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-areas: "photograph introduction";
+  gap: clamp(36px, 6.2vw, 90px);
+}
+.founder-feature-copy { max-width: 460px; }
+.founder-feature[data-has-image=true] .founder-feature-copy { grid-area: introduction; }
+.founder-feature > figure { grid-area: photograph; }
+.founder-feature > figure img {
+  aspect-ratio: 1.35;
+  border-radius: 14px;
+  object-position: 48% 55%;
+}
+.founder-feature .house-chapter-title { padding-bottom: 0; }
+.founder-feature .house-chapter-title h1 {
+  font-size: clamp(46px, 5vw, 76px);
+  line-height: 1.02;
+}
+.founder-opening-copy {
+  max-width: 31ch;
+  margin-top: clamp(15px, 2.1vw, 29px);
+  color: #64574a;
+  font: 500 clamp(23px, 2.45vw, 34px)/1.24 'Cormorant Garamond', Georgia, serif;
+  text-wrap: pretty;
+}
+.founder-paragraph { margin-top: clamp(27px, 4vw, 46px); }
+.founder-paragraph h3 {
+  font: 500 clamp(24px, 2.8vw, 34px)/1.15 'Cormorant Garamond', Georgia, serif;
+  margin-bottom: 12px;
+}
+.house-chapter-section .chapter-prose .founder-paragraph + p { margin-top: 19px; }
+
+.future-intro {
+  max-width: 920px;
+  padding-block: clamp(33px, 4.1vw, 59px) clamp(35px, 4.7vw, 68px);
+  text-align: center;
+}
+.future-intro h1 {
+  font: 400 clamp(46px, 5vw, 76px)/1.02 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.035em;
+}
+.future-intro h1:focus { outline: none; }
+.future-deck {
+  margin-top: 10px;
+  font: 500 clamp(22px, 2.35vw, 32px)/1.2 'Cormorant Garamond', Georgia, serif;
+  color: #64574a;
+}
+.future-opening {
+  margin: clamp(21px, 3.2vw, 38px) auto 0;
+}
+.future-opening[data-has-image=true] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 65px);
+  text-align: left;
+}
+.future-opening .house-chapter-image img {
+  aspect-ratio: 1.32;
+  border-radius: 14px;
+  object-position: center 35%;
+}
+.future-opening-copy { margin-inline: auto; max-width: 60ch; }
+.future-opening-copy .chapter-prose { font-size: 16px; line-height: 1.65; margin-inline: auto; }
+.future-opening-copy .chapter-prose > p + p { margin-top: 8px; }
+
+.future-milestones > .roundtwo-shell { max-width: 1160px; }
+.future-milestones-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.future-milestones-heading h2 { font: 500 clamp(27px, 3vw, 39px)/1.12 'Cormorant Garamond', Georgia, serif; }
+.future-milestones-heading .chapter-aspiration {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-width: 54ch;
+  color: #64574a;
+}
+.future-milestone-grid .house-milestone {
+  display: grid;
+  grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+  gap: clamp(20px, 6vw, 86px);
+  align-items: start;
+  border-top: 1px solid var(--house-line);
+  padding-block: clamp(22px, 3.4vw, 48px);
+}
+.future-milestone-grid .house-milestone-year {
+  font: 500 clamp(26px, 2.5vw, 36px)/1 'Cormorant Garamond', Georgia, serif;
+  color: #765746;
+}
+.future-milestone-grid h3 {
+  display: grid;
+  gap: 9px;
+  font: 500 clamp(28px, 3.1vw, 45px)/1.05 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.017em;
+  text-wrap: balance;
+}
+.future-milestone-grid .chapter-prose { font-size: 16px; line-height: 1.75; }
+.future-closing { margin-top: clamp(12px, 2vw, 25px); }
+
+.house-chapter-content {
+  width: min(100% - clamp(44px, 8vw, 112px), 850px);
+  margin-inline: auto;
+}
+.house-chapter-section { border-top: 1px solid #dcd0c3; padding-block: clamp(24px, 4vw, 48px); }
+.house-chapter-section-text { max-width: 67ch; margin-inline: auto; }
+.house-chapter-section h2 {
+  color: #302b27;
+  font: 400 clamp(29px, 3.45vw, 46px)/1.1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+.house-chapter-section .chapter-prose { margin-top: 17px; font-size: 16px; line-height: 1.8; }
+.house-chapter-deck { margin-top: 8px; color: #64574a; font-size: 15px; line-height: 1.6; }
+.house-principle { margin-top: 18px; }
+.house-principle h3 { font: 600 24px/1.2 'Cormorant Garamond', Georgia, serif; text-transform: capitalize; }
+.house-principle p { margin-top: 4px; }
+.house-chapter-nav {
+  padding-block: 22px 38px;
+  border-top: 1px solid #dcd0c3;
+  color: #302b27;
+  text-align: center;
+}
+.house-chapter-nav > p { font: 500 26px/1.15 'Cormorant Garamond', Georgia, serif; }
+.house-chapter-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(10px, 3vw, 36px); margin-top: 8px; }
+.house-chapter-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: 15px;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.house-chapter-nav a:hover, .house-chapter-nav a[aria-current=page] { text-decoration-line: underline; }
+.house-chapter-nav a[aria-current=page] { color: #74513e; }
+.house-chapter-nav a:focus-visible { outline: 2px solid #74513e; outline-offset: 1px; }
+
+@media (max-width: 767px) {
+  .house-chapter-title { display: block; }
+  .house-chapter-title > p { margin-top: 11px; }
+  .house-chapter-places[data-paired=true] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .house-chapter-places[data-paired=true] img { height: clamp(145px, 37vw, 260px); }
+  .founder-feature[data-has-image=true] {
+    grid-template-columns: 1fr;
+    grid-template-areas: "introduction" "photograph";
+    gap: 24px;
+  }
+  .founder-feature > figure img { aspect-ratio: 1.34; object-position: center 84%; }
+  .future-opening[data-has-image=true], .future-milestone-grid .house-milestone { grid-template-columns: 1fr; }
+  .future-opening .house-chapter-image img { aspect-ratio: 2.1; }
+  .house-chapter-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: auto; max-width: 330px; }
+}

@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url),
   bcrypt = require("../../backend/node_modules/bcrypt"),
   base = "http://localhost:4001/api/v1",
   out = fileURLToPath(
-    new URL("../../docs/implementation/customer-auth-qa/", import.meta.url),
+    new URL("../../tmp/customer-auth-qa/", import.meta.url),
   );
 assert.equal(
   (await fetch(base + "/health").then((r) => r.json())).isolatedTest,
@@ -384,16 +384,11 @@ try {
   const stockRow = page
     .getByRole("row")
     .filter({ has: page.getByText("QA managed product", { exact: true }) });
-  await stockRow
-    .getByLabel("Stock adjustment for QA managed product")
-    .fill("3");
-  await stockRow
-    .getByLabel("Adjustment reason for QA managed product")
-    .fill("Isolated verification");
-  await stockRow
-    .getByRole("button", { name: "Adjust stock", exact: true })
-    .click();
-  await page.getByRole("button",{name:"Apply adjustment",exact:true}).click();
+  await stockRow.getByRole("button", { name: "Adjust stock", exact: true }).click();
+  const stockDialog = page.getByRole("dialog");
+  await stockDialog.getByLabel("Quantity", { exact: true }).fill("3");
+  await stockDialog.getByLabel("Reason for adjustment", { exact: true }).fill("Isolated verification");
+  await stockDialog.getByRole("button", { name: "Apply adjustment", exact: true }).click();
   await page.getByText("Stock adjusted.", { exact: true }).waitFor();
   const managed = await m.connection
     .collection("products")

@@ -9,3 +9,62 @@
 
 .checkout-help{font-size:11px;color:#6d6050;text-decoration:underline;text-underline-offset:4px;min-height:36px;text-align:left;margin-top:10px}.checkout-fields>div:has(input[name=name]){grid-column:1/-1}
 @media(max-width:767px){.checkout-form-column form>.checkout-panel:first-child .checkout-fields{grid-template-columns:1fr}.checkout-fields>div:has(select[name=country]){grid-column:1/-1}}
+.checkout-experience {
+  --checkout-ink: #362730;
+  --checkout-muted: #63535a;
+  --checkout-edge: #e3d5d5;
+  --checkout-accent: #6a4251;
+  background: #fbf7f4;
+  color: var(--checkout-ink);
+}
+.checkout-heading { padding-bottom: 21px; margin-bottom: 23px; border-bottom: 1px solid var(--checkout-edge); }
+.checkout-heading h1 { color: var(--checkout-ink); font-weight: 500; }
+.checkout-heading p:not(.checkout-kicker), .checkout-back,.checkout-heading > span { color: var(--checkout-muted); }
+.checkout-experience .checkout-development { border-color: #e5d5da; background: #f3e8e9; padding: 11px 14px; border-radius: 7px; }
+.checkout-development strong { display: inline; color: #563746; font-weight: 600; }
+.checkout-development p { font-size: 13px; color: #55434c; }
+.checkout-panel { border-radius: 9px; border-color: var(--checkout-edge); margin-bottom: 13px; }
+.checkout-panel .checkout-step { margin-bottom: 11px; }
+.checkout-panel .checkout-step > span,.checkout-summary-step {
+  background: #f3e7ea;
+  border: 1px solid #e4d1d7;
+  border-radius: 50%;
+  color: #603a4e;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+}
+.checkout-panel .checkout-step h2,.checkout-order-summary h2 { color: var(--checkout-ink); font-weight: 500; }
+.checkout-experience .checkout-fields label { color: #4c3b44; font-weight: 500; font-size: 14px; }
+.checkout-experience :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { border-color: #d5c4cb; border-radius: 6px; }
+.checkout-experience :is(input,select,textarea,button,a):focus-visible { outline: 2px solid #825062; outline-offset: 2px; }
+.checkout-experience :is(input[type=checkbox],.checkout-choice input[type=radio]) { accent-color: var(--checkout-accent); }
+.checkout-choice { background: #fffdfb; border-color: #e3d5d7; border-radius: 7px; }
+.checkout-choice:has(input:checked) { background: #f7edef; border-color: #aa7f90; }
+.checkout-choice:has(input:disabled) { background: #f5f0ed; cursor: not-allowed; }
+.checkout-choice strong { color: #513749; font-size: 14px; }
+.checkout-choice small,.checkout-payment-detail p,.checkout-payment-detail .checkout-sandbox-toggle { color: var(--checkout-muted); font-size: 13px; }
+.checkout-payment-detail { border-color: #e4d6da; background: #f7f0f1; border-radius: 7px; }
+.checkout-payment-detail strong { color: #503143; }
+.checkout-order-summary { background: #f4e9e8; border-color: #e4d2d4; border-radius: 10px; }
+.checkout-summary-title > div { display: flex; align-items: center; gap: 10px; }
+.checkout-summary-title,.checkout-summary-products > article,.checkout-coupon,.checkout-total,.checkout-summary-link { border-color: #dec9cd !important; }
+.checkout-summary-products h3,.checkout-summary-products article > strong { color: #4d3541; font-size: 14px; font-weight: 500; }
+.checkout-summary-products p { color: #5e4b56; font-size: 12px; }
+.checkout-totals > div,.checkout-totals dd,.checkout-totals .checkout-total { color: #543945; }
+.checkout-totals > div:not(.checkout-total) { font-size: 13px; }
+.checkout-quantity { background: #fffaf9; border-color: #d8c2c9; }
+.checkout-quantity button { width: 34px; min-height: 34px; }
+.checkout-order-summary .checkout-place-order .account-primary { background: #4e303e; color: #fff; border-radius: 7px; }
+.checkout-order-summary .checkout-place-order .account-primary:disabled { opacity: .57; }
+.checkout-place-order > label { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; margin: 8px 0; }
+@media(max-width:767px) {
+  .checkout-order-summary { order: 0; padding: 18px; }
+  .checkout-layout { gap: 9px; }
+  .checkout-heading { margin-bottom: 15px; }
+  .checkout-experience .checkout-fields label { font-size: 13px; }
+  .checkout-choice small { font-size: 12px; }
+  .checkout-order-summary .checkout-place-order .account-primary { min-height: 48px; }
+}

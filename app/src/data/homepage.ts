@@ -37,6 +37,7 @@ export interface CustomerStory {
   permissionRecord: string
   attribution: string
   productId: string
+  personalStory?: boolean
   image?: string
   video?: string
   words?: string
@@ -55,7 +56,7 @@ export interface CustomerComparison {
 export const customerStories: CustomerStory[] = []
 export const customerComparisons: CustomerComparison[] = []
 export function storyIsPublishable(story: CustomerStory) {
-  return story.approved && Boolean(story.permissionRecord.trim()) && Boolean(story.attribution.trim()) && ['serum','cream'].includes(story.productId) && Boolean((story.format === 'photo' ? story.image : story.format === 'video' ? story.image?.trim() && story.video : story.words)?.trim())
+  return story.approved && Boolean(story.permissionRecord.trim()) && Boolean(story.attribution.trim()) && (story.personalStory === true || ['serum','cream'].includes(story.productId)) && Boolean((story.format === 'photo' ? story.image : story.format === 'video' ? (story.personalStory || story.image?.trim()) && story.video : story.words)?.trim())
 }
 export function comparisonIsPublishable(item: CustomerComparison) {
   return item.approved && item.claimsApproved && Boolean(item.permissionRecord.trim() && item.evidenceRecord.trim() && item.before.trim() && item.after.trim() && item.caption.trim()) && ['serum','cream'].includes(item.productId)

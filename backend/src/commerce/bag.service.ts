@@ -106,6 +106,7 @@ export class BagService {
         ...line,
         name: product?.name || "Unavailable product",
         pricePence: product?.pricePence || 0,
+        weightGrams: product?.weightGrams,
         available: product
           ? Math.max(0, product.stock - (product.reserved || 0))
           : 0,

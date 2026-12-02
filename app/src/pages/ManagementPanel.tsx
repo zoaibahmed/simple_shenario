@@ -1,864 +1,97 @@
-import {useAdminConfirm} from "@/components/admin/useAdminConfirm";
-import AdminMedia from "@/components/admin/AdminMedia";
-import {AdminEmptyState,AdminPagination,AdminSkeleton,StatusBadge} from "@/components/admin/AdminUI";
-import { useEffect, useState, type FormEvent } from "react";
-import { apiBase, api } from "@/lib/api";
-type Row = {
-  _id: string;
-  name?: string;
-  email?: string;
-  reference?: string;
-  status?: string;
-  messages?: { sender: string; text: string }[];
-  [key: string]: unknown;
-};
-const contentKinds = [
-  "promotions",
-  "announcements",
-  "shipping",
-  "reviews",
-  "media",
-  "comparisons",
-  "settings",
-];
-const fields: Record<string, [string, string, string][]> = {
-  promotions: [
-    ["name", "Promotion name", "text"],
-    ["code", "Discount code", "text"],
-    ["discountPercent", "Discount (%)", "number"],
-    ["minimumPence", "Minimum spend (GBP)", "number"],
-    ["startsAt", "Starts", "datetime-local"],
-    ["endsAt", "Ends", "datetime-local"],
-    ["text", "Popup message", "text"],
-  ],
-  announcements: [
-    ["name", "Internal name", "text"],
-    ["text", "Announcement", "text"],
-    ["url", "Destination link", "text"],
-    ["position", "Display order", "number"],
-  ],
-  shipping: [
-    ["name", "Delivery service", "text"],
-    ["countries", "Eligible country codes, separated by commas", "text"],
-    ["amountPence", "Delivery charge (GBP)", "number"],
-    ["minimumPence", "Free delivery threshold (GBP)", "number"],
-  ],
-  reviews: [
-    ["name", "Customer attribution", "text"],
-    ["text", "Customer words", "text"],
-    ["productId", "Related product reference", "text"],
-    ["consentRecord", "Consent reference", "text"],
-    ["evidenceRecord", "Review evidence reference", "text"],
-  ],
-  media: [
-    ["productId", "Related product (serum or cream)", "text"],
-    ["name", "Customer attribution", "text"],
-    ["image", "Photograph URL", "url"],
-    ["video", "Video URL", "url"],
-    ["caption", "Caption", "text"],
-    ["consentRecord", "Consent reference", "text"],
-    ["evidenceRecord", "Content evidence reference", "text"],
-  ],
-  comparisons: [
-    ["productId", "Related product (serum or cream)", "text"],
-    ["name", "Customer attribution", "text"],
-    ["before", "Before photograph URL", "url"],
-    ["after", "After photograph URL", "url"],
-    ["caption", "Original routine context", "text"],
-    ["consentRecord", "Consent reference", "text"],
-    ["evidenceRecord", "Results evidence reference", "text"],
-  ],
-  settings: [
-    ["name", "Setting name", "text"],
-    ["text", "Setting value", "text"],
-  ],
-};
-const managementColumns:Record<string,string[]>={
-  users:['Customer','Email','Registered'],subscribers:['Email','Consent recorded','Subscription'],enquiries:['Customer','Subject','Received','Status'],audit_logs:['Action','Area','Recorded'],promotions:['Promotion','Code','Discount','Minimum spend','Status'],shipping:['Delivery service','Destinations','Delivery fee','Free delivery from','Status'],announcements:['Announcement','Destination','Display order','Status'],reviews:['Customer','Related product','Experience','Status'],settings:['Preference','Stored value','Status']
-};
-function managementCells(kind:string,row:Row):unknown[]{
-  const price=(value:unknown)=>typeof value==='number'?'£'+(value/100).toFixed(2):'Not configured';
-  if(kind==='users')return[row.name||'Customer',row.email,row.createdAt];
-  if(kind==='subscribers')return[row.email,row.consentAt,row.status];
-  if(kind==='enquiries')return[row.name,row.subject,row.createdAt,row.status];
-  if(kind==='audit_logs')return[row.action,row.kind||'Store',row.createdAt];
-  if(kind==='promotions')return[row.name,row.code,typeof row.discountPercent==='number'?row.discountPercent+'%':price(row.amountPence),price(row.minimumPence),row.status];
-  if(kind==='shipping')return[row.name,row.countries,price(row.amountPence),typeof row.minimumPence==='number'&&row.minimumPence>0?price(row.minimumPence):'No free delivery rule',row.status];
-  if(kind==='announcements')return[row.text||row.name,row.url||'Not linked',row.position??'Not set',row.status];
-  if(kind==='reviews')return[row.name,row.productId,String(row.text||'').slice(0,120),row.status];
-  if(kind==='settings')return[row.name,row.text,row.status];
-  return[row.name||row.reference||'Record',row.productId||'—',row.status];
-}
-export default function ManagementPanel({
-  kind,
-  token,
-}: {
-  kind: string;
-  token: string;
-}) {
-  const [rows, setRows] = useState<Row[]>([]),
-    [page, setPage] = useState(1),
-    [total, setTotal] = useState(0),
-    [unfilteredTotal,setUnfilteredTotal]=useState(0),
-    [query, setQuery] = useState(""),
-    [statusFilter, setStatusFilter] = useState(""),
-    [error, setError] = useState(""),
-    [message, setMessage] = useState(""),
-    [busy, setBusy] = useState(true),
-    [selected, setSelected] = useState<Row | null>(null),
-    [editing, setEditing] = useState(false),
-    [previews, setPreviews] = useState<
-      { key: string; url: string; video: boolean }[]
-    >([]),
-    [reply, setReply] = useState("");
-  const {confirm:askConfirm,dialog}=useAdminConfirm();
-  const headers = { Authorization: "Bearer " + token },
-    canCreate = contentKinds.includes(kind);
-  async function load() {
-    setBusy(true);
-    try {
-      const value = await api<{ items: Row[]; total: number; unfilteredTotal:number }>(
-        "/admin/manage/" + kind + "?" + new URLSearchParams({page:String(page),q:query,status:statusFilter}),
-        "GET",
-        undefined,
-        headers,
-      );
-      setRows(value.items);
-      setTotal(value.total);
-      setUnfilteredTotal(value.unfilteredTotal);
-      setError("");
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
+import {useAuth} from '@/context/AuthContext';
+import {useCallback, useEffect, useRef, useState, type FormEvent} from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
+import {ArrowDownToLine, ArrowUpRight, Check, Clock3, FileClock, Mail, MessageSquare, Search, ShieldCheck, Tag, Truck, UserRound, X} from 'lucide-react';
+import {api, apiBase} from '@/lib/api';
+import {activityLabel, recordDate, recordNames, type AdminRecord} from '@/lib/adminRecords';
+import {deliveryCountries} from '@/lib/checkout';
+import {AdminEmptyState, AdminNotice, AdminPagination, AdminSkeleton, StatusBadge} from '@/components/admin/AdminUI';
+import AdminRecordEditor from '@/components/admin/AdminRecordEditor';
+import AdminMedia from '@/components/admin/AdminMedia';
+
+type Row = AdminRecord & {messages?: {sender: string; text: string; at?: string}[]};
+type Result = {items: Row[]; total: number; unfilteredTotal: number};
+const names = Object.fromEntries(deliveryCountries);
+const money = (value: unknown) => typeof value === 'number' ? new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP'}).format(value / 100) : 'Not configured';
+const statuses: Record<string, string[]> = {enquiries: ['new', 'resolved'], subscribers: ['subscribed', 'unsubscribed'], conversations: ['open', 'closed']};
+const productName = (value: unknown) => value === 'serum' ? 'Lumiclear Target Serum' : value === 'cream' ? 'Lumiclear Radiance Cream' : value ? 'Product reference: ' + String(value) : 'Not associated';
+const initial = (name: unknown) => String(name || '?').split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+
+export default function ManagementPanel({kind, token}: {kind: string; token: string}) {
+  const owner=['ADMIN','SUPER_ADMIN'].includes(useAuth().user?.role||'');
+  const [exportOpen,setExportOpen]=useState(false), [exportError,setExportError]=useState('');
+  const meta = recordNames[kind] || {title: 'Records', singular: 'record', description: 'Review store records.'};
+  const [rows, setRows] = useState<Row[]>([]), [page, setPage] = useState(1), [total, setTotal] = useState(0), [unfilteredTotal, setUnfilteredTotal] = useState(0);
+  const [query, setQuery] = useState(''), [status, setStatus] = useState(''), [area, setArea] = useState(''), [refresh, setRefresh] = useState(0);
+  const [busy, setBusy] = useState(true), [saving, setSaving] = useState(false), [error, setError] = useState(''), [message, setMessage] = useState('');
+  const [selected, setSelected] = useState<Row | null>(null), [editing, setEditing] = useState(false), [reply, setReply] = useState('');
+  const trigger = useRef<HTMLElement | null>(null);
+  const parameters = new URLSearchParams({page: String(page), q: query, status, area}).toString();
+  const fetchRows = useCallback((signal?: AbortSignal) => api<Result>('/admin/manage/' + kind + '?' + parameters, 'GET', undefined, {Authorization: 'Bearer ' + token}, signal), [kind, parameters, token]);
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController(), timer = setTimeout(() => {
+      setBusy(true);
+      void fetchRows(controller.signal).then(result => {setRows(result.items); setTotal(result.total); setUnfilteredTotal(result.unfilteredTotal); setError('');}).catch(error => {if (!controller.signal.aborted) setError(error.message);}).finally(() => {if (!controller.signal.aborted) setBusy(false);});
+    }, 180);
+    return () => {clearTimeout(timer); controller.abort();};
+  }, [fetchRows, refresh]);
+  useEffect(() => {
+    if (kind !== 'conversations') return;
+    let active = true, signingOut = false;
     const controller = new AbortController();
-    const timer=setTimeout(()=>{setBusy(true);
-    void api<{ items: Row[]; total: number; unfilteredTotal:number }>(
-      "/admin/manage/" + kind + "?" + new URLSearchParams({page:String(page),q:query,status:statusFilter}),
-      "GET",
-      undefined,
-      { Authorization: "Bearer " + token },
-      controller.signal,
-    )
-      .then((value) => {
-        if (active) {
-          setRows(value.items);
-          setTotal(value.total);
-      setUnfilteredTotal(value.unfilteredTotal);
-          setError("");
-          setSelected(null);
-          setEditing(false);
-        }
-      })
-      .catch((e) => {
-        if (active) setError(e.message);
-      }).finally(()=>{if(active)setBusy(false);});
-    },180);
-    return () => {active=false;clearTimeout(timer);controller.abort();};
-  }, [kind, page, token, query, statusFilter]);
-  useEffect(() => {
-    if (kind !== "conversations") return;
-    let active = true,
-      signingOut = false;
-    const controller = new AbortController(),
-      headers = { Authorization: "Bearer " + token };
     const poll = () => {
-      if (!active) return;
-      void api(
-        "/admin/chat/presence",
-        "POST",
-        { online: true },
-        headers,
-        controller.signal,
-      ).catch(() => {});
-      void api<{ items: Row[]; total: number; unfilteredTotal:number }>(
-        "/admin/manage/conversations?" + new URLSearchParams({page:String(page),q:query,status:statusFilter}),
-        "GET",
-        undefined,
-        headers,
-        controller.signal,
-      )
-        .then((value) => {
-          if (active) {
-            setRows(value.items);
-            setTotal(value.total);
-      setUnfilteredTotal(value.unfilteredTotal);
-            setSelected((current) =>
-              current
-                ? value.items.find((item) => item._id === current._id) ||
-                  current
-                : null,
-            );
-          }
-        })
-        .catch(() => {});
+      void api('/admin/chat/presence', 'POST', {online: true}, {Authorization: 'Bearer ' + token}, controller.signal).catch(() => {});
+      void fetchRows(controller.signal).then(result => {if (active) {setRows(result.items); setTotal(result.total); setUnfilteredTotal(result.unfilteredTotal); setSelected(current => current ? result.items.find(row => row._id === current._id) || current : null);}}).catch(() => {});
     };
     const timer = setInterval(poll, 5000);
-    const stop = () => {
-      active = false;
-      signingOut = true;
-      clearInterval(timer);
-      controller.abort();
-    };
-    window.addEventListener("shenerio:staff-signout", stop);
-    poll();
-    return () => {
-      active = false;
-      clearInterval(timer);
-      controller.abort();
-      window.removeEventListener("shenerio:staff-signout", stop);
-      if (!signingOut)
-        void api(
-          "/admin/chat/presence",
-          "POST",
-          { online: false },
-          headers,
-        ).catch(() => {});
-    };
-  }, [kind, page, token, query, statusFilter]);
-  useEffect(() => {
-    if (!selected || !["media", "comparisons"].includes(kind)) return;
-    let active = true;
-    const urls: string[] = [];
-    const entries = ["image", "video", "before", "after"].filter(
-      (key) => typeof selected[key] === "string" && selected[key],
-    );
-    void Promise.all(
-      entries.map(async (key) => {
-        const source = String(selected[key]);
-        if (
-          new URL(source, apiBase).origin === new URL(apiBase).origin &&
-          new URL(source, apiBase).pathname.startsWith(
-            new URL(apiBase).pathname + "/customer-assets/",
-          )
-        ) {
-          const response = await fetch(source + "/private", {
-            headers: { Authorization: "Bearer " + token },
-          });
-          if (!response.ok) return null;
-          const url = URL.createObjectURL(await response.blob());
-          urls.push(url);
-          return { key, url, video: key === "video" };
-        }
-        return { key, url: source, video: key === "video" };
-      }),
-    )
-      .then((items) => {
-        if (active)
-          setPreviews(
-            items.filter(
-              (item): item is { key: string; url: string; video: boolean } =>
-                Boolean(item),
-            ),
-          );
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-      urls.forEach((url) => URL.revokeObjectURL(url));
-    };
-  }, [selected, kind, token]);
-  async function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    setBusy(true);
-    setMessage("");
-    setError("");
+    const stop = () => {active = false; signingOut = true; clearInterval(timer); controller.abort();};
+    window.addEventListener('shenerio:staff-signout', stop); poll();
+    return () => {active = false; clearInterval(timer); controller.abort(); window.removeEventListener('shenerio:staff-signout', stop); if (!signingOut) void api('/admin/chat/presence', 'POST', {online: false}, {Authorization: 'Bearer ' + token}).catch(() => {});};
+  }, [kind, token, fetchRows]);
+  function view(row: Row) {trigger.current = document.activeElement as HTMLElement; setSelected(row); setError('');}
+  function edit(row: Row | null) {setSelected(row); setEditing(true); setMessage(''); setError(''); window.scrollTo({top: 0, behavior: 'instant'});}
+  function clear() {setQuery(''); setStatus(''); setArea(''); setPage(1); setBusy(true);}
+  async function exportSubscribers(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if(saving)return;
+    const password=new FormData(event.currentTarget).get('password');
+    setSaving(true);setExportError('');
     try {
-      const form = new FormData(event.currentTarget),
-        body: Record<string, unknown> = {};
-      for (const [key, , type] of fields[kind] || []) {
-        const value = form.get(key);
-        if (value !== null && value !== "")
-          body[key] =
-            type === "number"
-              ? key.endsWith("Pence")
-                ? Math.round(Number(value) * 100)
-                : Number(value)
-              : type === "datetime-local"
-                ? new Date(String(value)).toISOString()
-                : String(value);
-      }
-      body.status = form.get("status");
-      if (
-        ["approved", "archived"].includes(String(body.status)) &&
-        !await askConfirm({title:body.status==="approved"?"Publish reviewed content?":"Archive this content?",description:body.status==="approved"?"Confirm its facts, permissions and commercial terms are approved before publishing.":"This content will be removed from public display.",confirmLabel:body.status==="approved"?"Publish content":"Archive content"})
-      )
-        return;
-      if (["reviews", "media", "comparisons"].includes(kind))
-        body.claimsApproved = form.get("claimsApproved") === "on";
-      await api(
-        "/admin/manage/" + kind + (selected ? "/" + selected._id : ""),
-        selected ? "PATCH" : "POST",
-        body,
-        headers,
-      );
-      setEditing(false);
-      setSelected(null);
-      setMessage("Changes saved.");
-      await load();
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
+      const response = await fetch(apiBase + '/admin/subscribers/export', {method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({password})});
+      if (!response.ok) throw Error((await response.json()).message || 'The subscriber export is unavailable for this account.');
+      const url = URL.createObjectURL(await response.blob()), link = document.createElement('a'); link.href = url; link.download = 'shenerio-subscribers.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);setExportOpen(false);
+    } catch (error) {setExportError((error as Error).message);} finally {setSaving(false);}
   }
-  const input = {
-    width: "100%",
-    padding: 12,
-    border: "1px solid #d7cdc3",
-    borderRadius: 8,
-    marginBlock: "6px 18px",
-  } as const;
-  // Filtering and pagination share the same server query so matches in codes,
-  // subjects and other searchable fields are not discarded on the client.
-  const visible = rows;
-  if(kind==="conversations")return <div className="adm-management">
-    <div className="adm-section-intro"><p>Customer conversations, replies and context in one workspace.</p><span className="adm-badge">{rows.filter(row=>row.unread).length} unread on this page</span></div>
-    {error&&<p role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
-    <label className="adm-search"><input aria-label="Search conversations" placeholder="Find a customer or conversation" value={query} onChange={e=>{setQuery(e.target.value);setPage(1);}}/></label>
-    {!rows.length&&!busy?<AdminEmptyState title="No conversations yet" description="Messages from Customer Care will appear here. Replies are sent only by your team."/>:<div className="adm-support-inbox"><div className="adm-conversation-list" aria-label="Customer conversations">{visible.map(row=><button key={row._id} aria-pressed={selected?._id===row._id} onClick={()=>setSelected(row)}><div><strong>{row.name||'Customer'}</strong><p>{String(row.contact||row.email||'')}</p><small>{row.unread?'Unread messages':'Up to date'} · {row.status||'Open'}</small></div></button>)}</div><div className="adm-conversation-detail">{selected?<><div className="adm-record-heading"><div><h2>{selected.name||'Customer'}</h2><p>{String(selected.contact||'')}</p></div><StatusBadge value={selected.status}/></div><div className="adm-message-thread" role="log" aria-label="Conversation history">{selected.messages?.map((message,index)=><p className="adm-chat-bubble" data-sender={message.sender} key={index}><strong>{message.sender==='staff'?'Your team':'Customer'}</strong>{message.text}</p>)}</div><form onSubmit={async event=>{event.preventDefault();setBusy(true);try{await api('/admin/chat/'+selected._id+'/messages','POST',{message:reply},headers);setReply('');const refreshed=await api<{items:Row[];total:number}>('/admin/manage/conversations?'+new URLSearchParams({page:String(page),q:query}),'GET',undefined,headers);setRows(refreshed.items);setSelected(refreshed.items.find(row=>row._id===selected._id)||selected);setMessage('Reply sent.');setError('');}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}><label>Reply to customer<textarea required maxLength={2000} value={reply} onChange={e=>setReply(e.target.value)} placeholder="Write a considered, helpful reply…"/></label><button className="adm-button-primary" disabled={busy||!reply.trim()}>Send reply</button></form></>:<AdminEmptyState title="Select a conversation" description="Read a customer's message and respond from this workspace."/>}</div></div>}
-    <AdminPagination page={page} total={total} onPage={setPage}/>
-  </div>;
-  return (
-    <div className="adm-management" data-kind={kind}>
-      {dialog}
-      {kind === "subscribers" && (
-        <button
-          onClick={async () => {
-            try {
-              const response = await fetch(
-                apiBase + "/admin/subscribers/export",
-                { headers: { Authorization: "Bearer " + token } },
-              );
-              if (!response.ok)
-                throw Error("Export is unavailable for this account");
-              const url = URL.createObjectURL(await response.blob()),
-                link = document.createElement("a");
-              link.href = url;
-              link.download = "shenerio-subscribers.csv";
-              link.click();
-              setTimeout(() => URL.revokeObjectURL(url), 1000);
-            } catch (e) {
-              setError((e as Error).message);
-            }
-          }}
-          style={{
-            padding: 12,
-            marginBottom: 15,
-            border: "1px solid #ddd",
-            borderRadius: 8,
-          }}
-        >
-          Export subscribers CSV
-        </button>
-      )}
-      <p style={{ marginBottom: 20 }}>
-        {kind === "conversations"
-          ? "Read customer enquiries and respond from one focused workspace."
-          : kind === "comparisons"
-            ? "Review both photographs, confirm consent and evidence, then choose whether to publish."
-            : kind === "subscribers"
-              ? "View subscription and consent records. Email campaign delivery is not configured."
-              : kind === "orders"
-                ? "Review purchases, payment state and fulfilment. Sandbox orders are clearly identified."
-                : kind === "media"
-                  ? "Review original customer photographs and films before publication."
-                  : "Search, review and manage " +
-                    kind.replaceAll("_", " ") +
-                    "."}
-      </p>
-      {error && (
-        <p role="alert" style={{ background: "#fce9e8", padding: 15 }}>
-          {error}
-        </p>
-      )}
-      {message && <p role="status">{message}</p>}
-      {busy && !editing && <AdminSkeleton label="Loading records"/>}
-      {editing ? (
-        <form onSubmit={save} style={{ maxWidth: 650 }}>
-          <div
-            style={{
-              display: "flex",
-              gap: 12,
-              flexWrap: "wrap",
-              marginBlock: 20,
-            }}
-          >
-            {previews.map((item) => (
-              <figure key={item.key} style={{ width: 180 }}>
-                {item.video ? (
-                  <video
-                    src={item.url}
-                    controls
-                    style={{ width: "100%", borderRadius: 12 }}
-                  />
-                ) : (
-                  <img
-                    src={item.url}
-                    alt={item.key + " submission preview"}
-                    style={{
-                      width: "100%",
-                      height: 180,
-                      objectFit: "cover",
-                      borderRadius: 12,
-                    }}
-                  />
-                )}
-                <figcaption>{item.key}</figcaption>
-              </figure>
-            ))}
-          </div>
-          {(fields[kind] || []).map(([key, label, type]) => (
-            <label key={key} style={{ display: "block" }}>
-              {label}
-              <input
-                step={
-                  type === "number"
-                    ? key.endsWith("Pence")
-                      ? "0.01"
-                      : "1"
-                    : undefined
-                }
-                min={type === "number" ? 0 : undefined}
-                required={key==="name"||(kind==="shipping"&&["countries","amountPence"].includes(key))}
-                name={key}
-                type={type === 'url' ? 'text' : type}
-                inputMode={type === 'url' ? 'url' : undefined}
-                defaultValue={
-                  typeof selected?.[key] === "string" ||
-                  typeof selected?.[key] === "number"
-                    ? (key.endsWith("Pence")
-                        ? String(Number(selected[key]) / 100)
-                        : type === "datetime-local"
-                          ? new Date(
-                              +new Date(String(selected[key])) -
-                                new Date(
-                                  String(selected[key]),
-                                ).getTimezoneOffset() *
-                                  60000,
-                            ).toISOString()
-                          : String(selected[key])
-                      ).slice(0, type === "datetime-local" ? 16 : 10000)
-                    : ""
-                }
-                style={input}
-              />
-            </label>
-          ))}
-          {["reviews", "media", "comparisons"].includes(kind) && (
-            <label>
-              <input
-                name="claimsApproved"
-                type="checkbox"
-                defaultChecked={selected?.claimsApproved === true}
-              />{" "}
-              Evidence and claims reviewed; consent confirmed
-            </label>
-          )}
-          <label style={{ display: "block" }}>
-            Publication
-            <select
-              name="status"
-              defaultValue={selected?.status || "draft"}
-              style={input}
-            >
-              {["draft", "approved", "rejected", "archived"].map((status) => (
-                <option key={status}>{status}</option>
-              ))}
-            </select>
-          </label>
-          <button
-            disabled={busy}
-            style={{ padding: 12, background: "#f0e5df", borderRadius: 8 }}
-          >
-            Save changes
-          </button>
-          <button
-            type="button"
-            onClick={() => setEditing(false)}
-            style={{ marginLeft: 20 }}
-          >
-            Cancel
-          </button>
-        </form>
-      ) : (
-        <>
-          {canCreate && (
-            <button
-              onClick={() => {
-                setSelected(null);
-                setEditing(true);
-              }}
-              style={{ padding: 12, background: "#f0e5df", borderRadius: 8 }}
-            >
-              {({promotions:"Create promotion",shipping:"Add delivery service",announcements:"Add announcement",reviews:"Add reviewed experience",media:"Add customer media",comparisons:"Add comparison",settings:"Add preference"} as Record<string,string>)[kind]||"Add record"}
-            </button>
-          )}
-          <select
-            aria-label="Filter records by status"
-            value={statusFilter}
-            onChange={(e) => {setPage(1);setStatusFilter(e.target.value);setBusy(true);}}
-            style={{
-              padding: 12,
-              border: "1px solid #ddd",
-              borderRadius: 7,
-              margin: 10,
-            }}
-          >
-            <option value="">All statuses</option>
-            {Array.from(
-              new Set(rows.map((row) => row.status).filter(Boolean)),
-            ).map((status) => (
-              <option key={status}>{status}</option>
-            ))}
-          </select>{" "}
-          <input
-            aria-label="Search current page"
-            placeholder="Search records…"
-            value={query}
-            onChange={(e) => {setPage(1);setQuery(e.target.value);setBusy(true);}}
-            style={{ ...input, maxWidth: 320, marginLeft: 12 }}
-          />
-          {!busy && !error && !visible.length && <AdminEmptyState title={query||statusFilter?"No records match your filters":({users:"Your customer directory starts here",enquiries:"Your inbox is clear",conversations:"No conversations yet",subscribers:"No subscribers yet",reviews:"No reviews awaiting your attention",media:"Customer media will appear here",comparisons:"No before & after submissions",promotions:"Create your first promotion",announcements:"Your announcements, in one place",shipping:"Set up your delivery services",settings:"Manage your store preferences",audit_logs:"No activity recorded yet"} as Record<string,string>)[kind]||"No records yet"} description={query||statusFilter?"Try another search or clear your filters.":({users:"Registered customers and their details will appear here.",enquiries:"New customer enquiries will appear here when received.",subscribers:"Confirmed subscriptions and consent records will appear here.",reviews:"Customer contributions stay private until reviewed and approved.",media:"Original photographs and films stay private until approved.",comparisons:"Genuine results require consent and evidence before publication.",shipping:"Only approved delivery services are offered during checkout.",promotions:"Create a draft with clear dates, eligibility and approved terms."} as Record<string,string>)[kind]||"New records will appear here as your team manages the store."} action={query||statusFilter?<button className="adm-button" onClick={()=>{setQuery('');setStatusFilter('');setPage(1);}}>Clear filters</button>:null}/>}
-          {!!visible.length && !busy && ['media','comparisons'].includes(kind) && <div className="adm-moderation-grid">{visible.map(row=><article className="adm-moderation-card" key={row._id}><div className="adm-media-pair">{(kind==='comparisons'?['before','after']:['image']).map(key=><figure key={key}><AdminMedia source={String(row[key]||'')} token={token} label={key+' submitted by '+(row.name||'customer')}/><figcaption>{key==='image'?(row.video?'Film poster':'Photograph'):key}</figcaption></figure>)}</div><div><StatusBadge value={row.status}/><h3>{row.name||'Customer contribution'}</h3><p>{String(row.caption||row.text||'Review original media, permission and evidence before publishing.').slice(0,160)}</p><small>{row.consentRecord?'Consent supplied':'Consent needed'} · {row.evidenceRecord?'Evidence supplied':'Evidence needed'}</small><button className="adm-button" onClick={()=>{setSelected(row);setEditing(true);}}>Review submission</button></div></article>)}</div>}
-          {!!visible.length && !busy && !['media','comparisons'].includes(kind) && <div
-            tabIndex={0}
-            role="region"
-            aria-label="Management records"
-            style={{ overflowX: "auto" }}
-          >
-            <table style={{ width: "100%", textAlign: "left" }}>
-              <thead>
-                <tr>
-                  {(managementColumns[kind]||['Name','Product','Status']).map(label=><th key={label}>{label}</th>)}
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visible.map((row) => (
-                  <tr key={row._id}>
-                    {managementCells(kind,row).map((value, i) => (
-                      <td key={i}>
-                        {typeof value === "string" && ['approved','published','draft','rejected','new','resolved','subscribed','unsubscribed','open','closed'].includes(value) ? <StatusBadge value={value}/> : typeof value === "string" &&
-                        /^\d{4}-\d{2}-\d{2}T/.test(value)
-                          ? new Date(value).toLocaleDateString("en-GB", {
-                              timeZone: "Europe/London",
-                            })
-                          : String(value ?? "—").replaceAll("_", " ")}
-                      </td>
-                    ))}
-                    <td>
-                      <button
-                        onClick={() => {
-                          setSelected(row);
-                          if (canCreate) setEditing(true);
-                        }}
-                      >
-                        {canCreate ? "Edit" : "View details"}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>}
-          {selected && !canCreate && (
-            <section
-              style={{
-                padding: 20,
-                background: "#f8f4ef",
-                borderRadius: 12,
-                marginTop: 20,
-              }}
-            >
-              <div className="adm-record-heading">
-                <div>
-                  <p className="adm-breadcrumb">Selected record</p>
-                  <h2>
-                    {kind === "orders"
-                      ? selected.reference
-                      : kind === "users"
-                        ? selected.name || "Customer profile"
-                        : kind === "conversations"
-                          ? "Customer conversation"
-                          : kind === "enquiries"
-                            ? String(selected.subject || "Customer enquiry")
-                            : "Record details"}
-                  </h2>
-                </div>
-                <button onClick={() => setSelected(null)}>Close details</button>
-              </div>
-              <dl className="adm-record-facts">
-                {Object.entries(selected)
-                  .filter(
-                    ([key, value]) =>
-                      ![
-                        "_id",
-                        "customerId",
-                        "idempotencyKey",
-                        "submittedBy",
-                        "tokenHash",
-                        "unsubscribeHash",
-                        "password",
-                        "__v",
-                        "developmentOnly",
-                        "messages",
-                        "text",
-                        "message",
-                      ].includes(key) && typeof value !== "object",
-                  )
-                  .map(([key, value]) => (
-                    <div key={key}>
-                      <dt>
-                        {key
-                          .replace(/Pence$/, " (GBP)")
-                          .replace(/([A-Z])/g, " $1")}
-                      </dt>
-                      <dd>
-                        {key.endsWith("Pence") && typeof value === "number"
-                          ? new Intl.NumberFormat("en-GB", {
-                              style: "currency",
-                              currency: "GBP",
-                            }).format(value / 100)
-                          : typeof value === "boolean"
-                            ? value
-                              ? "Yes"
-                              : "No"
-                            : typeof value === "string" &&
-                                /^\d{4}-\d{2}-\d{2}T/.test(value)
-                              ? new Date(value).toLocaleString("en-GB", {
-                                  timeZone: "Europe/London",
-                                })
-                              : String(value).replaceAll("_", " ")}
-                      </dd>
-                    </div>
-                  ))}
-              </dl>
-              {typeof selected.message === "string" && (
-                <blockquote className="adm-customer-message">
-                  {selected.message}
-                </blockquote>
-              )}
-              {Array.isArray(selected.addresses) && (
-                <div className="adm-address-grid">
-                  {(selected.addresses as Record<string, string>[]).map(
-                    (address, i) => (
-                      <address key={i}>
-                        {address.name}
-                        <br />
-                        {address.line1}
-                        <br />
-                        {address.city} {address.postcode}
-                        <br />
-                        {address.country}
-                      </address>
-                    ),
-                  )}
-                </div>
-              )}
-              {Array.isArray(selected.lines) && (
-                <table style={{ width: "100%", marginBlock: 20 }}>
-                  <thead>
-                    <tr>
-                      <th>Product</th>
-                      <th>Quantity</th>
-                      <th>Unit price</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(
-                      selected.lines as {
-                        name: string;
-                        qty: number;
-                        pricePence: number;
-                      }[]
-                    ).map((line, i) => (
-                      <tr key={i}>
-                        <td>{line.name}</td>
-                        <td>{line.qty}</td>
-                        <td>£{(line.pricePence / 100).toFixed(2)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              {selected.messages?.map((m, i) => (
-                <p key={i} className="adm-chat-bubble" data-sender={m.sender}>
-                  <strong>
-                    {m.sender === "staff" ? "Your team" : "Customer"}
-                  </strong>
-                  {m.text}
-                </p>
-              ))}
-              {kind === "conversations" && (
-                <form
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    try {
-                      await api(
-                        "/admin/chat/" + selected._id + "/messages",
-                        "POST",
-                        { message: reply },
-                        headers,
-                      );
-                      setReply("");
-                      setMessage("Reply sent.");
-                      await load();
-                      setSelected(null);
-                    } catch (e) {
-                      setError((e as Error).message);
-                    }
-                  }}
-                >
-                  <label>
-                    Reply to customer
-                    <textarea
-                      value={reply}
-                      onChange={(e) => setReply(e.target.value)}
-                      required
-                      maxLength={2000}
-                      style={input}
-                    />
-                  </label>
-                  <button>Send reply</button>
-                </form>
-              )}
-              {kind === "enquiries" && (
-                <button
-                  onClick={async () => {
-                    try {
-                      await api(
-                        "/admin/manage/enquiries/" + selected._id,
-                        "PATCH",
-                        {
-                          status:
-                            selected.status === "resolved" ? "new" : "resolved",
-                        },
-                        headers,
-                      );
-                      setSelected(null);
-                      await load();
-                      setMessage("Enquiry status updated.");
-                    } catch (e) {
-                      setError((e as Error).message);
-                    }
-                  }}
-                >
-                  {selected.status === "resolved"
-                    ? "Reopen enquiry"
-                    : "Mark resolved"}
-                </button>
-              )}
-              {kind === "orders" && (
-                <form
-                  onSubmit={async (event) => {
-                    event.preventDefault();
-                    const data = new FormData(event.currentTarget);
-                    try {
-                      await api(
-                        "/admin/manage/orders/" + selected._id,
-                        "PATCH",
-                        {
-                          notes: String(data.get("notes") || ""),
-                          trackingReference: String(
-                            data.get("trackingReference") || "",
-                          ),
-                          trackingUrl: String(data.get("trackingUrl") || ""),
-                        },
-                        headers,
-                      );
-                      setMessage("Order notes and tracking saved.");
-                      await load();
-                      setSelected(null);
-                    } catch (e) {
-                      setError((e as Error).message);
-                    }
-                  }}
-                  style={{ marginBlock: 20 }}
-                >
-                  <label>
-                    Internal notes
-                    <textarea
-                      name="notes"
-                      defaultValue={String(selected.notes || "")}
-                      style={input}
-                    />
-                  </label>
-                  <label>
-                    Carrier tracking reference
-                    <input
-                      name="trackingReference"
-                      defaultValue={String(selected.trackingReference || "")}
-                      style={input}
-                    />
-                  </label>
-                  <label>
-                    Carrier tracking link (HTTPS)
-                    <input
-                      name="trackingUrl"
-                      type="url"
-                      defaultValue={String(selected.trackingUrl || "")}
-                      style={input}
-                    />
-                  </label>
-                  <button>Save notes and tracking</button>
-                </form>
-              )}
-              {kind === "orders" && (
-                <div>
-                  {(selected.status === "pending"
-                    ? ["processing", "cancelled"]
-                    : selected.status === "processing"
-                      ? ["fulfilled", "cancelled"]
-                      : []
-                  ).map((status) => (
-                    <button
-                      key={status}
-                      style={{ margin: 10 }}
-                      onClick={async () => {
-                        if (
-                          status === "cancelled" &&
-                          !confirm(
-                            "Cancel this order? Its reserved or deducted stock will be restored.",
-                          )
-                        )
-                          return;
-                        try {
-                          await api(
-                            "/admin/manage/orders/" + selected._id,
-                            "PATCH",
-                            { status },
-                            headers,
-                          );
-                          await load();
-                          setSelected(null);
-                        } catch (e) {
-                          setError((e as Error).message);
-                        }
-                      }}
-                    >
-                      Mark {status}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <button
-                style={{ display: "block", marginTop: 20 }}
-                onClick={() => setSelected(null)}
-              >
-                Close details
-              </button>
-            </section>
-          )}
-          {!busy && <AdminPagination page={page} total={total} onPage={setPage}/>}
-          {!busy && !query && !statusFilter && unfilteredTotal>0 && <p className="adm-definition">{unfilteredTotal} records in this workspace. Customer permissions and evidence requirements remain in force.</p>}
-        </>
-      )}
+  async function resolve() {
+    if (!selected || saving) return;
+    setSaving(true); setError('');
+    try {await api('/admin/manage/enquiries/' + selected._id, 'PATCH', {status: selected.status === 'resolved' ? 'new' : 'resolved'}); setSelected(null); setRefresh(value => value + 1); setMessage('Enquiry status updated.');}
+    catch (error) {setError((error as Error).message);} finally {setSaving(false);}
+  }
+  async function sendReply(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); if (!selected || !reply.trim() || saving) return;
+    setSaving(true); setMessage(''); setError('');
+    try {await api('/admin/chat/' + selected._id + '/messages', 'POST', {message: reply.trim()}); setReply(''); const result = await fetchRows(); setRows(result.items); setSelected(current => result.items.find(row => row._id === current?._id) || current); setMessage('Reply sent.');}
+    catch (error) {setError((error as Error).message);} finally {setSaving(false);}
+  }
+  if (editing) return <AdminRecordEditor key={kind + '-' + (selected?._id || 'new')} kind={kind} record={selected} token={token} onClose={() => {setEditing(false); setSelected(null);}} onSaved={() => {setEditing(false); setSelected(null); setMessage('Changes saved.'); setPage(1); setRefresh(value => value + 1);}}/>;
+  const filtered = !!(query || status || area), content = ['reviews', 'media', 'comparisons'].includes(kind);
+  const emptyTitle = filtered ? 'No records match your filters' : ({users: 'Your customer directory starts here', enquiries: 'Your inbox is clear', conversations: 'No conversations yet', subscribers: 'No subscribers yet', reviews: 'No reviews to review', media: 'Customer media will appear here', comparisons: 'No before & after submissions', promotions: 'Create your first promotion', shipping: 'Set up your delivery services', announcements: 'Your announcements, in one place', settings: 'Manage your store preferences', audit_logs: 'No activity recorded yet'} as Record<string,string>)[kind] || 'No records yet';
+  const empty = <AdminEmptyState title={emptyTitle} description={filtered ? 'Try another search or clear your filters.' : kind === 'audit_logs' ? 'Staff actions will appear here as your team manages the store.' : content ? 'Original contributions remain private until their permission and evidence are approved.' : 'New records will appear here as your team manages the store.'} action={filtered ? <button className="adm-button" onClick={clear}>Clear filters</button> : undefined}/>;
+  const toolbar = <div className="adm-record-toolbar"><label className="adm-record-search"><Search size={17}/><input aria-label={kind === 'conversations' ? 'Search conversations' : 'Search records'} value={query} onChange={event => {setQuery(event.target.value); setPage(1); setBusy(true);}} placeholder={kind === 'audit_logs' ? 'Search activity or staff…' : 'Search ' + meta.title.toLowerCase() + '…'}/></label>{kind === 'audit_logs' ? <select aria-label="Filter activity by area" value={area} onChange={event => {setArea(event.target.value); setPage(1); setBusy(true);}}><option value="">All areas</option>{['products', 'inventory', 'orders', 'staff', 'promotions', 'shipping', 'settings', 'media', 'comparisons', 'reviews', 'announcements', 'editorial', 'enquiries', 'returns', 'subscribers'].map(value => <option value={value} key={value}>{activityLabel(value)}</option>)}</select> : kind !== 'users' && <select aria-label="Filter records by status" value={status} onChange={event => {setStatus(event.target.value); setPage(1); setBusy(true);}}><option value="">All statuses</option>{(statuses[kind] || ['draft', 'approved', 'rejected', 'archived']).map(value => <option value={value} key={value}>{value === 'approved' ? 'Published' : activityLabel(value)}</option>)}</select>}{filtered && <button className="adm-text-button" onClick={clear}>Clear filters</button>}<span className="adm-record-total">{unfilteredTotal} records</span></div>;
+  return <div className={'adm-record-workspace adm-records-' + kind}>
+    <Dialog.Root open={exportOpen} onOpenChange={setExportOpen}><Dialog.Portal><Dialog.Overlay className="adm-dialog-overlay"/>
+      <Dialog.Content className="adm-record-drawer" onCloseAutoFocus={event=>{event.preventDefault();trigger.current?.focus()}}>
+        <Dialog.Close className="adm-dialog-close" aria-label="Close subscriber export"><X size={20}/></Dialog.Close>
+        <Dialog.Title>Export subscriber records</Dialog.Title><Dialog.Description>The CSV contains customer email addresses and consent information.</Dialog.Description>
+        {exportError&&<AdminNotice error>{exportError}</AdminNotice>}
+        <form className="adm-ops-action" onSubmit={exportSubscribers}><label>Current password<input name="password" type="password" autoComplete="current-password" required/></label><button className="adm-button-primary" disabled={saving}>Download CSV</button></form>
+      </Dialog.Content>
+    </Dialog.Portal></Dialog.Root>
+    <div className="adm-module-header"><p>{meta.description}</p>{meta.action ? <button className="adm-button-primary" onClick={() => edit(null)}>{meta.action}<ArrowUpRight size={16}/></button> : kind === 'subscribers' && owner ? <button className="adm-button" onClick={() => {trigger.current=document.activeElement as HTMLElement;setExportError('');setExportOpen(true)}}><ArrowDownToLine size={16}/>Export subscribers CSV</button> : kind === 'audit_logs' ? <span className="adm-readonly-label"><ShieldCheck size={15}/>Read-only history</span> : null}</div>
+    {error && <AdminNotice error>{error}<button onClick={() => setRefresh(value => value + 1)}>Retry</button></AdminNotice>}{message && <AdminNotice>{message}</AdminNotice>}
+    <div className="adm-record-surface">{toolbar}{busy ? <AdminSkeleton label={'Loading ' + meta.title.toLowerCase()}/> : !rows.length ? empty : ['conversations', 'enquiries'].includes(kind) ? <div className="adm-support-inbox adm-contact-inbox"><div className="adm-conversation-list" aria-label={kind === 'conversations' ? 'Customer conversations' : 'Customer enquiries'}>{rows.map(row => <button key={row._id} aria-pressed={selected?._id === row._id} onClick={() => view(row)}><span className="adm-person-avatar">{initial(row.name)}</span><div><strong>{row.name || 'Customer'}</strong><p>{String(kind === 'conversations' ? row.contact || row.email || '' : row.subject || '')}</p><small>{recordDate(row.createdAt)}{row.unread ? ' · Unread' : ''}</small></div>{row.unread === true && <i className="adm-unread-dot" aria-label="Unread"/>}</button>)}</div><div className="adm-conversation-detail">{selected ? <><div className="adm-record-heading"><div><span className="adm-detail-kicker">{kind === 'conversations' ? 'Conversation' : 'Contact enquiry'}</span><h2>{String(kind === 'conversations' ? selected.name || 'Customer' : selected.subject || 'Customer enquiry')}</h2><p>{String(selected.email || selected.contact || '')}</p></div><StatusBadge value={selected.status}/></div>{kind === 'conversations' ? <><div className="adm-message-thread" role="log" aria-label="Conversation history">{selected.messages?.map((message,index) => <div className="adm-chat-bubble" data-sender={message.sender} key={index}><strong>{message.sender === 'staff' ? 'Your team' : 'Customer'}</strong><p>{message.text}</p>{message.at && <time>{recordDate(message.at, true)}</time>}</div>)}</div><form onSubmit={sendReply}><label htmlFor="support-reply">Reply to customer</label><textarea id="support-reply" aria-label="Reply to customer" required maxLength={2000} value={reply} onChange={event => setReply(event.target.value)} placeholder="Write a considered, helpful reply…" disabled={saving}/><button className="adm-button-primary" disabled={saving || !reply.trim()}>{saving ? 'Sending…' : 'Send reply'}</button></form></> : <><div className="adm-enquiry-meta"><span><UserRound size={15}/>{selected.name}</span><time><Clock3 size={15}/>{recordDate(selected.createdAt, true)}</time></div><blockquote className="adm-enquiry-message">{String(selected.message || '')}</blockquote>{selected.order && <p className="adm-field-help">Order reference: {String(selected.order)}</p>}<div className="adm-enquiry-action"><p>{selected.resolvedAt ? 'Resolved ' + recordDate(selected.resolvedAt, true) : 'Awaiting your team’s review.'}</p><button className="adm-button-primary" disabled={saving} onClick={() => void resolve()}>{selected.status === 'resolved' ? 'Reopen enquiry' : 'Mark resolved'}</button></div></>}</> : <AdminEmptyState icon={MessageSquare} title={kind === 'conversations' ? 'Select a conversation' : 'Select an enquiry'} description="Read the customer’s message and take the next useful action."/>}</div></div> : ['promotions', 'shipping', 'reviews'].includes(kind) ? <div className="adm-domain-grid">{rows.map(row => <article className={'adm-domain-card adm-domain-' + kind} key={row._id}>{kind === 'promotions' ? <><header><span className="adm-domain-icon"><Tag size={20}/></span><StatusBadge value={row.status}/></header><div className="adm-campaign-discount">{Number(row.discountPercent || 0)}<small>% off</small></div><h2>{row.name}</h2>{row.code && <code>{String(row.code)}</code>}<p className="adm-domain-copy">{String(row.text || 'No customer message supplied.')}</p><dl><div><dt>Minimum spend</dt><dd>{money(row.minimumPence)}</dd></div><div><dt>Schedule</dt><dd>{recordDate(row.startsAt)} — {recordDate(row.endsAt)}</dd></div></dl></> : kind === 'shipping' ? <><header><span className="adm-domain-icon"><Truck size={21}/></span><StatusBadge value={row.status}/></header><h2>{row.name}</h2><div className="adm-campaign-discount">{money(row.amountPence)}<small>delivery charge</small></div><div className="adm-destination-tags">{String(row.countries || '').split(',').filter(Boolean).map(code => <span key={code}>{names[code.trim()] || code}</span>)}</div><p className="adm-domain-copy">{Number(row.minimumPence) > 0 ? 'Free delivery from ' + money(row.minimumPence) + ' under this rule.' : 'No free-delivery threshold configured.'}</p></> : <><header><span className="adm-domain-icon"><UserRound size={20}/></span><StatusBadge value={row.status}/></header><blockquote className="adm-review-quote">“{String(row.text || 'No original customer words supplied.')}”</blockquote><h2>{row.name || 'Customer attribution required'}</h2><p className="adm-field-help">{productName(row.productId)}</p><p className="adm-evidence-state"><ShieldCheck size={15}/>{row.consentRecord && row.evidenceRecord ? 'References supplied for review' : 'Consent or evidence still needed'}</p></>}<footer><span>{recordDate(row.createdAt)}</span><button className="adm-button" onClick={() => edit(row)}>{kind === 'promotions' ? 'Edit promotion' : kind === 'shipping' ? 'Edit service' : 'Review experience'}<ArrowUpRight size={15}/></button></footer></article>)}</div> : ['media', 'comparisons'].includes(kind) ? <div className="adm-moderation-grid">{rows.map(row => <article className="adm-moderation-card" key={row._id}><div className="adm-media-pair">{(kind === 'comparisons' ? ['before', 'after'] : [row.image ? 'image' : 'video']).map(key => <figure key={key}><AdminMedia source={String(row[key] || '')} token={token} label={key + ' submitted by ' + (row.name || 'customer')} video={key === 'video'}/><figcaption>{key === 'image' ? 'Photograph' : key}</figcaption></figure>)}</div><div><div className="adm-moderation-meta"><StatusBadge value={row.status}/><span>{recordDate(row.createdAt)}</span></div><h3>{row.name || 'Customer contribution'}</h3><p>{String(row.caption || 'Review the original submission before publishing.').slice(0,220)}</p><p className="adm-field-help">{productName(row.productId)}</p><div className="adm-evidence-checks"><span data-supplied={!!row.consentRecord}><Check size={14}/>{row.consentRecord ? 'Consent reference supplied' : 'Consent reference needed'}</span><span data-supplied={!!row.evidenceRecord}><ShieldCheck size={14}/>{row.evidenceRecord ? 'Evidence reference supplied' : 'Evidence reference needed'}</span></div><button className="adm-button" onClick={() => edit(row)}>Review submission<ArrowUpRight size={15}/></button></div></article>)}</div> : kind === 'announcements' ? <div className="adm-announcement-list">{rows.map(row => <article key={row._id}><span className="adm-announcement-order">{typeof row.position === 'number' ? String(row.position).padStart(2,'0') : '—'}</span><div><div className="adm-moderation-meta"><strong>{row.name || 'Announcement'}</strong><StatusBadge value={row.status}/></div><p>{String(row.text || 'No message supplied.')}</p><small>{String(row.url || 'No destination link')}</small></div><button className="adm-button" onClick={() => edit(row)}>Edit<ArrowUpRight size={15}/></button></article>)}</div> : kind === 'audit_logs' ? <div className="adm-audit-list">{rows.map(row => <button key={row._id} className="adm-audit-event" onClick={() => view(row)}><span className="adm-audit-event-icon"><FileClock size={20}/></span><span><strong>{activityLabel(row.action)}</strong><span className="adm-audit-event-context">{String(row.actorName || 'Actor not recorded')}<span>·</span>{activityLabel(row.kind || 'Store')}</span></span><time>{recordDate(row.createdAt, true)}</time><ArrowUpRight size={16}/></button>)}</div> : <div className="adm-table-scroll" role="region" aria-label="Management records" tabIndex={0}><table className="adm-directory-table"><thead><tr>{(kind === 'users' ? ['Customer', 'Contact', 'Registered'] : kind === 'subscribers' ? ['Subscriber', 'Consent recorded', 'Subscription'] : ['Preference', 'Stored value', 'Status']).map(label => <th key={label}>{label}</th>)}<th>Action</th></tr></thead><tbody>{rows.map(row => <tr key={row._id}>{kind === 'users' ? <><td><div className="adm-person-cell"><span className="adm-person-avatar">{initial(row.name)}</span><div><strong>{row.name || 'Customer'}</strong><small>Customer account</small></div></div></td><td>{row.email}</td><td>{recordDate(row.createdAt)}</td></> : kind === 'subscribers' ? <><td><div className="adm-person-cell"><span className="adm-person-avatar"><Mail size={17}/></span><strong>{row.email}</strong></div></td><td>{recordDate(row.consentAt, true)}</td><td><StatusBadge value={row.status}/></td></> : <><td><strong>{row.name}</strong></td><td>{String(row.text || 'Not set').slice(0,150)}</td><td><StatusBadge value={row.status}/></td></>}<td><button className="adm-row-action" onClick={() => kind === 'settings' ? edit(row) : view(row)}>{kind === 'settings' ? 'Edit' : 'View details'}<ArrowUpRight size={15}/></button></td></tr>)}</tbody></table></div>}
+      {!busy && <AdminPagination page={page} total={total} onPage={value => {setPage(value); setBusy(true);}}/>}
     </div>
-  );
+    <Dialog.Root open={!!selected && !['conversations', 'enquiries'].includes(kind)} onOpenChange={open => {if (!open) setSelected(null);}}><Dialog.Portal><Dialog.Overlay className="adm-dialog-overlay"/><Dialog.Content className="adm-record-drawer" onCloseAutoFocus={event => {event.preventDefault(); trigger.current?.focus({preventScroll:true});}}><Dialog.Close className="adm-dialog-close" aria-label="Close details"><X size={20}/></Dialog.Close><header><span className="adm-detail-kicker">{meta.singular}</span><Dialog.Title>{String(kind === 'audit_logs' ? activityLabel(selected?.action) : selected?.name || selected?.email || 'Record details')}</Dialog.Title><Dialog.Description>{kind === 'audit_logs' ? 'Recorded operational activity. This history is read-only.' : 'Account and consent details available to your role.'}</Dialog.Description></header>{selected && <><section className="adm-drawer-section"><h3>{kind === 'audit_logs' ? 'Event details' : 'Contact & account'}</h3><dl className="adm-profile-facts">{(kind === 'audit_logs' ? [['Recorded by', selected.actorName || 'Actor not recorded'], ['Area', activityLabel(selected.kind || 'Store')], ['Recorded', recordDate(selected.createdAt, true)], ['Record reference', selected.recordId || 'Not recorded']] : [['Name', selected.name || 'Not supplied'], ['Email', selected.email || 'Not supplied'], ['Registered', recordDate(selected.createdAt, true)], ...(kind === 'subscribers' ? [['Subscription', selected.status || 'Not recorded'], ['Consent recorded', recordDate(selected.consentAt, true)]] : [])]).map(([label,value]) => <div key={String(label)}><dt>{String(label)}</dt><dd>{String(value)}</dd></div>)}</dl></section>{Array.isArray(selected.addresses) && <section className="adm-drawer-section"><h3>Saved addresses</h3>{selected.addresses.length ? <div className="adm-address-grid">{(selected.addresses as Record<string,string>[]).map((address,index) => <address key={index}><strong>{address.name || 'Saved address'}</strong><br/>{address.line1}<br/>{address.city} {address.postcode || address.postalCode}<br/>{address.country}</address>)}</div> : <p className="adm-field-help">No saved addresses.</p>}</section>}</>}</Dialog.Content></Dialog.Portal></Dialog.Root>
+  </div>;
 }

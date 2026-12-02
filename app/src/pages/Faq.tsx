@@ -15,7 +15,7 @@ export default function Faq() {
         <div className="divide-y divide-[hsl(var(--border))] border-y border-[hsl(var(--border))]">
           {FAQS.map((faq, i) => (
             <Reveal key={faq.id} delay={Math.min(i * 40, 200)}>
-              <details className="group py-5" id={faq.id}>
+              <details className="store-faq-disclosure group py-5" id={faq.id}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[22px] font-light leading-[1.35] transition-opacity duration-200 hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--ink))] [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <span className="shrink-0 font-display text-2xl font-light transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>

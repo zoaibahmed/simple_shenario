@@ -17,6 +17,7 @@ export default function SupportConversation({
     log = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
     const load = () =>
       api<{ messages: Message[]; staffAvailability: string }>(
         "/chat/" + id,
@@ -25,6 +26,7 @@ export default function SupportConversation({
         {
           "x-conversation-token": token,
         },
+        controller.signal,
       )
         .then((value) => {
           if (active) {
@@ -41,16 +43,16 @@ export default function SupportConversation({
     return () => {
       active = false;
       clearInterval(interval);
+      controller.abort();
     };
   }, [id, token]);
-  useEffect(
-    () =>
-      log.current?.scrollTo({
-        top: log.current.scrollHeight,
-        behavior: "instant",
-      }),
-    [messages.length],
-  );
+  useEffect(() => {
+    // Some browsers return a Promise from scrollTo; it must not become React's cleanup.
+    log.current?.scrollTo({
+      top: log.current.scrollHeight,
+      behavior: "instant",
+    });
+  }, [messages.length]);
   async function send(event: FormEvent) {
     event.preventDefault();
     if (!draft.trim() || busy) return;

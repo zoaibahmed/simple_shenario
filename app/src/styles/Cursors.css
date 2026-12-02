@@ -1,0 +1,21 @@
+/* The storefront cursor is decorative and never participates in hit testing. */
+html[data-shenerio-cursor-scope=store] :where(input,textarea,[contenteditable=true]){cursor:text}
+html[data-shenerio-cursor-scope=store] :where(select,input[type=checkbox],input[type=radio],input[type=range],input[type=file]){cursor:pointer}
+html[data-shenerio-cursor-scope=store] :where([draggable=true],[data-cursor=drag]){cursor:grab}
+html[data-shenerio-cursor-scope=store] :where([draggable=true],[data-cursor=drag]):active{cursor:grabbing}
+html[data-shenerio-cursor-scope=store] :where(:disabled,[aria-disabled=true]){cursor:not-allowed}
+.shenerio-cursor{--cursor-color:#756b61;position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none!important;z-index:2147483646;contain:layout style}
+.shenerio-cursor[data-visible=true]{opacity:1}
+.shenerio-cursor[data-tone=ivory-taupe]{--cursor-color:#e9dfd3}
+.shenerio-cursor>span{position:absolute;top:0;left:0;pointer-events:none!important;box-sizing:border-box;border-radius:50%}
+.shenerio-cursor-dot{width:4.5px;height:4.5px;background:var(--cursor-color);box-shadow:0 0 0 .5px #fbf8f2b3;transform:translate(-50%,-50%)}
+.shenerio-cursor-line{width:1px;height:.75px;margin-top:-.375px;background:var(--cursor-color);border-radius:0!important;transform-origin:0 50%;opacity:0}
+.shenerio-cursor-ring{width:26px;height:26px;transform:translate3d(var(--cursor-offset-x,0px),var(--cursor-offset-y,0px),0) translate(-50%,-50%)}
+.shenerio-cursor-ring::after{content:'';position:absolute;inset:0;border:1px solid var(--cursor-color);border-radius:50%;box-sizing:border-box;opacity:.7;transform:scale(var(--cursor-hover-scale,1));transition:transform 160ms cubic-bezier(.2,.7,.2,1),opacity 160ms ease}
+.shenerio-cursor[data-mode=link],.shenerio-cursor[data-mode=action]{--cursor-hover-scale:1.12}
+.shenerio-cursor[data-mode=link] .shenerio-cursor-ring::after,.shenerio-cursor[data-mode=action] .shenerio-cursor-ring::after{opacity:.95}
+.shenerio-cursor[data-pressed=true]{--cursor-hover-scale:1.04}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ html[data-shenerio-cursor=on],html[data-shenerio-cursor=on] body,html[data-shenerio-cursor=on] body *{cursor:none!important}
+}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce),(forced-colors:active){.shenerio-cursor{display:none!important}}

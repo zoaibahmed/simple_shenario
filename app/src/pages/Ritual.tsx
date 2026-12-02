@@ -23,7 +23,7 @@ const MORNING: StepItem[] = [
   {
     step: 'STEP 02',
     title: 'Treat',
-    text: 'Apply Lumiclear Target Serum to clean skin. This lightweight, hydration-focused serum brings together niacinamide, panthenol, glycerin and sodium hyaluronate.',
+    text: 'Apply Lumiclear Target Serum to clean skin.',
     productSlug: 'lumiclear-target-serum',
     productName: 'Lumiclear Target Serum',
   },

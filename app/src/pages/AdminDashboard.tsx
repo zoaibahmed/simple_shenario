@@ -1,3 +1,4 @@
+import {reportingTrend, trendDate} from "@/lib/adminTrends";
 import {canOpenAdminPage} from "@/lib/adminAccess";
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
@@ -56,7 +57,7 @@ type Data = {
   inventory: { movements: number; units: number };
   activity: { _id: string; action: string; kind?: string; createdAt: string }[];
   funnel: { reason: string };
-  range: { timeZone: string };
+  range: { from: string; to: string; timeZone: string };
 };
 const money = (value: number) =>
   new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(
@@ -183,6 +184,8 @@ export default function AdminDashboard({
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  const trend = data ? reportingTrend(chart === "sales" ? data.daily : data.orderDaily || [], data.range) : [];
+  const hasChartActivity = data ? (chart === "sales" ? data.daily.length > 0 : (data.orderDaily || []).length > 0) : false;
   const operations = [
     ["fulfilment", "Production fulfilment", "Orders", ShoppingBag],
     ["lowStock", "Low-stock products", "Inventory", Package],
@@ -191,20 +194,10 @@ export default function AdminDashboard({
     ["pendingContent", "Awaiting content review", "Customer media", ImageIcon],
   ] as const;
   return (
-    <div className="adm-dashboard">
+    <div className="adm-dashboard adm-dashboard-compact">
       <div className="adm-intro">
         <div>
-          <p className="adm-eyebrow">Store performance</p>
-          <h2>
-            {analytics
-              ? "Understand your store."
-              : "Your store at a glance."}
-          </h2>
-          <p>
-            {analytics
-              ? "Explore verified business activity and operational health."
-              : "Performance, priorities and the next useful action."}
-          </p>
+          <p className="adm-dashboard-caption">{analytics ? "Verified commerce activity and operational health." : "Track store performance and see what needs attention."}</p>
         </div>
         <div className="adm-date-controls">
           <select
@@ -267,16 +260,7 @@ export default function AdminDashboard({
           {analytics && <button onClick={exportData}>Export sales</button>}
         </div>
       </div>
-      <div className="adm-context">
-        <span className="adm-dot" />
-        {data?.dataset === "isolated-test"
-          ? "Isolated QA workspace · synthetic fixtures"
-          : "Development workspace"}{" "}
-        <span>
-          Sandbox orders are excluded from confirmed revenue. Reporting dates
-          use Europe/London.
-        </span>
-      </div>
+      {data?.dataset === 'isolated-test' && <p className="adm-test-data-note">Isolated test data · not merchant records</p>}
       {error && (
         <div role="alert" className="adm-error">
           {error}
@@ -289,7 +273,7 @@ export default function AdminDashboard({
       )}
       {data && !error && (
         <>
-          <div className="adm-kpis">
+          <div className="adm-kpis adm-overview-kpis">
             <AdminMetric
               label="Confirmed net sales"
               value={money(data.salesPence)}
@@ -297,9 +281,9 @@ export default function AdminDashboard({
               icon={TrendingUp}
             />
             <AdminMetric
-              label="Orders placed"
+              label="Production orders"
               value={data.productionOrders}
-              description={`${data.paidOrders} paid · ${data.sandboxOrders} sandbox orders shown separately`}
+              description={`${data.paidOrders} paid · ${data.sandboxOrders} sandbox separately`}
               icon={ShoppingBag}
             />
             <AdminMetric
@@ -314,8 +298,6 @@ export default function AdminDashboard({
               description={`${data.registrations} new customer registrations in this period`}
               icon={Users}
             />
-            <AdminMetric label="Awaiting fulfilment" value={data.operations.fulfilment||0} description="Production orders requiring the next fulfilment step" icon={ShoppingBag}/>
-            <AdminMetric label="Low-stock products" value={data.operations.lowStock||0} description="Published products below the configured stock threshold" icon={Package}/>
           </div>
           <div className="adm-primary-grid">
             <section className="adm-panel adm-sales">
@@ -340,22 +322,27 @@ export default function AdminDashboard({
                   ))}
                 </div>
               </div>
-              {(chart==="sales"?data.daily:data.orderDaily||[]).length ? (
+              {hasChartActivity && trend.length ? (
                 <div
                   className="adm-chart"
                   role="img"
-                  aria-label="Confirmed sales trend; detailed data available in Analytics export"
+                  aria-label={chart === "sales" ? "Confirmed net sales by date in GBP; sandbox orders excluded" : "Production order count by date; sandbox orders excluded"}
                 >
-                  <ResponsiveContainer width="100%" height={250}>
-                    <AreaChart data={chart==="sales"?data.daily:data.orderDaily}>
+                  <ResponsiveContainer width="100%" height={230}>
+                    <AreaChart data={trend} margin={{top: 16, right: 12, bottom: 0, left: 0}}>
                       <CartesianGrid vertical={false} stroke="#eee8e2" />
                       <XAxis
                         dataKey="_id"
+                        tickFormatter={trendDate}
+                        minTickGap={40}
                         tick={{ fontSize: 11 }}
                         tickLine={false}
                         axisLine={false}
                       />
                       <YAxis
+                        width={56}
+                        domain={[(minimum: number) => Math.min(0, minimum), (maximum: number) => Math.max(chart === "sales" ? 100 : 1, maximum)]}
+                        allowDecimals={chart === "sales"}
                         tick={{ fontSize: 11 }}
                         tickFormatter={(v) =>
                           chart === "sales" ? "£" + v / 100 : String(v)
@@ -363,11 +350,7 @@ export default function AdminDashboard({
                         axisLine={false}
                         tickLine={false}
                       />
-                      <Tooltip
-                        formatter={(v) =>
-                          chart === "sales" ? money(Number(v)) : String(v)
-                        }
-                      />
+                      <Tooltip labelFormatter={label => trendDate(String(label))} formatter={(value) => [chart === "sales" ? money(Number(value)) : String(value), chart === "sales" ? "Confirmed net sales" : "Production orders"]} contentStyle={{borderRadius: 8, border: "1px solid #deded8", fontSize: 12}}/>
                       <Area
                         type="monotone"
                         dataKey={chart}
@@ -382,7 +365,7 @@ export default function AdminDashboard({
               ) : (
                 <AdminEmpty
                   title={chart==="sales"?"No confirmed sales yet":"No production orders yet"}
-                  description={chart==="sales"?"Verified paid orders will populate this chart. Sandbox transactions never populate revenue.":"Order volume uses actual production orders in the selected period."}
+                  description={chart==="sales"?"Confirmed paid sales will appear here for the selected period.":"Production orders will appear here for the selected period."}
                 />
               )}
               <div className="adm-panel-foot">
@@ -399,7 +382,7 @@ export default function AdminDashboard({
               <div className="adm-panel-heading">
                 <div>
                   <h3>Needs your attention</h3>
-                  <p>Useful priorities across the store.</p>
+                  <p>Open the relevant workspace to act on each item.</p>
                 </div>
               </div>
               <div className="adm-operations">
@@ -421,7 +404,7 @@ export default function AdminDashboard({
               <div className="adm-panel-heading">
                 <div>
                   <h3>Quick actions</h3>
-                  <p>Make the next step simple.</p>
+
                 </div>
               </div>
               <div className="adm-quick">
@@ -474,10 +457,10 @@ export default function AdminDashboard({
               )}
             </section>
           </div>
-          <div className="adm-secondary-grid"><section className="adm-panel"><div className="adm-panel-heading"><h3>Product performance</h3><p>Verified paid merchandise, before order-level adjustments.</p></div>{data.productSales.length?<ResponsiveContainer width="100%" height={230}><BarChart data={data.productSales}><XAxis dataKey="name" tick={{fontSize:11}}/><YAxis tickFormatter={value=>"£"+Number(value)/100}/><Tooltip formatter={value=>money(Number(value))}/><Bar dataKey="sales" fill="#b69d82" isAnimationActive={false}/></BarChart></ResponsiveContainer>:<AdminEmpty title="No paid product sales yet" description="Product comparisons appear when verified sales are recorded."/>}</section><section className="adm-panel"><div className="adm-panel-heading"><h3>Order distribution</h3><p>Production fulfilment status · sandbox excluded.</p></div>{data.statuses.length?<div className="adm-distribution">{data.statuses.map(row=><div key={row._id}><span>{row._id}<strong>{row.count}</strong></span><i style={{width:(100*row.count/Math.max(1,data.productionOrders))+"%"}}/></div>)}</div>:<AdminEmpty title="No production orders yet" description="The distribution will reflect genuine order records."/>}</section></div>
+          <div className="adm-secondary-grid"><section className="adm-panel"><div className="adm-panel-heading"><h3>Product performance</h3><p>Verified paid merchandise, before order-level adjustments.</p></div>{data.productSales.length?<ResponsiveContainer width="100%" height={230}><BarChart data={data.productSales}><XAxis dataKey="name" tick={{fontSize:11}}/><YAxis tickFormatter={value=>"£"+Number(value)/100}/><Tooltip formatter={value=>money(Number(value))}/><Bar dataKey="sales" fill="#8e6c62" isAnimationActive={false}/></BarChart></ResponsiveContainer>:<AdminEmpty title="No paid product sales yet" description="Product comparisons appear when verified sales are recorded."/>}</section><section className="adm-panel"><div className="adm-panel-heading"><h3>Order distribution</h3><p>Production fulfilment status · sandbox excluded.</p></div>{data.statuses.length?<div className="adm-distribution">{data.statuses.map(row=><div key={row._id}><span>{row._id}<strong>{row.count}</strong></span><i style={{width:(100*row.count/Math.max(1,data.productionOrders))+"%"}}/></div>)}</div>:<AdminEmpty title="No production orders yet" description="Order statuses will appear when production orders are recorded."/>}</section></div>
           {analytics && (
             <>
-              <div className="adm-kpis">
+              <div className="adm-kpis adm-analytics-kpis">
                 <AdminMetric
                   label="Newsletter growth"
                   value={data.subscribers}
